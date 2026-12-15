@@ -54,7 +54,7 @@ export function bugunEkrani(kok, ctx) {
   const kodKutu = h('section', { class: 'kart kod-kart', hidden: true },
     h('p', { text: t('kodHatirlat') }),
     h('div', { class: 'dugme-sira' },
-      h('a', { class: 'dugme', href: '#grup', text: t('kodAl') }),
+      h('a', { class: 'dugme', href: '#profil', text: t('kodAl') }),
       h('button', { type: 'button', class: 'dugme ikincil', text: t('kodSonra'), onClick: () => ctx.hatirlatmaKapat() })),
   );
   const notAlani = h('textarea', { id: 'gun-not', class: 'giris not-alani', rows: 2, maxlength: 280, placeholder: t('notOrnek'), 'data-odak': 'not' });

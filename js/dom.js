@@ -1,6 +1,6 @@
 // dom.js: küçük DOM yardımcıları. Metin her zaman textContent ile basılır (innerHTML yok).
 
-export const SURUM = '1.1.0';
+export const SURUM = '1.2.0';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 function kur(el, ozellik, cocuklar) {
@@ -51,6 +51,7 @@ const CIZIM = {
   anahtar: [['circle', { cx: 8, cy: 15.5, r: 3.8 }], ['path', { d: 'M10.8 12.7L19 4.5M15.5 8l2.8 2.8M13 10.5l1.8 1.8' }]],
   davet: [['rect', { x: 3.5, y: 6, width: 17, height: 12.5, rx: 2.8 }], ['path', { d: 'M4.5 8l7.5 5.5L19.5 8' }]],
   // sekmeler
+  profil: [['circle', { cx: 12, cy: 12, r: 9 }], ['circle', { cx: 12, cy: 10, r: 3 }], ['path', { d: 'M6.3 18.6c1-2.4 3.2-3.8 5.7-3.8s4.7 1.4 5.7 3.8' }]],
   bugun: [['path', { d: 'M3.5 17a8.5 8.5 0 0 1 17 0' }], ['circle', { cx: 12, cy: 8.5, r: 2.2, fill: 'currentColor', stroke: 'none' }], ['path', { d: 'M2 20.5h20' }]],
   takvim: [['rect', { x: 4, y: 5.5, width: 16, height: 14.5, rx: 3 }], ['path', { d: 'M4 10.5h16M8.5 3.5v3.5M15.5 3.5v3.5' }]],
   ozet: [['path', { d: 'M6 20v-7M12 20V5M18 20v-10' }]],
@@ -89,9 +90,36 @@ export function davetKodu(giris) {
   return giris;
 }
 
-/** "by AnberTech · v1.1.0 · Gizlilik" */
+/** Panoya kopyalar; olmadıysa false döner. */
+export async function kopyala(metin) {
+  try {
+    await navigator.clipboard.writeText(metin);
+    return true;
+  } catch {
+    // Eski tarayıcı ya da izin yok: geçici alanla dene
+    const alan = h('textarea', { class: 'kopya-alani', readonly: true });
+    alan.value = metin;
+    document.body.append(alan);
+    alan.select();
+    alan.setSelectionRange(0, metin.length); // iOS
+    let oldu = false;
+    try {
+      oldu = document.execCommand('copy');
+    } catch { /* kopyalanamadı */ }
+    alan.remove();
+    return oldu;
+  }
+}
+
+/** by [logo] AnberTech: diğer sitelerdeki marka satırı */
+export function anberTech() {
+  return h('a', { class: 'marka', href: 'https://anbertech.github.io/', target: '_blank', rel: 'noopener', 'aria-label': 'by AnberTech' },
+    'by ', h('img', { src: 'simge/anbertech.png', alt: '', width: 20, height: 18 }), h('span', null, 'Anber', h('em', { text: 'Tech' })));
+}
+
+/** "by AnberTech · v1.2.0 · Gizlilik" */
 export function imza() {
-  return h('p', { class: 'imza' }, 'by ', h('a', { href: 'https://anbertech.github.io/', target: '_blank', rel: 'noopener', text: 'AnberTech' }), ` · v${SURUM} · `, h('a', { href: 'gizlilik/', text: 'Gizlilik' }));
+  return h('p', { class: 'imza' }, anberTech(), ` · v${SURUM} · `, h('a', { href: 'gizlilik/', text: 'Gizlilik' }));
 }
 
 /** Küçük durum boncuğu: v = tik, k = K harfi, boş = halka. Renk tek başına anlam taşımaz. */

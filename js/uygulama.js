@@ -10,9 +10,10 @@ import { bugunEkrani } from './ekran/bugun.js';
 import { takvimEkrani } from './ekran/takvim.js';
 import { ozetEkrani } from './ekran/ozet.js';
 import { grupEkrani } from './ekran/grup.js';
+import { profilEkrani } from './ekran/profil.js';
 
 const AYAR_ANAHTARI = 'nt.ayar';
-const EKRANLAR = { bugun: bugunEkrani, takvim: takvimEkrani, ozet: ozetEkrani, grup: grupEkrani };
+const EKRANLAR = { bugun: bugunEkrani, takvim: takvimEkrani, ozet: ozetEkrani, grup: grupEkrani, profil: profilEkrani };
 const kok = document.getElementById('uyg');
 
 // ---- Cihaz tercihleri (veri katmanından ayrı) ----
@@ -228,16 +229,21 @@ function grupSec(grupId) {
   yenile(true);
 }
 
-async function cikis() {
-  await veri.ornekKapat();
+/** Karşılama ekranına döner (çıkış, kayıt silme, örneği kapatma sonrası). */
+function bastanAc() {
   ayarYaz({ grupId: null });
   location.hash = '';
   location.reload();
 }
 
+async function cikis() {
+  await veri.ornekKapat();
+  bastanAc();
+}
+
 const ctx = {
   durum, ayar, veri, grup, uyeler, kayitlar, baslangic,
-  git, gunSec, isaretle, notYaz, bildir, onayla, dene, grupSec, cikis, yenile,
+  git, gunSec, isaretle, notYaz, bildir, onayla, dene, grupSec, cikis, bastanAc, yenile,
   hatirlatmaKapat() {
     ayarYaz({ kodHatirlat: false });
     yenile();

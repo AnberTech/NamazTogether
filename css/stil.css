@@ -125,7 +125,7 @@ a { color: inherit; }
 .sekme {
   position: fixed; inset: auto 0 0 0; z-index: 20;
   height: calc(var(--sekme-y) + var(--alt-guvenli)); padding: 0 6px var(--alt-guvenli);
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(5, 1fr);
   background: color-mix(in srgb, var(--yuzey) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--cizgi);
 }
@@ -231,6 +231,16 @@ a { color: inherit; }
   font: 700 15px/1 var(--yazi); color: var(--murekkep);
   background: color-mix(in srgb, var(--kisi) 18%, var(--yuzey)); border: 2px solid var(--kisi);
 }
+.rozet.buyuk { width: 60px; height: 60px; font-size: 25px; border-width: 3px; }
+.profil-ust { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.profil-ust > div { min-width: 0; }
+.profil-ad { font: 600 22px/1.2 var(--baslik); overflow-wrap: anywhere; }
+.profil-ust .kart-yan { margin: 2px 0 0; overflow-wrap: anywhere; }
+.ad-form { margin-bottom: 4px; }
+.ad-form .dugme { width: 100%; margin-bottom: 14px; }
+.alan-ad + .renkler { margin-top: 8px; }
+.cikis-kart { display: flex; flex-wrap: wrap; gap: 8px; }
+.cikis-kart .dugme { flex: 1 1 auto; }
 .rozet.kucuk { width: 24px; height: 24px; font-size: 11px; border-width: 1.5px; }
 
 .boncuk {
@@ -507,8 +517,17 @@ a { color: inherit; }
 .ornek p { font-size: 13px; color: var(--soluk); }
 
 /* ---------- İmza, kurtarma önerisi, grup seçimi ---------- */
+.marka { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.marka img { width: 20px; height: auto; }
+.marka em { font-style: normal; color: #96700F; }
+:root[data-tema="koyu"] .marka em { color: #E3BC4B; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="acik"]) .marka em { color: #E3BC4B; } }
+.karsilama-ust .marka { position: relative; margin-top: 12px; padding: 6px 14px; border-radius: 99px; background: #FFFFFF; font-size: 15px; font-weight: 600; color: #0B2559; }
+.karsilama-ust .marka::after { content: ""; position: absolute; inset: -7px 0; } /* dokunma alanı 48px */
+.karsilama-ust .marka img { width: 24px; }
+:root .karsilama-ust .marka em { color: #96700F !important; }
 .imza { text-align: center; font-size: 13px; color: var(--soluk); }
-.imza a { display: inline-block; padding: 14px 2px; font-weight: 600; color: var(--murekkep); text-decoration: none; }
+.imza a { display: inline-flex; vertical-align: middle; padding: 14px 2px; font-weight: 600; color: var(--murekkep); text-decoration: none; }
 .kod-kart { display: grid; gap: 12px; }
 .kod-kart p { font-size: 14px; color: var(--soluk); }
 .grup-degis { margin-left: auto; max-width: 60%; font-size: 15px; text-overflow: ellipsis; }

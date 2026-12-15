@@ -1,32 +1,11 @@
-// Grup: davet, üyeler, gruplar arası geçiş, profil, görünüm, gruptan ayrılma.
+// Grup: davet, üyeler, gruplar arası geçiş, grup ayarları, gruptan ayrılma.
 import { t } from '../metin.js';
-import { davetKodu, metinAlani, imza, h, ikon, rozet, temizle, doldur } from '../dom.js';
+import { davetKodu, metinAlani, kopyala, h, ikon, rozet, doldur } from '../dom.js';
 import { gunEkle } from '../hesap.js';
-
-async function kopyala(metin) {
-  try {
-    await navigator.clipboard.writeText(metin);
-    return true;
-  } catch {
-    // Eski tarayıcı ya da izin yok: geçici alanla dene
-    const alan = h('textarea', { class: 'kopya-alani', readonly: true });
-    alan.value = metin;
-    document.body.append(alan);
-    alan.select();
-    alan.setSelectionRange(0, metin.length); // iOS
-    let oldu = false;
-    try {
-      oldu = document.execCommand('copy');
-    } catch { /* kopyalanamadı */ }
-    alan.remove();
-    return oldu;
-  }
-}
 
 export function grupEkrani(kok, ctx) {
   const { durum, veri } = ctx;
   let acikForm = null; // 'yeni' | 'katil'
-  let kurtarmaKodu = null; // yalnız bu ekran açıkken gösterilir
 
   // Aynı düğmeye art arda basılınca işlem bir kez gider.
   let mesgul = false;
@@ -139,63 +118,6 @@ export function grupEkrani(kok, ctx) {
       ),
     ));
 
-    // --- Profil ---
-    const adGiris = h('input', { type: 'text', class: 'giris', id: 'p-ad', maxlength: 24, value: durum.ben.ad, autocomplete: 'given-name', 'data-odak': 'p-ad', enterkeyhint: 'done' });
-    const adKaydet = async () => {
-      const yeni = adGiris.value.trim();
-      if (!yeni) { adGiris.value = durum.ben.ad; return; }
-      if (yeni === durum.ben.ad) return;
-      if (await ctx.dene(() => veri.profilGuncelle({ ad: yeni }))) ctx.bildir(t('adKaydedildi'));
-    };
-    adGiris.addEventListener('blur', adKaydet);
-    adGiris.addEventListener('keydown', (e) => { if (e.key === 'Enter') adGiris.blur(); });
-    bolumler.push(h('section', { class: 'kart' },
-      h('div', { class: 'kart-baslik' }, h('h2', { class: 'kart-ad', text: t('profil') })),
-      metinAlani(adGiris, t('adin'), 'kisi'),
-      h('div', { class: 'alan' }, h('span', { class: 'alan-ad', id: 'renk-ad', text: t('rengin') }),
-        h('div', { class: 'renkler', role: 'radiogroup', 'aria-labelledby': 'renk-ad' }, t('renkler').map((ad, i) => h('button', {
-          type: 'button', class: 'renk', role: 'radio', 'aria-checked': String(durum.ben.renk === i), 'aria-label': ad, title: ad, 'data-odak': `renk-${i}`,
-          style: { '--kisi': `var(--kisi-${i})` },
-          onClick: () => ctx.dene(() => veri.profilGuncelle({ renk: i })),
-        }, ikon('tik', 18))))),
-    ));
-
-    // --- Başka telefonda devam (yalnız gerçek kayıtta) ---
-    if (veri.uzak) {
-      const varMi = veri.kurtarmaVar();
-      bolumler.push(h('section', { class: 'kart' },
-        h('div', { class: 'kart-baslik' }, h('h2', { class: 'kart-ad', text: t('telefon') })),
-        h('p', { class: 'kart-aciklama', text: t('telefonAciklama') }),
-        kurtarmaKodu ? [
-          h('p', { class: 'kurtarma-kod', text: kurtarmaKodu }),
-          h('p', { class: 'kart-aciklama', role: 'status', text: t('kodSakla') }),
-          h('div', { class: 'dugme-sira' }, h('button', {
-            type: 'button', class: 'dugme', 'data-odak': 'kurtarma-kopyala',
-            onClick: async () => ctx.bildir((await kopyala(kurtarmaKodu)) ? t('kopyalandi') : t('kopyalanamadi', { kod: kurtarmaKodu })),
-          }, ikon('kopya', 20), t('koduKopyala'))),
-        ] : [
-          varMi && h('p', { class: 'kart-aciklama', text: t('telefonVar') }),
-          h('button', {
-            type: 'button', class: 'dugme ikincil', text: varMi ? t('kodYenile') : t('kodAl'), 'data-odak': 'kurtarma-al',
-            onClick: async () => {
-              if (varMi && !(await ctx.onayla({ baslik: t('kodYenileSoru'), aciklama: t('telefonVar'), evet: t('kodYenile') }))) return;
-              const kod = await tekSefer(() => veri.kurtarmaKodu());
-              if (kod) { kurtarmaKodu = kod; guncelle(); }
-            },
-          }),
-        ],
-      ));
-    }
-
-    // --- Görünüm ---
-    bolumler.push(h('section', { class: 'kart' },
-      h('div', { class: 'kart-baslik' }, h('h2', { class: 'kart-ad', id: 'tema-ad', text: t('gorunum') })),
-      h('div', { class: 'dilimler', role: 'radiogroup', 'aria-labelledby': 'tema-ad' }, ['sistem', 'acik', 'koyu'].map((tema) => h('button', {
-        type: 'button', class: 'dilim', role: 'radio', 'aria-checked': String(ctx.ayar.tema === tema), 'data-odak': `tema-${tema}`, text: t(`tema.${tema}`),
-        onClick: () => ctx.temaSec(tema),
-      }))),
-    ));
-
     // --- Grup ayarları ---
     if (g) {
       const benimGrubum = !g.kurucu || g.kurucu === durum.ben.id;
@@ -220,25 +142,9 @@ export function grupEkrani(kok, ctx) {
       ));
     }
 
-    if (veri.uzak) {
-      bolumler.push(h('section', { class: 'kart' }, h('button', {
-        type: 'button', class: 'dugme tehlike-ikincil', text: t('hesapSil'), 'data-odak': 'hesap-sil',
-        onClick: async () => {
-          if (!(await ctx.onayla({ baslik: t('hesapSilSoru'), aciklama: t('hesapSilAciklama'), evet: t('evetSil'), tehlikeli: true }))) return;
-          if (await ctx.dene(() => veri.hesapSil())) { location.hash = ''; location.reload(); }
-        },
-      })));
-    }
-
     doldur(kok, 
       h('header', { class: 'sayfa-ust' }, h('h1', { text: t('grup') })),
       h('div', { class: 'grup-bolumler' }, bolumler),
-      h('footer', { class: 'alt-yazi' },
-        h('p', { class: 'ezan', lang: 'ar', dir: 'rtl', title: t('ezanAnlam'), text: t('ezan') }),
-        h('p', { text: `${t('uygulama')} · ${t('altBaslik')}` }),
-        h('p', { text: t('cihazNotu') }),
-        imza(),
-      ),
     );
   }
 

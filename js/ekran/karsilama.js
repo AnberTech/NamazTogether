@@ -1,6 +1,6 @@
 // Karşılama: adını yaz, grup kur ya da davet koduyla katıl. Kayıt ve şifre yok.
 import { t } from '../metin.js';
-import { davetKodu, h, imza, metinAlani, temizle } from '../dom.js';
+import { anberTech, davetKodu, h, imza, metinAlani, temizle } from '../dom.js';
 import { yayCiz } from './yay.js';
 
 export function karsilamaEkrani(kok, { veri, davet, tamam }) {
@@ -147,6 +147,7 @@ export function karsilamaEkrani(kok, { veri, davet, tamam }) {
         h('p', { class: 'ezan', lang: 'ar', dir: 'rtl', title: t('ezanAnlam'), text: t('ezan') }),
         h('h1', { text: t('uygulama') }),
         h('p', { class: 'alt-baslik', text: t('altBaslik') }),
+        anberTech(),
       ),
       h('div', { class: 'karsilama-govde' },
         h('p', { class: 'karsilama-aciklama', text: t('karsilamaAciklama') }),

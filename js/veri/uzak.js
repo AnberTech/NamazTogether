@@ -151,8 +151,10 @@ window.addEventListener('focus', simdiTazele);
 window.addEventListener('online', simdiTazele);
 window.addEventListener('storage', (e) => {
   if (e.key !== HAL || bekleyen) return;
+  const vardi = !!hal.ben;
   hal = halOku();
-  duyur();
+  if (vardi && !hal.ben) location.reload(); // başka sekmede çıkıldı ya da kayıt silindi
+  else duyur();
 });
 
 // ---- Yazma: sırayla gönderilir; ekrandaki değişiklik hemen, sunucu arkadan ----
@@ -293,6 +295,14 @@ const veri = {
     return abone(() => Object.fromEntries(idler.map((id) => [id, kopya(hal.kayitlar[id] || {})])), cb);
   },
   notlariDinle: (cb) => abone(() => kopya(hal.notlar), cb),
+
+  /** Bu cihazdan çıkar; kayıtlar durur, kurtarma koduyla geri girilir. */
+  async cikis() {
+    await gonder(null, null, () => cagir('nt_cikis'));
+    sakla(OTURUM, null);
+    hal = { ...BOS };
+    halYaz();
+  },
 
   /** Kişiyi ve bütün kayıtlarını sunucudan siler. */
   async hesapSil() {
