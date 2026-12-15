@@ -11,6 +11,7 @@ import { takvimEkrani } from './ekran/takvim.js';
 import { ozetEkrani } from './ekran/ozet.js';
 import { grupEkrani } from './ekran/grup.js';
 import { profilEkrani } from './ekran/profil.js';
+import { bekleyenler, cevapSayisi } from './ekran/istek.js';
 
 const AYAR_ANAHTARI = 'nt.ayar';
 const EKRANLAR = { bugun: bugunEkrani, takvim: takvimEkrani, ozet: ozetEkrani, grup: grupEkrani, profil: profilEkrani };
@@ -50,6 +51,7 @@ let iptaller = [];
 let kayitIptal = null;
 let kayitAnahtari = '';
 let bekleyenCizim = false;
+let bekledigim = []; // onay bekleyen isteklerim; onaylanınca haber vermek için
 
 // ---- Tema ----
 const koyuSorgu = window.matchMedia('(prefers-color-scheme: dark)');
@@ -278,6 +280,10 @@ function abonelikleriKur() {
     }),
     veri.gruplariDinle((gruplar) => {
       durum.gruplar = gruplar;
+      const onaylanan = gruplar.find((g) => bekledigim.includes(g.id));
+      bekledigim = bekleyenler(veri).bekleyen.map((g) => g.id);
+      if (onaylanan) bildir(t('katildin', { grup: onaylanan.ad }));
+      sekmeSayisi();
       if (!grup()) {
         durum.grupId = gruplar[0]?.id || null;
         ayarYaz({ grupId: durum.grupId });
@@ -293,6 +299,15 @@ function abonelikleriKur() {
 }
 
 // ---- Kabuk ve gezinme ----
+/** Grup sekmesinde cevap bekleyen istek sayısı. */
+function sekmeSayisi() {
+  const sekme = kok.querySelector('.sekme-dugme[data-ekran="grup"]');
+  if (!sekme) return;
+  const n = cevapSayisi(veri);
+  sekme.querySelector('.sekme-sayi')?.remove();
+  if (n) sekme.append(h('span', { class: 'sekme-sayi', 'aria-label': t('istekSatir', { n }), text: String(n) }));
+}
+
 function kabukKur() {
   temizle(kok);
   kok.className = 'kabuk';
@@ -365,7 +380,8 @@ async function davetIsle() {
     adres.hash = location.hash;
     history.replaceState(null, '', adres);
   }
-  if (g) {
+  if (g?.bekliyor) bildir(t('istekGitti'));
+  else if (g) {
     grupSec(g.id);
     bildir(t('katildin', { grup: g.ad }));
   }
@@ -407,14 +423,15 @@ if (durum.ben) {
     async tamam(ben, g) {
       if (veri.uzak) veri.cikisUnut();
       durum.ben = ben;
-      durum.grupId = g?.id || null;
+      durum.grupId = (!g?.bekliyor && g?.id) || null;
       ayarYaz({ grupId: durum.grupId });
       const adres = new URL(location.href);
-      // Davet linkiyle gelip kurtarma kodu kullanan kişi de gruba katılsın (davetIsle)
-      if (!davet || g?.ornek || g?.kod === davet.toUpperCase()) adres.searchParams.delete('davet');
+      // Davet linkiyle gelip kişisel kodunu kullanan kişi de gruba katılsın (davetIsle)
+      if (!davet || g?.ornek || g?.bekliyor || g?.kod === davet.toUpperCase()) adres.searchParams.delete('davet');
       adres.hash = '';
       history.replaceState(null, '', adres);
       basla();
+      if (g?.bekliyor) bildir(t('istekGitti'));
     },
   });
 }

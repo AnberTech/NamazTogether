@@ -1,20 +1,19 @@
-// Karşılama: adını yaz, grup kur ya da davet koduyla katıl. Kayıt ve şifre yok.
+// Karşılama: grup kur ya da kodunu yaz. Tek kod alanı var; davet kodu mu (8) kişisel kod mu (16) olduğunu sayfa anlar.
 import { t } from '../metin.js';
-import { anberTech, davetKodu, h, imza, metinAlani, temizle } from '../dom.js';
+import { anberTech, davetKodu, kodTuru, h, imza, metinAlani, temizle } from '../dom.js';
 import { yayCiz } from './yay.js';
 
 export function karsilamaEkrani(kok, { veri, davet, tamam }) {
-  const cikilmis = !!veri.uzak && veri.cikilmis(); // çıkış yapan önce kurtarma kodunu görür
-  let mod = cikilmis ? 'kurtar' : davet ? 'katil' : 'kur';
+  const cikilmis = !!veri.uzak && veri.cikilmis(); // çıkış yapan önce kod alanını görür
+  let mod = cikilmis || davet ? 'kod' : 'kur';
   let mesgul = false;
-  let davetli = !!davet; // linkle gelen: yalnız adını yazar
+  let davetli = !!davet && !cikilmis; // linkle gelen: yalnız adını yazar
   const yay = yayCiz();
   yay.ayarla({ sabah: 'v', ogle: 'v', ikindi: 'v' });
 
   const adGiris = h('input', { id: 'k-ad', type: 'text', class: 'giris', maxlength: 24, autocomplete: 'given-name', enterkeyhint: 'next' });
   const grupGiris = h('input', { id: 'k-grup', type: 'text', class: 'giris', maxlength: 32, enterkeyhint: 'go' });
-  const kodGiris = davetKodu(h('input', { id: 'k-kod', type: 'text', class: 'giris kod-giris', maxlength: 400, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', enterkeyhint: 'go', value: davet }));
-  const kurtarmaGiris = h('input', { id: 'k-kurtarma', type: 'text', class: 'giris kod-giris', maxlength: 24, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', enterkeyhint: 'go' });
+  const kodGiris = davetKodu(h('input', { id: 'k-kod', type: 'text', class: 'giris kod-giris', maxlength: 400, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', enterkeyhint: 'go', value: davetli ? davet : '', onInput: () => ciz() }));
   const hataEl = h('p', { class: 'form-hata', role: 'alert' });
   const gonder = h('button', { type: 'submit', class: 'dugme buyuk' });
 
@@ -23,21 +22,23 @@ export function karsilamaEkrani(kok, { veri, davet, tamam }) {
     onClick: () => {
       mod = deger;
       ciz();
-      (!adGiris.value.trim() ? adGiris : mod === 'kur' ? grupGiris : kodGiris).focus();
+      (mod === 'kod' ? kodGiris : !adGiris.value.trim() ? adGiris : grupGiris).focus();
     },
   });
-  const dilimler = h('div', { class: 'dilimler', role: 'tablist' }, secenek('kur', t('grupKur')), secenek('katil', t('davetleKatil')));
+  const dilimler = h('div', { class: 'dilimler', role: 'tablist' }, secenek('kur', t('grupKur')), secenek('kod', t('kodumVar')));
   const kurAlan = metinAlani(grupGiris, t('grupAdi'), 'grup');
-  const katilAlan = metinAlani(kodGiris, t('davetKoduAlan'), 'davet');
-
-  const kurtarmaAlan = h('div', { class: 'kurtarma-alan' }, h('p', { class: 'kart-aciklama', text: t(cikilmis ? 'tekrarHosgeldin' : 'kurtarmaGiris') }), metinAlani(kurtarmaGiris, t('kurtarmaKodu'), 'anahtar'));
+  const kodAlan = metinAlani(kodGiris, t('kodun'), 'anahtar');
+  const kodIpucu = h('p', { class: 'kart-aciklama kod-ipucu', 'aria-live': 'polite' });
   const adAlan = metinAlani(adGiris, t('adin'), 'kisi');
-  const kurtarmaDugme = h('button', {
-    type: 'button', class: 'dugme ikincil',
+  // Yalnız davet linkiyle gelene: linkteki kod ile başka bir kod arasında geçiş
+  const digerDugme = h('button', {
+    type: 'button', class: 'dugme ikincil', hidden: !davet,
     onClick: () => {
-      mod = mod !== 'kurtar' ? 'kurtar' : davetli ? 'katil' : 'kur';
+      davetli = !davetli;
+      mod = 'kod';
+      kodGiris.value = davetli ? davet : '';
       ciz();
-      (mod === 'kurtar' ? kurtarmaGiris : adGiris).focus();
+      (davetli ? adGiris : kodGiris).focus();
     },
   });
 
@@ -46,13 +47,14 @@ export function karsilamaEkrani(kok, { veri, davet, tamam }) {
   function ciz() {
     for (const d of dilimler.children) d.setAttribute('aria-selected', String(d.dataset.mod === mod));
     kurAlan.hidden = mod !== 'kur';
-    katilAlan.hidden = mod !== 'katil' || davetli;
-    adAlan.hidden = mod === 'kurtar';
-    dilimler.hidden = mod === 'kurtar' || davetli;
-    if (davetBilgi) davetBilgi.hidden = !davetli || mod !== 'katil';
-    kurtarmaAlan.hidden = mod !== 'kurtar';
-    kurtarmaDugme.textContent = mod === 'kurtar' ? t('kurtarmaGeri') : t('kurtarmaVarMi');
-    gonder.textContent = mod === 'kur' ? t('basla') : mod === 'katil' ? t('katil') : t('kurtarmaGonder');
+    const tur = kodTuru(kodGiris.value);
+    kodAlan.hidden = kodIpucu.hidden = mod !== 'kod' || davetli;
+    adAlan.hidden = mod === 'kod' && !davetli && tur !== 'davet'; // kişisel kodda ad sorulmaz
+    dilimler.hidden = davetli;
+    if (davetBilgi) davetBilgi.hidden = !davetli;
+    kodIpucu.textContent = t(tur === 'bos' && cikilmis ? 'tekrarHosgeldin' : `kodIpucu.${tur}`);
+    digerDugme.textContent = t(davetli ? 'baskaKod' : 'davetleDevam');
+    gonder.textContent = mod === 'kur' ? t('basla') : tur === 'davet' ? t('istekGonder') : t('devamEt');
     hataEl.textContent = '';
   }
 
@@ -93,7 +95,7 @@ export function karsilamaEkrani(kok, { veri, davet, tamam }) {
         tamam(ben, g);
       } catch (hata) {
         if (ben.yeni !== false) await veri.sifirla(); // yarım kalan kimliği bırakma; önceden var olana dokunma
-        if (davetli && !['baglanti-yok', 'ayni-ad'].includes(hata?.kod)) { davetli = false; ciz(); } // kod düzeltilebilsin
+        if (davetli && hata?.kod !== 'baglanti-yok') { davetli = false; ciz(); } // kod düzeltilebilsin
         hataEl.textContent = hataMetni(hata);
       }
     } catch (hata) {
@@ -108,14 +110,15 @@ export function karsilamaEkrani(kok, { veri, davet, tamam }) {
     class: 'karsilama-kart', novalidate: true,
     onSubmit: (e) => {
       e.preventDefault();
-      if (mod === 'kurtar') {
-        if (!kurtarmaGiris.value.trim()) {
-          hataEl.textContent = t('kodGerekli');
-          kurtarmaGiris.focus();
-          return;
-        }
+      const tur = kodTuru(kodGiris.value);
+      if (mod === 'kod' && (tur === 'bos' || tur === 'eksik')) {
+        hataEl.textContent = t(tur === 'bos' ? 'kodGerekli' : 'kodEksik');
+        kodGiris.focus();
+        return;
+      }
+      if (mod === 'kod' && tur === 'kisisel') {
         dogrudan(async () => {
-          const ben = await veri.kurtar(kurtarmaGiris.value);
+          const ben = await veri.kurtar(kodGiris.value);
           return { ben, grup: (await veri.gruplarim())[0] };
         });
         return;
@@ -128,17 +131,12 @@ export function karsilamaEkrani(kok, { veri, davet, tamam }) {
         }
         calistir(() => veri.grupOlustur(grupGiris.value));
       } else {
-        if (adGiris.value.trim() && !kodGiris.value.trim()) {
-          hataEl.textContent = t('kodGerekli');
-          kodGiris.focus();
-          return;
-        }
         calistir(() => veri.kodlaKatil(kodGiris.value));
       }
     },
   },
     davetBilgi,
-    dilimler, adAlan, kurAlan, katilAlan, kurtarmaAlan, hataEl, gonder, kurtarmaDugme,
+    dilimler, kodAlan, kodIpucu, adAlan, kurAlan, hataEl, gonder, digerDugme,
   );
 
   temizle(kok).append(

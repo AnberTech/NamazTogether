@@ -209,7 +209,6 @@ a { color: inherit; }
   border-color: var(--ana); outline: 2px solid transparent; box-shadow: 0 0 0 1px var(--ana), 0 0 0 5px color-mix(in srgb, var(--ana) 16%, transparent);
 }
 .kutu .giris:focus ~ label, .kutu .giris:focus ~ .ikon { color: var(--ana); }
-.kurtarma-alan .kart-aciklama { margin-bottom: 12px; }
 .secim {
   min-height: 48px; padding: 0 34px 0 14px; border-radius: 14px; border: 1px solid var(--cizgi); background-color: var(--yuzey);
   font: 600 17px var(--baslik); appearance: none; -webkit-appearance: none;
@@ -494,6 +493,24 @@ a { color: inherit; }
 .renk .ikon { stroke-width: 3; }
 .alt-yazi { text-align: center; color: var(--soluk); font-size: 13px; padding: 8px 0 4px; display: grid; gap: 2px; }
 .alt-yazi .ezan { color: var(--altin-yazi); }
+
+/* ---------- Katılma istekleri ---------- */
+.istek-kart { display: grid; gap: 12px; border: 1.5px solid var(--ana); }
+.istek-kart.sakin { border: 1px solid var(--cizgi); }
+.istek-ust { display: flex; align-items: center; gap: 12px; }
+.istek-ust > div { min-width: 0; overflow-wrap: anywhere; }
+.istek-bilgi { padding: 10px 12px; border-radius: 12px; background: var(--kaza-zemin); color: var(--kaza-murekkep); font-size: 14px; font-weight: 600; }
+.istek-uyeler { display: grid; gap: 6px; }
+.istek-satir {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 14px; margin: 12px 12px 0;
+  border-radius: 14px; background: var(--ana-dolu); color: var(--ana-ustu); font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.istek-satir.sakin { background: var(--yuzey2); color: var(--murekkep); }
+.sekme-sayi {
+  position: absolute; top: 4px; left: calc(50% + 8px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px;
+  background: var(--tehlike); color: var(--zemin); font: 700 11px/18px var(--yazi); text-align: center;
+}
+.kod-ipucu { margin-bottom: 12px; }
 
 /* ---------- Karşılama ---------- */
 .karsilama { min-height: 100dvh; display: flex; flex-direction: column; }

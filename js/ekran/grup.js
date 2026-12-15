@@ -1,7 +1,8 @@
 // Grup: davet, üyeler, gruplar arası geçiş, grup ayarları, gruptan ayrılma.
 import { t } from '../metin.js';
-import { davetKodu, metinAlani, kopyala, h, ikon, rozet, doldur } from '../dom.js';
+import { davetKodu, kodTuru, metinAlani, kopyala, h, ikon, rozet, doldur } from '../dom.js';
 import { gunEkle } from '../hesap.js';
+import { istekKartlari } from './istek.js';
 
 export function grupEkrani(kok, ctx) {
   const { durum, veri } = ctx;
@@ -25,7 +26,7 @@ export function grupEkrani(kok, ctx) {
   function guncelle() {
     const g = ctx.grup();
     const uyeler = ctx.uyeler();
-    const bolumler = [];
+    const bolumler = [istekKartlari(ctx, { tekSefer, yenile: guncelle })];
 
     if (g?.ornek) {
       bolumler.push(h('section', { class: 'kart ornek-kart' },
@@ -95,8 +96,11 @@ export function grupEkrani(kok, ctx) {
         onSubmit: async (e) => {
           e.preventDefault();
           if (!giris.value.trim()) return giris.focus();
+          if (kodTuru(giris.value) === 'kisisel') return ctx.bildir(t('kisiselKodBurada'), { tur: 'hata' });
           const katilinan = await tekSefer(() => veri.kodlaKatil(giris.value));
-          if (katilinan) { acikForm = null; ctx.grupSec(katilinan.id); }
+          if (!katilinan) return;
+          acikForm = null;
+          if (katilinan.bekliyor) { guncelle(); ctx.bildir(t('istekGitti')); } else ctx.grupSec(katilinan.id);
         },
       }, metinAlani(giris, t('davetKoduAlan'), 'davet'),
         h('p', { class: 'kart-aciklama', text: t('katilinca') }),

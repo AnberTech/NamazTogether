@@ -4,6 +4,7 @@ import { t } from '../metin.js';
 import { h, ikon, boncuk, rozet, temizle } from '../dom.js';
 import { VAKITLER, HAFTA_EN_FAZLA, gunEkle, gunAyir, haftaGunu, gunToplami, suAnkiSeri, enUzunSeri, buHafta } from '../hesap.js';
 import { yayCiz } from './yay.js';
+import { bekleyenler, istekSatiri } from './istek.js';
 
 export function tarihYaz(gun, { yil = true } = {}) {
   const a = gunAyir(gun);
@@ -83,8 +84,9 @@ export function bugunEkrani(kok, ctx) {
     notAlani,
   );
 
+  const istekKutu = h('div', { class: 'istek-kutu' });
   kok.append(
-    h('div', { class: 'bugun-sol' }, ust, liste),
+    h('div', { class: 'bugun-sol' }, ust, istekKutu, liste),
     h('div', { class: 'bugun-sag' }, seriKutu, grupKutu, notKutu, kodKutu),
   );
 
@@ -119,7 +121,7 @@ export function bugunEkrani(kok, ctx) {
         : h('span', { class: 'kart-yan', text: g.ad })),
     ));
     if (!g) {
-      grupKutu.append(h('p', { class: 'bos-metin', text: t('grupYok') }), h('a', { class: 'dugme ikincil', href: '#grup', text: t('grubaGit') }));
+      grupKutu.append(h('p', { class: 'bos-metin', text: bekleyenler(ctx.veri).bekleyen.length ? t('bekliyorAciklama', { grup: bekleyenler(ctx.veri).bekleyen[0].ad }) : t('grupYok') }), h('a', { class: 'dugme ikincil', href: '#grup', text: t('grubaGit') }));
       return;
     }
     const tablo = h('div', { class: 'grup-tablo', role: 'table', 'aria-label': t('grupBugun') });
@@ -205,8 +207,12 @@ export function bugunEkrani(kok, ctx) {
       istatistik(t('enUzunSeri'), String(enUzunSeri(benim, durum.bugun)), t('seriGun', { n: '' }).trim()),
     );
 
+    const satir = istekSatiri(ctx);
+    temizle(istekKutu).append(satir || '');
+    istekKutu.hidden = !satir;
+
     grupCiz(gun);
-    // Kurtarma kodu önerisi: gerçek kayıtta, en az iki günlük kaydı olup kod almamış kişiye
+    // Kişisel kod önerisi: gerçek kayıtta, en az iki günlük kaydı olup kod almamış kişiye
     kodKutu.hidden = !(ctx.veri.uzak && ctx.ayar.kodHatirlat && !ctx.veri.kurtarmaVar() && Object.keys(benim).length > 1);
 
     // not (yazarken üzerine yazma; gün değişirse bekleyen not kendi gününe kaydedilir)

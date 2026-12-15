@@ -1,6 +1,6 @@
 // dom.js: küçük DOM yardımcıları. Metin her zaman textContent ile basılır (innerHTML yok).
 
-export const SURUM = '1.2.1';
+export const SURUM = '1.3.0';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 function kur(el, ozellik, cocuklar) {
@@ -88,6 +88,12 @@ export function davetKodu(giris) {
     if (kod) giris.value = kod.toUpperCase();
   });
   return giris;
+}
+
+/** Yazılan kod hangisi? Davet kodu 8, kişisel kod 16 hanedir. */
+export function kodTuru(kod) {
+  const n = kod.replace(/[^A-Za-z0-9]/g, '').length;
+  return !n ? 'bos' : n <= 8 ? 'davet' : n === 16 ? 'kisisel' : 'eksik';
 }
 
 /** Panoya kopyalar; olmadıysa false döner. */

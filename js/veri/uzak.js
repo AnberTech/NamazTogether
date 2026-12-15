@@ -8,10 +8,10 @@ const ADRES = 'https://ipjtcuidxpzvvqmdlajx.supabase.co';
 const ANAHTAR = 'sb_publishable_Xs6Z0xl5BKpARpl__UDGDw_FtLZghPw'; // herkese açık anahtar, gizli değildir
 const OTURUM = 'nt.oturum';
 const HAL = 'nt.hal.v1';
-const CIKIS = 'nt.cikis'; // bu cihazdan çıkış yapıldı: karşılama önce kurtarma kodunu sorar
+const CIKIS = 'nt.cikis'; // bu cihazdan çıkış yapıldı: karşılama önce kişisel kodu sorar
 const YOKLAMA = 8000;
 const OTURUM_YOK = new Set(['refresh_token_not_found', 'refresh_token_already_used', 'session_not_found', 'session_expired', 'user_not_found', 'user_banned', 'invalid_grant']);
-const BOS = { surum: null, ben: null, kurtarma: false, gruplar: [], kayitlar: {}, notlar: {} };
+const BOS = { surum: null, ben: null, kurtarma: false, gruplar: [], istekler: [], onaylar: [], bekleyen: [], kayitlar: {}, notlar: {} };
 
 const dinleyiciler = new Set();
 let hal = halOku();
@@ -260,7 +260,14 @@ const veri = {
 
   profilGuncelle: ({ ad, renk } = {}) => islem('nt_profil', { p_ad: ad ?? null, p_renk: renk ?? null }),
   grupOlustur: (ad) => islem('nt_grup_olustur', { p_ad: ad, p_bugun: gunStr() }),
+  /** Üyeysem grup; değilsem istek açılır: { bekliyor: true, id, ad }. */
   kodlaKatil: (kod) => islem('nt_katil', { p_kod: kod }),
+  bekleyenler: () => ({ istekler: hal.istekler, onaylar: hal.onaylar, bekleyen: hal.bekleyen }),
+  /** karar: 'kabul' | 'red' | 'esle' (hedef: var olan üye). Yalnız kurucu. */
+  istekYanitla: (grupId, kisiId, karar, hedef) => islem('nt_istek_yanitla', { p_grup: grupId, p_kisi: kisiId, p_karar: karar, p_hedef: hedef ?? null }),
+  /** Kurucu yeni bir tarayıcıyı bana bağlamak istedi: benim mi? */
+  istekSahibi: (grupId, kisiId, evet) => islem('nt_istek_sahibi', { p_grup: grupId, p_kisi: kisiId, p_evet: evet }),
+  istekGeri: (grupId) => islem('nt_istek_geri', { p_grup: grupId }),
   gruptanAyril: (grupId) => islem('nt_ayril', { p_grup: grupId }),
   uyeCikar: (grupId, kisiId) => islem('nt_uye_cikar', { p_grup: grupId, p_kisi: kisiId }),
   grupGuncelle: (grupId, { ad, baslangic } = {}) => islem('nt_grup_guncelle', { p_grup: grupId, p_ad: ad ?? null, p_baslangic: baslangic ?? null }),
