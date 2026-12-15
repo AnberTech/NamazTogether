@@ -249,7 +249,7 @@ const veri = {
   googleSor: () => googleSor().catch(() => !!oku(GOOGLE)),
   googleBagli: () => !!hal.google,
   /** Google'a gider, sayfa kapanır. bagla: açık olan kayda Google hesabı eklenir. Dönüşü googleDonus karşılar. */
-  async googleBasla({ bagla = false, davet } = {}) {
+  async googleBasla({ bagla = false, ad = '', grupAdi = '' } = {}) {
     const anahtar = b64(crypto.getRandomValues(new Uint8Array(48)));
     const ozet = b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(anahtar)));
     const p = new URLSearchParams(location.search);
@@ -266,10 +266,10 @@ const veri = {
       if (y.durum !== 200 || !y.veri?.url) throw hata('google-olmadi');
       hedef = y.veri.url;
     }
-    sakla(GIRIS, { anahtar, bagla, davet: davet || p.get('davet') });
+    sakla(GIRIS, { anahtar, bagla, ad: ad.trim(), grupAdi: grupAdi.trim(), davet: p.get('davet'), grup: p.get('grup') });
     location.assign(hedef);
   },
-  /** Google'dan dönüldüyse oturumu açar: { bagla, ad } ya da { bagla, hata }. Dönüş değilse null. */
+  /** Google'dan dönüldüyse oturumu açar: { bagla, ad, grupAdi } ya da { bagla, hata }. Dönüş değilse null. */
   async googleDonus() {
     const u = new URL(location.href);
     const capa = new URLSearchParams(u.hash.slice(1));
@@ -280,7 +280,7 @@ const veri = {
     const g = oku(GIRIS);
     sakla(GIRIS, null);
     for (const k of ['code', 'error', 'error_code', 'error_description']) u.searchParams.delete(k);
-    if (g?.davet) u.searchParams.set('davet', g.davet);
+    for (const k of ['davet', 'grup']) if (g?.[k]) u.searchParams.set(k, g[k]);
     u.hash = '';
     history.replaceState(null, '', u);
     if (!g) return null;
@@ -299,7 +299,7 @@ const veri = {
     if (bagla) hal.surum = null;
     else { hal = { ...BOS }; halYaz(); }
     const tam = String(y.user?.user_metadata?.full_name || y.user?.user_metadata?.name || '').trim().split(/\s+/);
-    return { bagla, ad: (tam.length > 1 ? tam.slice(0, -1) : tam).join(' ').slice(0, 24) }; // soyadı alınmaz
+    return { bagla, grupAdi: g.grupAdi, ad: (g.ad || (tam.length > 1 ? tam.slice(0, -1) : tam).join(' ')).slice(0, 24) }; // soyadı alınmaz
   },
 
   async oturum() {
@@ -337,8 +337,6 @@ const veri = {
   grupOlustur: (ad) => islem('nt_grup_olustur', { p_ad: ad, p_bugun: gunStr() }),
   /** Üyeysem grup; değilsem istek açılır: { bekliyor: true, id, ad }. */
   kodlaKatil: (kod) => islem('nt_katil', { p_kod: kod }),
-  /** Davet kodunun grup adı; kod yanlışsa ya da bağlantı yoksa null. Oturum gerekmez. */
-  davetAdi: (kod) => istek('/rest/v1/rpc/nt_davet', { p_kod: kod }).then((y) => (y.durum === 200 ? y.veri : null), () => null),
   bekleyenler: () => ({ istekler: hal.istekler, onaylar: hal.onaylar, bekleyen: hal.bekleyen }),
   /** karar: 'kabul' | 'red' | 'esle' (hedef: var olan üye). Yalnız kurucu. */
   istekYanitla: (grupId, kisiId, karar, hedef) => islem('nt_istek_yanitla', { p_grup: grupId, p_kisi: kisiId, p_karar: karar, p_hedef: hedef ?? null }),

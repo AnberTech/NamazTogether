@@ -18,7 +18,7 @@ const EKRANLAR = { bugun: bugunEkrani, takvim: takvimEkrani, ozet: ozetEkrani, g
 const kok = document.getElementById('uyg');
 
 // ---- Cihaz tercihleri (veri katmanından ayrı) ----
-const ayar = { tema: 'sistem', grupId: null, kodHatirlat: true };
+const ayar = { tema: 'sistem', grupId: null, kodHatirlat: true, googleHatirlat: true };
 try {
   Object.assign(ayar, JSON.parse(localStorage.getItem(AYAR_ANAHTARI) || '{}'));
 } catch { /* yok say */ }
@@ -250,6 +250,10 @@ const ctx = {
     ayarYaz({ kodHatirlat: false });
     yenile();
   },
+  googleSonra() {
+    ayarYaz({ googleHatirlat: false });
+    yenile();
+  },
   temaSec(tema) {
     ayarYaz({ tema });
     temaUygula();
@@ -412,7 +416,8 @@ try {
   if (donus && !donus.hata && !donus.bagla) {
     const davetli = new URLSearchParams(location.search).has('davet'); // davetIsle katar
     durum.ben ||= await veri.oturumAc(donus.ad || t('misafir'));
-    const gruplar = await veri.gruplarim();
+    let gruplar = await veri.gruplarim();
+    if (!gruplar.length && !davetli && donus.grupAdi) gruplar = [await veri.grupOlustur(donus.grupAdi)];
     if (!gruplar.length && !davetli) history.replaceState(null, '', '#grup'); // grup kur ya da kodla katıl
     durum.grupId = gruplar[0]?.id || null;
     ayarYaz({ grupId: durum.grupId });
