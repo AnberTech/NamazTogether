@@ -1,0 +1,18 @@
+# NamazTogether
+
+> Free web page for tracking the five daily prayers (namaz) together with family and friends. The interface is in Turkish. Made by AnberTech.
+
+- Page: https://anbertech.github.io/NamazTogether/
+- How it works: write your name, set up a group and share one invite link or an 8-character code. Others join by writing their name.
+- Each person marks their own prayers as prayed or made up later (kaza), for today or an earlier day.
+- The group sees a shared day view, a monthly calendar and a summary.
+- Only people in the same group see each other's marks. Personal notes are not shown to the group.
+- No app, account, password or payment. A recovery code moves a person's record to another phone.
+
+## Türkçe
+
+NamazTogether, ailenle ve arkadaşlarınla beş vakit namazı birlikte takip etmeni sağlayan ücretsiz bir web sayfasıdır. Grubunu kur, linki paylaş, herkes kendi vaktini işaretlesin. Kaza takibi, aylık takvim ve özet vardır.
+
+## Contact
+
+- destek.anbertech@gmail.com
