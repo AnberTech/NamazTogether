@@ -1,6 +1,6 @@
 // dom.js: küçük DOM yardımcıları. Metin her zaman textContent ile basılır (innerHTML yok).
 
-export const SURUM = '1.3.1';
+export const SURUM = '1.4.0';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 function kur(el, ozellik, cocuklar) {
@@ -115,6 +115,17 @@ export async function kopyala(metin) {
     alan.remove();
     return oldu;
   }
+}
+
+const GOOGLE_G = [
+  ['#4285F4', 'M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z'],
+  ['#34A853', 'M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.2v3.1A12 12 0 0 0 12 24z'],
+  ['#FBBC05', 'M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.2a12 12 0 0 0 0 10.8z'],
+  ['#EA4335', 'M12 4.8c1.8 0 3.3.6 4.6 1.8L20 3.1A12 12 0 0 0 1.2 6.6l4.1 3.1c.9-2.8 3.6-4.9 6.7-4.9z'],
+];
+export function googleDugmesi(metin, onClick, odak = 'google') {
+  return h('button', { type: 'button', class: 'dugme google', 'data-odak': odak, onClick },
+    s('svg', { viewBox: '0 0 24 24', width: 20, height: 20, 'aria-hidden': 'true' }, GOOGLE_G.map(([fill, d]) => s('path', { fill, d }))), metin);
 }
 
 /** by [logo] AnberTech: diğer sitelerdeki marka satırı */

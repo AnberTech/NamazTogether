@@ -18,7 +18,7 @@ const EKRANLAR = { bugun: bugunEkrani, takvim: takvimEkrani, ozet: ozetEkrani, g
 const kok = document.getElementById('uyg');
 
 // ---- Cihaz tercihleri (veri katmanından ayrı) ----
-const ayar = { tema: 'sistem', grupId: null, kodHatirlat: true };
+const ayar = { tema: 'sistem', grupId: null, kodHatirlat: true, googleHatirlat: true };
 try {
   Object.assign(ayar, JSON.parse(localStorage.getItem(AYAR_ANAHTARI) || '{}'));
 } catch { /* yok say */ }
@@ -250,6 +250,10 @@ const ctx = {
     ayarYaz({ kodHatirlat: false });
     yenile();
   },
+  googleSonra() {
+    ayarYaz({ googleHatirlat: false });
+    yenile();
+  },
   temaSec(tema) {
     ayarYaz({ tema });
     temaUygula();
@@ -406,8 +410,18 @@ for (const olay of ['visibilitychange', 'focus', 'pageshow']) {
 }
 
 temaUygula();
+const donus = veri.uzak ? await veri.googleDonus() : null;
 try {
   durum.ben = await veri.oturum();
+  if (donus && !donus.hata && !donus.bagla) {
+    const davetli = new URLSearchParams(location.search).has('davet'); // davetIsle katar
+    durum.ben ||= await veri.oturumAc(donus.ad || t('misafir'));
+    let gruplar = await veri.gruplarim();
+    if (!gruplar.length && !davetli && donus.grupAdi) gruplar = [await veri.grupOlustur(donus.grupAdi)];
+    if (!gruplar.length && !davetli) history.replaceState(null, '', '#grup'); // grup kur ya da kodla katıl
+    durum.grupId = gruplar[0]?.id || null;
+    ayarYaz({ grupId: durum.grupId });
+  }
 } catch {
   // Oturum var ama kayıtlar getirilemedi: karşılamayı gösterme, yoksa kişi kaydı silindi sanır.
   temizle(kok).append(h('main', { class: 'karsilama' }, h('div', { class: 'karsilama-govde' },
@@ -417,11 +431,14 @@ try {
 }
 if (durum.ben) {
   basla();
+  if (donus?.hata) { if (donus.hata !== 'google-vazgecildi') bildir(t('hataKodu')[donus.hata] || t('kaydedilemedi'), { tur: 'hata' }); }
+  else if (donus?.bagla) bildir(t('googleBaglandi'));
+  if (veri.uzak) veri.googleSor();
 } else {
   const davet = new URLSearchParams(location.search).get('davet') || '';
   const davetGrubu = (new URLSearchParams(location.search).get('grup') || '').replace(/\s+/g, ' ').trim().slice(0, 32);
   karsilamaEkrani(kok, {
-    veri, bildir, davet, davetGrubu,
+    veri, bildir, davet, davetGrubu, hata: donus?.hata,
     async tamam(ben, g) {
       if (veri.uzak) veri.cikisUnut();
       durum.ben = ben;

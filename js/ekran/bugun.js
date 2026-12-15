@@ -1,7 +1,7 @@
 // Bugün: seçili günün beş vakti, kendi serim, grubun o günkü durumu, günün notu.
 // İşaretleme sırasında odak ve animasyon bozulmasın diye bu ekran yerinde güncellenir.
 import { t } from '../metin.js';
-import { h, ikon, boncuk, rozet, temizle } from '../dom.js';
+import { googleDugmesi, h, ikon, boncuk, rozet, temizle } from '../dom.js';
 import { VAKITLER, HAFTA_EN_FAZLA, gunEkle, gunAyir, haftaGunu, gunToplami, suAnkiSeri, enUzunSeri, buHafta } from '../hesap.js';
 import { yayCiz } from './yay.js';
 import { bekleyenler, istekSatiri } from './istek.js';
@@ -58,6 +58,12 @@ export function bugunEkrani(kok, ctx) {
       h('a', { class: 'dugme', href: '#profil', text: t('kodAl') }),
       h('button', { type: 'button', class: 'dugme ikincil', text: t('kodSonra'), onClick: () => ctx.hatirlatmaKapat() })),
   );
+  const googleKutu = h('section', { class: 'kart google-kart', hidden: true },
+    h('p', { text: t('googleHatirlat') }),
+    h('div', { class: 'dugme-sira' },
+      googleDugmesi(t('googleBaglaDugme'), () => ctx.dene(() => ctx.veri.googleBasla({ bagla: true })), 'google-bagla'),
+      h('button', { type: 'button', class: 'dugme ikincil', text: t('kodSonra'), onClick: () => ctx.googleSonra() })),
+  );
   const notAlani = h('textarea', { id: 'gun-not', class: 'giris not-alani', rows: 2, maxlength: 280, placeholder: t('notOrnek'), 'data-odak': 'not' });
   const notDurum = h('span', { class: 'not-durum', role: 'status' });
   let bekleyenNot = null; // yazılıp henüz kaydedilmemiş not: { gun, metin }
@@ -87,7 +93,7 @@ export function bugunEkrani(kok, ctx) {
   const istekKutu = h('div', { class: 'istek-kutu' });
   kok.append(
     h('div', { class: 'bugun-sol' }, ust, istekKutu, liste),
-    h('div', { class: 'bugun-sag' }, seriKutu, grupKutu, notKutu, kodKutu),
+    h('div', { class: 'bugun-sag' }, googleKutu, seriKutu, grupKutu, notKutu, kodKutu),
   );
 
   // Yana kaydırınca gün değişir (sağa: önceki gün). Ekran kenarı tarayıcının geri hareketine bırakılır.
@@ -213,7 +219,8 @@ export function bugunEkrani(kok, ctx) {
 
     grupCiz(gun);
     // Kişisel kod önerisi: gerçek kayıtta, en az iki günlük kaydı olup kod almamış kişiye
-    kodKutu.hidden = !(ctx.veri.uzak && ctx.ayar.kodHatirlat && !ctx.veri.kurtarmaVar() && Object.keys(benim).length > 1);
+    googleKutu.hidden = !(ctx.veri.uzak && ctx.veri.googleAcik() && !ctx.veri.googleBagli() && ctx.ayar.googleHatirlat);
+    kodKutu.hidden = !(ctx.veri.uzak && !ctx.veri.googleBagli() && !ctx.veri.googleAcik() && ctx.ayar.kodHatirlat && !ctx.veri.kurtarmaVar() && Object.keys(benim).length > 1);
 
     // not (yazarken üzerine yazma; gün değişirse bekleyen not kendi gününe kaydedilir)
     if (gunDegisti && bekleyenNot) notKaydet();

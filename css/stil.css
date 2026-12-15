@@ -164,6 +164,11 @@ a { color: inherit; }
 .dugme:active { transform: scale(.98); }
 .dugme.buyuk { width: 100%; min-height: 54px; font-size: 17px; }
 .dugme.ikincil { background: transparent; color: var(--murekkep); border-color: var(--cizgi); }
+.dugme.google { background: #FFFFFF; color: #1F1F1F; border-color: #747775; }
+.dugme.google svg { flex: none; }
+.karsilama-kart > .google { width: 100%; min-height: 54px; font-size: 17px; }
+.google-ipucu { margin-top: 8px; text-align: center; }
+.ya-da { margin: 14px 0; text-align: center; color: var(--soluk); font-size: 14px; }
 .dugme.tehlike { background: var(--tehlike); border-color: var(--tehlike); color: var(--zemin); }
 .dugme.tehlike-ikincil { background: transparent; color: var(--tehlike); border-color: color-mix(in srgb, var(--tehlike) 45%, transparent); }
 .dugme-sira { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -529,7 +534,7 @@ a { color: inherit; }
 .karsilama-aciklama { text-align: center; color: var(--soluk); font-size: 15px; }
 .karsilama-kart { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 22px; padding: 18px 16px; box-shadow: var(--golge); }
 .karsilama-kart .dilimler { margin-bottom: 14px; }
-.karsilama-kart > .ikincil { width: 100%; margin-top: 10px; }
+.karsilama-kart .buyuk ~ .ikincil, .karsilama-kart > .ikincil { width: 100%; margin-top: 10px; }
 .davet-bilgi { background: var(--nane); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
 .davet-bilgi strong { display: block; margin-bottom: 4px; font: 600 18px/1.3 var(--baslik); overflow-wrap: anywhere; }
 .ornek { text-align: center; display: grid; gap: 8px; justify-items: center; }
@@ -547,8 +552,8 @@ a { color: inherit; }
 :root .karsilama-ust .marka em { color: #96700F !important; }
 .imza { text-align: center; font-size: 13px; color: var(--soluk); }
 .imza a { display: inline-flex; vertical-align: middle; padding: 14px 2px; font-weight: 600; color: var(--murekkep); text-decoration: none; }
-.kod-kart { display: grid; gap: 12px; }
-.kod-kart p { font-size: 14px; color: var(--soluk); }
+.kod-kart, .google-kart { display: grid; gap: 12px; }
+.kod-kart p, .google-kart p { font-size: 14px; color: var(--soluk); }
 .grup-degis { margin-left: auto; max-width: 60%; font-size: 15px; text-overflow: ellipsis; }
 
 /* ---------- Bildirim ve onay ---------- */

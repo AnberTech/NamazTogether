@@ -23,8 +23,19 @@ const tr = {
 
   // Karşılama
   hosgeldin: 'Hoş geldin',
-  karsilamaAciklama: 'Ailen ve arkadaşlarınla beş vakti birlikte takip et. Kayıt ve şifre yok.',
+  karsilamaAciklama: 'Ailen ve arkadaşlarınla beş vakti birlikte takip et. Şifre yok.',
   adin: 'Adın',
+  googleDevam: 'Google ile devam et',
+  googleIpucu: 'Gruptakiler e-postanı görmez. Adını sonra değiştirebilirsin.',
+  googlesiz: 'Google olmadan devam et',
+  googlesizDavet: 'Google olmadan, adımla gir',
+  yaDa: 'ya da',
+  googleHesap: 'Google hesabın',
+  googleBagla: 'Bağlarsan başka bir telefon ya da tarayıcıda “Google ile devam et” demen yeter; kendi kaydın açılır.',
+  googleBaglaDugme: 'Google hesabımı bağla',
+  googleBagli: 'Bağlı. Başka bir telefon ya da tarayıcıda “Google ile devam et” de, kendi kaydın açılır.',
+  googleBaglandi: 'Google hesabın bağlandı',
+  googleHatirlat: 'Telefonun ya da tarayıcın değişirse kaydın kaybolmasın: Google hesabını bağla.',
   grupKur: 'Grup kur',
   kodumVar: 'Kodum var',
   kodun: 'Kodun',
@@ -52,6 +63,8 @@ const tr = {
   misafir: 'Misafir',
   tekrarHosgeldin: 'Tekrar hoş geldin! Bu telefondan çıkış yapmıştın. Kişisel kodunu yaz, kaldığın yerden devam et.',
   hataKodu: {
+    'google-olmadi': 'Google ile giriş tamamlanamadı. Tekrar dener misin?',
+    'google-dolu': 'Bu Google hesabı başka bir kayda bağlı. O kayda geçmek için buradan çıkıp “Google ile devam et” de.',
     'kod-bulunamadi': 'Bu kodla bir grup bulunamadı. Kodu kontrol eder misin?',
     'kurtarma-bulunamadi': 'Bu kişisel kod bulunamadı. Yeni bir kod aldıysan eskisi geçersizdir.',
     'kod-gerekli': 'Kodu yazar mısın?',
@@ -71,6 +84,7 @@ const tr = {
   tekrarDene: 'Tekrar dene',
   katildin: '“{grup}” grubuna katıldın',
   davetGrubu: '“{grup}” grubuna davet edildin',
+  davetGeldiGoogle: 'Google hesabını seç, gruba gir.',
   davetGeldi: 'Adını yaz; grubu kuran onaylayınca katılırsın. Daha önce katıldıysan aynı adı yaz.',
 
   // Katılma istekleri
@@ -188,7 +202,7 @@ const tr = {
   // Grup
   grup: 'Grup',
   davet: 'Davet',
-  davetAciklama: 'Başkalarını bu gruba çağırmak için. Linki açan kişi adını yazar, grubu kuran onaylayınca katılır.',
+  davetAciklama: 'Başkalarını bu gruba çağırmak için. Google ile giren hemen katılır; adını yazarak giren, grubu kuran onaylayınca katılır.',
   linkKopyala: 'Linki kopyala',
   koduKopyala: 'Kodu kopyala',
   paylas: 'Paylaş',
@@ -208,6 +222,7 @@ const tr = {
   cikisYap: 'Çıkış yap',
   cikisSoru: 'Çıkış yapılsın mı?',
   cikisAciklama: 'Kayıtların silinmez. Geri girmek için kişisel kodun gerekir; kodun yanında değilse vazgeçip yeni bir kod al.',
+  cikisGoogle: 'Kayıtların silinmez. “Google ile devam et” diyerek geri girersin.',
   cikisKodSoru: 'Önce kişisel kodunu al',
   cikisKodAciklama: 'Şifre olmadığı için çıktıktan sonra kayıtlarına yalnız bu kodla dönebilirsin. Kodu kaydettikten sonra tekrar “Çıkış yap”a dokun.',
   rengin: 'Rengin',
@@ -236,7 +251,7 @@ const tr = {
   cikar: 'Çıkar',
   cikarOku: '{ad} adlı üyeyi gruptan çıkar',
   cikarSoru: '{ad} gruptan çıkarılsın mı?',
-  cikarAciklama: 'Davet kodu da yenilenir; eski link artık çalışmaz.',
+  cikarAciklama: 'Davet linki aynı kalır. Bundan sonra linkle gelen herkes, Google ile girse de, senin onayını bekler.',
   evetCikar: 'Evet, çıkar',
   cikarildi: '{ad} gruptan çıkarıldı',
   telefon: 'Kişisel kodun',

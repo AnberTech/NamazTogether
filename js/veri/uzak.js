@@ -9,9 +9,11 @@ const ANAHTAR = 'sb_publishable_Xs6Z0xl5BKpARpl__UDGDw_FtLZghPw'; // herkese aç
 const OTURUM = 'nt.oturum';
 const HAL = 'nt.hal.v1';
 const CIKIS = 'nt.cikis'; // bu cihazdan çıkış yapıldı: karşılama önce kişisel kodu sorar
+const GIRIS = 'nt.giris'; // Google'a gidip dönene kadar: doğrulama anahtarı, yazılan ad, davet
+const GOOGLE = 'nt.google'; // Google girişi sunucuda açık mı (son bilinen)
 const YOKLAMA = 8000;
 const OTURUM_YOK = new Set(['refresh_token_not_found', 'refresh_token_already_used', 'session_not_found', 'session_expired', 'user_not_found', 'user_banned', 'invalid_grant']);
-const BOS = { surum: null, ben: null, kurtarma: false, gruplar: [], istekler: [], onaylar: [], bekleyen: [], kayitlar: {}, notlar: {} };
+const BOS = { surum: null, ben: null, kurtarma: false, google: false, gruplar: [], istekler: [], onaylar: [], bekleyen: [], kayitlar: {}, notlar: {} };
 
 const dinleyiciler = new Set();
 let hal = halOku();
@@ -39,14 +41,14 @@ function duyur() { for (const d of [...dinleyiciler]) d(); }
 function halYaz() { sakla(HAL, hal.ben ? hal : null); duyur(); }
 
 // ---- Oturum (cihaz kimliği) ----
-async function istek(yol, govde, jeton) {
+async function istek(yol, govde, jeton) { // govde yoksa GET
   const kesici = new AbortController();
   const z = setTimeout(() => kesici.abort(), 12000);
   try {
     const y = await fetch(ADRES + yol, {
-      method: 'POST', signal: kesici.signal, cache: 'no-store',
+      method: govde ? 'POST' : 'GET', signal: kesici.signal, cache: 'no-store',
       headers: { apikey: ANAHTAR, 'Content-Type': 'application/json', ...(jeton && { Authorization: `Bearer ${jeton}` }) },
-      body: JSON.stringify(govde),
+      body: govde && JSON.stringify(govde),
     });
     const metin = await y.text();
     let veri = null;
@@ -109,10 +111,15 @@ function tazele() {
       const baslangic = yazim;
       const y = await cagir('nt_hal', { p_surum: hal.surum });
       hataSayisi = 0;
-      if (y.ayni || bekleyen || yazim !== baslangic) return;
+      if (bekleyen || yazim !== baslangic) return;
+      if (y.ayni) {
+        if (y.google !== hal.google) { hal.google = y.google; halYaz(); }
+        return;
+      }
       if (!y.ben) {
         // Kişi başka cihazdan silinmiş: karşılamaya dön
         const vardi = !!hal.ben;
+        if (vardi) sakla(OTURUM, null); // giriş kimliği de silindi
         hal = { ...BOS };
         halYaz();
         if (vardi) location.reload();
@@ -224,8 +231,76 @@ function notKoy(gun, metin) {
   else delete hal.notlar[gun];
 }
 
+// ---- Google ile giriş (Supabase Auth, PKCE) ----
+const b64 = (bayt) => btoa(String.fromCharCode(...new Uint8Array(bayt))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+
+async function googleSor() {
+  const y = await istek('/auth/v1/settings');
+  const acik = y.veri?.external?.google === true;
+  if (y.durum === 200 && acik !== !!oku(GOOGLE)) { sakla(GOOGLE, acik || null); duyur(); }
+  return !!oku(GOOGLE);
+}
+
 const veri = {
   uzak: true,
+
+  /** Google girişi açık mı? Son bilinen cevap; googleSor sunucuya sorar. */
+  googleAcik: () => !!oku(GOOGLE),
+  googleSor: () => googleSor().catch(() => !!oku(GOOGLE)),
+  googleBagli: () => !!hal.google,
+  /** Google'a gider, sayfa kapanır. bagla: açık olan kayda Google hesabı eklenir. Dönüşü googleDonus karşılar. */
+  async googleBasla({ bagla = false, ad = '', grupAdi = '' } = {}) {
+    const anahtar = b64(crypto.getRandomValues(new Uint8Array(48)));
+    const ozet = b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(anahtar)));
+    const p = new URLSearchParams(location.search);
+    const s = new URLSearchParams({
+      provider: 'google', redirect_to: location.origin + location.pathname, code_challenge: ozet, code_challenge_method: 's256', prompt: 'select_account',
+    });
+    let hedef = `${ADRES}/auth/v1/authorize?${s}`;
+    if (bagla) {
+      benGerek();
+      s.set('skip_http_redirect', 'true');
+      const jeton = await jetonAl(false);
+      if (!jeton) throw hata('oturum-yok');
+      const y = await istek(`/auth/v1/user/identities/authorize?${s}`, undefined, jeton);
+      if (y.durum !== 200 || !y.veri?.url) throw hata('google-olmadi');
+      hedef = y.veri.url;
+    }
+    sakla(GIRIS, { anahtar, bagla, ad: ad.trim(), grupAdi: grupAdi.trim(), davet: p.get('davet'), grup: p.get('grup') });
+    location.assign(hedef);
+  },
+  /** Google'dan dönüldüyse oturumu açar: { bagla, ad, grupAdi } ya da { bagla, hata }. Dönüş değilse null. */
+  async googleDonus() {
+    const u = new URL(location.href);
+    const capa = new URLSearchParams(u.hash.slice(1));
+    const al = (k) => u.searchParams.get(k) || capa.get(k);
+    const kod = u.searchParams.get('code');
+    const sorun = al('error_code') || al('error');
+    if (!kod && !sorun) return null;
+    const g = oku(GIRIS);
+    sakla(GIRIS, null);
+    for (const k of ['code', 'error', 'error_code', 'error_description']) u.searchParams.delete(k);
+    for (const k of ['davet', 'grup']) if (g?.[k]) u.searchParams.set(k, g[k]);
+    u.hash = '';
+    history.replaceState(null, '', u);
+    if (!g) return null;
+    const { bagla } = g;
+    if (sorun) return { bagla, hata: sorun === 'identity_already_exists' ? 'google-dolu' : sorun === 'access_denied' ? 'google-vazgecildi' : 'google-olmadi' };
+    let y;
+    try {
+      y = await kilitle(async () => {
+        const c = await istek('/auth/v1/token?grant_type=pkce', { auth_code: kod, code_verifier: g.anahtar });
+        if (c.durum !== 200 || !c.veri?.access_token) throw hata('google-olmadi');
+        oturumKaydet(c.veri);
+        return c.veri;
+      });
+    } catch (h) { return { bagla, hata: h.kod || 'google-olmadi' }; }
+    sakla(CIKIS, null);
+    if (bagla) hal.surum = null;
+    else { hal = { ...BOS }; halYaz(); }
+    const tam = String(y.user?.user_metadata?.full_name || y.user?.user_metadata?.name || '').trim().split(/\s+/);
+    return { bagla, grupAdi: g.grupAdi, ad: (g.ad || (tam.length > 1 ? tam.slice(0, -1) : tam).join(' ')).slice(0, 24) }; // soyadı alınmaz
+  },
 
   async oturum() {
     if (!oku(OTURUM)) return null;
@@ -308,10 +383,13 @@ const veri = {
   },
   notlariDinle: (cb) => abone(() => kopya(hal.notlar), cb),
 
-  /** Bu cihazdan çıkar; kayıtlar durur, kurtarma koduyla geri girilir. */
+  /** Bu cihazdan çıkar; kayıtlar durur, Google ya da kurtarma koduyla geri girilir. */
   async cikis() {
+    const google = hal.google;
     await gonder(null, null, () => cagir('nt_cikis'));
-    sakla(CIKIS, 1);
+    const jeton = oku(OTURUM)?.jeton;
+    if (google && jeton) await istek('/auth/v1/logout?scope=local', {}, jeton).catch(() => {});
+    sakla(CIKIS, google ? null : 1);
     sakla(OTURUM, null);
     hal = { ...BOS };
     halYaz();

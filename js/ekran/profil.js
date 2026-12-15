@@ -1,6 +1,6 @@
 // Profil: ad, renk, kurtarma kodu, görünüm, çıkış ve kayıt silme.
 import { t } from '../metin.js';
-import { h, ikon, imza, kopyala, metinAlani, rozet, doldur } from '../dom.js';
+import { googleDugmesi, h, ikon, imza, kopyala, metinAlani, rozet, doldur } from '../dom.js';
 
 export function profilEkrani(kok, ctx) {
   const { durum, veri } = ctx;
@@ -21,11 +21,12 @@ export function profilEkrani(kok, ctx) {
   }
 
   async function cikisYap() {
-    if (!veri.kurtarmaVar()) {
+    const google = veri.googleBagli();
+    if (!google && !veri.kurtarmaVar()) {
       if (await ctx.onayla({ baslik: t('cikisKodSoru'), aciklama: t('cikisKodAciklama'), evet: t('koduAl') })) await kodAl();
       return;
     }
-    if (!(await ctx.onayla({ baslik: t('cikisSoru'), aciklama: t('cikisAciklama'), evet: t('cikisYap') }))) return;
+    if (!(await ctx.onayla({ baslik: t('cikisSoru'), aciklama: t(google ? 'cikisGoogle' : 'cikisAciklama'), evet: t('cikisYap') }))) return;
     if (await tekSefer(() => veri.cikis())) ctx.bastanAc();
   }
 
@@ -82,7 +83,14 @@ export function profilEkrani(kok, ctx) {
           }))),
         ),
 
-        veri.uzak && h('section', { class: 'kart' },
+        veri.uzak && (veri.googleBagli() || veri.googleAcik()) && h('section', { class: 'kart' },
+          h('div', { class: 'kart-baslik' }, h('h2', { class: 'kart-ad', text: t('googleHesap') })),
+          h('p', { class: 'kart-aciklama', text: t(veri.googleBagli() ? 'googleBagli' : 'googleBagla') }),
+          !veri.googleBagli() && googleDugmesi(t('googleBaglaDugme'), () => tekSefer(() => veri.googleBasla({ bagla: true })), 'google-bagla'),
+        ),
+
+        // Google'ı bağlı olana kişisel kod gerekmez
+        veri.uzak && !veri.googleBagli() && h('section', { class: 'kart' },
           h('div', { class: 'kart-baslik' }, h('h2', { class: 'kart-ad', text: t('telefon') })),
           h('p', { class: 'kart-aciklama', text: t('telefonAciklama') }),
           kurtarmaKodu ? [
