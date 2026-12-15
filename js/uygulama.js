@@ -18,7 +18,7 @@ const EKRANLAR = { bugun: bugunEkrani, takvim: takvimEkrani, ozet: ozetEkrani, g
 const kok = document.getElementById('uyg');
 
 // ---- Cihaz tercihleri (veri katmanından ayrı) ----
-const ayar = { tema: 'sistem', grupId: null, kodHatirlat: true, googleHatirlat: true };
+const ayar = { tema: 'sistem', grupId: null };
 try {
   Object.assign(ayar, JSON.parse(localStorage.getItem(AYAR_ANAHTARI) || '{}'));
 } catch { /* yok say */ }
@@ -246,14 +246,6 @@ async function cikis() {
 const ctx = {
   durum, ayar, veri, grup, uyeler, kayitlar, baslangic,
   git, gunSec, isaretle, notYaz, bildir, onayla, dene, grupSec, cikis, bastanAc, yenile,
-  hatirlatmaKapat() {
-    ayarYaz({ kodHatirlat: false });
-    yenile();
-  },
-  googleSonra() {
-    ayarYaz({ googleHatirlat: false });
-    yenile();
-  },
   temaSec(tema) {
     ayarYaz({ tema });
     temaUygula();
@@ -416,8 +408,7 @@ try {
   if (donus && !donus.hata && !donus.bagla) {
     const davetli = new URLSearchParams(location.search).has('davet'); // davetIsle katar
     durum.ben ||= await veri.oturumAc(donus.ad || t('misafir'));
-    let gruplar = await veri.gruplarim();
-    if (!gruplar.length && !davetli && donus.grupAdi) gruplar = [await veri.grupOlustur(donus.grupAdi)];
+    const gruplar = await veri.gruplarim();
     if (!gruplar.length && !davetli) history.replaceState(null, '', '#grup'); // grup kur ya da kodla katıl
     durum.grupId = gruplar[0]?.id || null;
     ayarYaz({ grupId: durum.grupId });
@@ -440,12 +431,10 @@ if (durum.ben) {
   karsilamaEkrani(kok, {
     veri, bildir, davet, davetGrubu, hata: donus?.hata,
     async tamam(ben, g) {
-      if (veri.uzak) veri.cikisUnut();
       durum.ben = ben;
       durum.grupId = (!g?.bekliyor && g?.id) || null;
       ayarYaz({ grupId: durum.grupId });
       const adres = new URL(location.href);
-      // Davet linkiyle gelip kişisel kodunu kullanan kişi de gruba katılsın (davetIsle)
       if (!davet || g?.ornek || g?.bekliyor || g?.kod === davet.toUpperCase()) for (const ad of ['davet', 'grup']) adres.searchParams.delete(ad);
       adres.hash = '';
       history.replaceState(null, '', adres);
@@ -454,3 +443,6 @@ if (durum.ben) {
     },
   });
 }
+
+// Dil menüsünün bayrakları sayfa açıldıktan sonra hazırlanır; menü ilk dokunuşta dolu gelir.
+setTimeout(() => { new Image().src = gorsel('bayrak.webp'); }, 1500);

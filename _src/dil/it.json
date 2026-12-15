@@ -39,18 +39,11 @@
   "adin": "Il tuo nome",
   "grupKur": "Nuovo gruppo",
   "kodumVar": "Ho un codice",
-  "kodun": "Il tuo codice",
-  "kodIpucu": {
-   "bos": "Codice d’invito (8 caratteri): te lo manda chi ti invita in un gruppo. Codice personale (16 caratteri): lo ottieni nella tua schermata Profilo e lo usi qui per ritrovare i tuoi dati.",
-   "davet": "Il codice d’invito ha 8 caratteri. Inserisci anche il tuo nome e la richiesta arriverà a chi ha creato il gruppo.",
-   "eksik": "Il codice personale ha 16 caratteri. Continua a scrivere.",
-   "kisisel": "Questo è il tuo codice personale. Non serve inserire il nome: ritroverai i tuoi dati."
-  },
-  "kodEksik": "Il codice è incompleto. Il codice d’invito ha 8 caratteri, quello personale ne ha 16.",
+  "kodIpucu": "Il codice d’invito te lo manda chi ti ha invitato nel gruppo.",
+  "kodEksik": "Il codice d’invito ha 8 caratteri. Potresti averne inseriti troppo pochi o troppi.",
   "baskaKod": "Inserisci un altro codice",
   "davetleDevam": "Continua con l’invito",
   "istekGonder": "Invia richiesta",
-  "devamEt": "Continua",
   "grupAdi": "Nome del gruppo",
   "davetKodu": "Codice d’invito",
   "davetKoduAlan": "Codice d’invito di 8 caratteri",
@@ -62,10 +55,8 @@
   "grupAdiGerekli": "Dai un nome al gruppo.",
   "kodGerekli": "Inserisci il codice.",
   "misafir": "Ospite",
-  "tekrarHosgeldin": "Che bello ritrovarti! Hai fatto l’uscita su questo telefono. Inserisci il tuo codice personale per riprendere da dove avevi lasciato.",
   "hataKodu": {
    "kod-bulunamadi": "Nessun gruppo corrisponde a questo codice. Controlla il codice.",
-   "kurtarma-bulunamadi": "Questo codice personale non risulta. Se ne hai ottenuto uno nuovo, il vecchio non funziona più.",
    "kod-gerekli": "Inserisci il codice.",
    "istek-yok": "Questa richiesta non è più valida.",
    "istek-siniri": "Al momento ci sono troppe richieste in attesa. Riprova più tardi.",
@@ -76,7 +67,6 @@
    "yetki-yok": "Solo chi ha creato il gruppo può farlo.",
    "zaten-acik": "Su questo dispositivo c’è già un registro aperto. Ricarica la pagina.",
    "tarih-gecersiz": "Non puoi selezionare questa data.",
-   "kurtarma-gerekli": "Ottieni il tuo codice personale prima di uscire.",
    "baglanti-yok": "Connessione non riuscita. Controlla la connessione a internet e riprova.",
    "google-olmadi": "Non è stato possibile accedere con Google. Puoi riprovare?",
    "google-dolu": "Questo account Google è collegato a un altro registro. Per passare a quel registro, esci da qui e tocca «Continua con Google»."
@@ -115,7 +105,6 @@
   "sahipHayir": "Non sono io",
   "sahipRed": "Va bene, il browser non è stato collegato",
   "baglandi": "Il nuovo browser è collegato al tuo registro",
-  "kisiselKodBurada": "Questo è il tuo codice personale. Qui va inserito il codice d’invito di 8 caratteri.",
   "bugun": "Oggi",
   "dun": "Ieri",
   "oncekiGun": "Giorno prima",
@@ -206,19 +195,18 @@
   "hafta": "Settimana",
   "grup": "Gruppo",
   "davet": "Invita",
-  "davetAciklama": "Usa il link per invitare altre persone nel gruppo. Chi accede con Google entra subito; chi inserisce solo il proprio nome entra quando chi ha creato il gruppo accetta la richiesta.",
+  "davetAciklama": "Chi apre il link inserisce il proprio nome ed entra quando chi ha creato il gruppo accetta la richiesta.",
   "linkKopyala": "Copia link",
   "koduKopyala": "Copia codice",
   "paylas": "Condividi",
   "kopyalandi": "Copiato",
   "kopyalanamadi": "Non è stato possibile copiare. Puoi scrivere il codice a mano: {kod}",
-  "paylasMetni": "Entra in «{grup}» e segniamo insieme le nostre preghiere.",
+  "paylasMetni": "Entra nel nostro gruppo «{grup}» e segniamo insieme le cinque preghiere quotidiane.",
   "uyeler": "Persone nel gruppo",
   "uyeSayisi": {
    "one": "{n} persona",
    "other": "{n} persone"
   },
-  "gruplarim": "I miei gruppi",
   "seciliGrup": "Gruppo aperto",
   "yeniGrup": "Crea un nuovo gruppo",
   "kodlaKatil": "Entra con un codice",
@@ -228,9 +216,7 @@
   "kaydet": "Salva",
   "cikisYap": "Esci",
   "cikisSoru": "Vuoi uscire?",
-  "cikisAciklama": "I tuoi dati non verranno eliminati. Per rientrare ti servirà il tuo codice personale. Se non ce l’hai a portata di mano, annulla e ottienine uno nuovo.",
-  "cikisKodSoru": "Prima ottieni il tuo codice personale",
-  "cikisKodAciklama": "Non c’è una password, quindi dopo aver fatto l’uscita potrai ritrovare i tuoi dati solo con questo codice. Salvalo, poi tocca di nuovo «Esci».",
+  "cikisAciklama": "I tuoi dati non verranno eliminati. Per rientrare, tocca «Continua con Google».",
   "rengin": "Il tuo colore",
   "renkler": [
    "Blu",
@@ -264,23 +250,13 @@
   "ornekKapatAciklama": "I dati di esempio su questo dispositivo verranno eliminati e tornerai alla schermata iniziale.",
   "evetKapat": "Sì, chiudi",
   "katilinca": "Chi fa parte del gruppo vede tutte le preghiere che hai segnato, anche quelle dei giorni passati.",
-  "kodHatirlat": "Se cambi telefono o se i dati del browser vengono cancellati, puoi ritrovare i tuoi dati con il codice personale.",
-  "kodSonra": "Nascondi",
   "cihazNotu": "Solo chi fa parte dei tuoi gruppi può vedere le tue preghiere.",
   "cikar": "Rimuovi",
   "cikarOku": "Rimuovi {ad} dal gruppo",
   "cikarSoru": "Vuoi rimuovere {ad} dal gruppo?",
-  "cikarAciklama": "Il link d’invito non cambia. Da ora in poi, chiunque usi il link dovrà aspettare la tua approvazione, anche se accede con Google.",
+  "cikarAciklama": "Il link d’invito non cambia. Da ora in poi, chiunque usi il link dovrà aspettare la tua approvazione.",
   "evetCikar": "Sì, rimuovi",
   "cikarildi": "{ad} non fa più parte del gruppo",
-  "telefon": "Il tuo codice personale",
-  "telefonAciklama": "Ogni persona ha il suo codice personale. Se cambi telefono o vuoi usare un altro dispositivo, inseriscilo nella schermata iniziale per ritrovare i tuoi dati. Per invitare qualcuno nel gruppo, invece, manda il link d’invito che trovi in Gruppo. Chi conosce il tuo codice personale può accedere a tuo nome, quindi non condividerlo.",
-  "telefonVar": "Hai già ottenuto un codice. Se ne ottieni uno nuovo, il vecchio smette di funzionare.",
-  "kodAl": "Ottieni codice personale",
-  "koduAl": "Ottieni il codice",
-  "kodYenile": "Ottieni un nuovo codice",
-  "kodYenileSoru": "Vuoi un nuovo codice personale?",
-  "kodSakla": "Questo codice non verrà più mostrato. Copialo ora e conservalo in un posto sicuro.",
   "hesapSil": "Elimina tutti i miei dati",
   "hesapSilSoru": "Vuoi eliminare tutti i tuoi dati?",
   "hesapSilAciklama": "Il tuo nome, le tue preghiere e le tue note verranno eliminati per sempre dal server. Non puoi annullare questa operazione.",
@@ -295,17 +271,17 @@
   "gizlilikAd": "Privacy",
   "googleDevam": "Continua con Google",
   "googleIpucu": "Il gruppo non può vedere il tuo indirizzo email. Puoi cambiare il tuo nome più avanti.",
-  "googlesiz": "Continua senza Google",
-  "googlesizDavet": "Entra solo con il mio nome",
   "yaDa": "o",
   "googleHesap": "Il tuo account Google",
   "googleBagla": "Una volta collegato l’account, ti basta toccare «Continua con Google» su un altro telefono o browser per aprire il tuo registro.",
   "googleBaglaDugme": "Collega il mio account Google",
   "googleBagli": "Account collegato. Tocca «Continua con Google» su un altro telefono o browser per aprire il tuo registro.",
   "googleBaglandi": "Il tuo account Google è collegato",
-  "googleHatirlat": "Collega il tuo account Google per non perdere i tuoi dati se cambi telefono o browser.",
+  "googleHatirlat": "Ora si accede con Google. Basta collegare il tuo account una sola volta per non perdere mai i tuoi dati.",
   "davetGeldiGoogle": "Scegli il tuo account Google per entrare nel gruppo.",
-  "cikisGoogle": "I tuoi dati non verranno eliminati. Per rientrare, tocca «Continua con Google»."
+  "davetAciklamaGoogle": "Chi apre il link sceglie il proprio account Google ed entra nel gruppo.",
+  "baskaGrup": "Un altro gruppo",
+  "davetKodumVar": "Ho un codice d’invito"
  },
  "sayfa": {
   "title": "Registro delle preghiere per famiglia e persone amiche",
@@ -334,10 +310,10 @@
        "I gruppi che crei o di cui entri a far parte",
        "Le preghiere che segni (in orario o qada) e le tue note del giorno",
        "Un numero casuale assegnato al tuo dispositivo per riconoscerlo",
-       "Solo se accedi con Google: il nome, l’indirizzo email e l’indirizzo dell’immagine del profilo che Google ci invia"
+       "Il nome, l’indirizzo email e l’indirizzo dell’immagine del profilo che Google ci invia quando accedi con Google"
       ]
      },
-     "Non ti chiediamo il numero di telefono, una password o la tua posizione. Accedere con Google è facoltativo: puoi entrare anche inserendo un nome. Questa pagina non vede mai la tua password di Google. La pagina non contiene pubblicità e non traccia le visite. Non è obbligatorio usare il tuo vero nome."
+     "Non ti chiediamo il numero di telefono, una password o la tua posizione. Accedi con il tuo account Google. Questa pagina non vede mai la tua password di Google. La pagina non contiene pubblicità e non traccia le visite. Il tuo nome viene dal tuo account Google. Nella schermata Profilo puoi cambiarlo come vuoi."
     ]
    },
    {
@@ -358,8 +334,8 @@
     "h": "Come elimino i miei dati?",
     "b": [
      "Quando scegli <strong>Profilo → Elimina tutti i miei dati</strong>, il tuo nome, le tue preghiere, le tue note e le tue iscrizioni ai gruppi vengono eliminati subito dal server. Se hai effettuato l’accesso con Google, viene eliminato subito anche il tuo indirizzo email. Se nel gruppo non resta nessun’altra persona, viene eliminato anche il gruppo.",
-     "<strong>Esci</strong> non elimina i tuoi dati: puoi rientrare con il tuo account Google o con il tuo codice personale.",
-     "I dati eliminati non si possono recuperare. Se hai perso il telefono, il tuo account Google non è collegato e non hai nemmeno il tuo codice personale, scrivi all’indirizzo qui sotto."
+     "<strong>Esci</strong> non elimina i tuoi dati. Puoi rientrare con il tuo account Google.",
+     "I dati eliminati non si possono recuperare. Se non riesci ad accedere al tuo account Google, scrivi all’indirizzo qui sotto."
     ]
    }
   ]
@@ -377,9 +353,9 @@
      "b": [
       {
        "ol": [
-        "Inserisci il tuo nome e quello del gruppo, poi crea il gruppo.",
+        "Accedi con Google e dai un nome al tuo gruppo.",
         "Dalla schermata Gruppo, manda il link d’invito o il codice d’invito di 8 caratteri.",
-        "Chi apre il link può accedere con Google ed entrare subito. Chi preferisce non usare Google inserisce il proprio nome ed entra quando accetti la richiesta."
+        "Chi apre il link sceglie il proprio account Google ed entra nel gruppo."
        ]
       }
      ]
@@ -395,7 +371,7 @@
      "h": "Da sapere",
      "b": [
       "Un gruppo può avere fino a 50 persone. Puoi far parte di più gruppi, per esempio uno per la famiglia e uno per le persone amiche.",
-      "Non ti chiediamo il numero di telefono o una password. Se cambi telefono, puoi ritrovare i tuoi dati con il tuo account Google o, se non usi Google, con il codice personale della schermata Profilo."
+      "Non ti chiediamo il numero di telefono o una password. Se cambi telefono, puoi ritrovare i tuoi dati con il tuo account Google."
      ]
     }
    ]

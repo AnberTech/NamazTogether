@@ -7,6 +7,14 @@ import yerel from './yerel.js';
 const MOD = 'nt.mod'; // 'ornek': örnek grup · 'yerel': yalnız deneme script'leri
 const mod = () => { try { return localStorage.getItem(MOD); } catch { return null; } };
 
+// Kısa davet linki: ?K7MN4PQR → ?davet=K7MN4PQR
+const kisa = location.search.match(/^\?([A-Za-z0-9]{8})(?:=?&|=?$)/);
+if (kisa) {
+  const adres = new URL(location.href);
+  adres.search = new URLSearchParams({ davet: kisa[1].toUpperCase() });
+  history.replaceState(null, '', adres);
+}
+
 // Örnekteyken gerçek bir davet linki açıldıysa örnek kapanır.
 if (mod() === 'ornek' && new URLSearchParams(location.search).has('davet')) {
   await yerel.sifirla();

@@ -39,18 +39,11 @@
   "adin": "Tên của bạn",
   "grupKur": "Tạo nhóm",
   "kodumVar": "Tôi có mã",
-  "kodun": "Mã của bạn",
-  "kodIpucu": {
-   "bos": "Người mời bạn vào nhóm sẽ gửi mã mời (8 ký tự). Bạn lấy mã cá nhân (16 ký tự) ở màn hình Hồ sơ của mình để mở lại dữ liệu tại đây.",
-   "davet": "Mã mời gồm 8 ký tự. Hãy nhập thêm tên của bạn để gửi yêu cầu đến người tạo nhóm.",
-   "eksik": "Mã cá nhân gồm 16 ký tự. Hãy nhập tiếp nhé.",
-   "kisisel": "Đây là mã cá nhân của bạn. Bạn không cần nhập tên, dữ liệu của bạn sẽ hiện lại."
-  },
-  "kodEksik": "Bạn chưa nhập đủ mã. Mã mời gồm 8 ký tự, mã cá nhân gồm 16 ký tự.",
+  "kodIpucu": "Người mời bạn vào nhóm sẽ gửi mã mời cho bạn.",
+  "kodEksik": "Mã mời gồm 8 ký tự. Có thể bạn đã nhập thiếu hoặc thừa ký tự.",
   "baskaKod": "Nhập mã khác",
   "davetleDevam": "Tiếp tục với lời mời",
   "istekGonder": "Gửi yêu cầu tham gia",
-  "devamEt": "Tiếp tục",
   "grupAdi": "Tên nhóm",
   "davetKodu": "Mã mời",
   "davetKoduAlan": "Mã mời gồm 8 ký tự",
@@ -62,10 +55,8 @@
   "grupAdiGerekli": "Vui lòng đặt tên cho nhóm.",
   "kodGerekli": "Vui lòng nhập mã.",
   "misafir": "Khách",
-  "tekrarHosgeldin": "Mừng bạn trở lại! Bạn đã đăng xuất trên điện thoại này. Hãy nhập mã cá nhân để tiếp tục từ lần trước.",
   "hataKodu": {
    "kod-bulunamadi": "Không tìm thấy nhóm nào có mã này. Vui lòng kiểm tra lại mã.",
-   "kurtarma-bulunamadi": "Không tìm thấy mã cá nhân này. Nếu bạn đã lấy mã mới thì mã cũ không còn hiệu lực.",
    "kod-gerekli": "Vui lòng nhập mã.",
    "istek-yok": "Yêu cầu này không còn hiệu lực.",
    "istek-siniri": "Hiện có quá nhiều yêu cầu đang chờ duyệt. Hãy thử lại sau.",
@@ -76,7 +67,6 @@
    "yetki-yok": "Chỉ người tạo nhóm mới có thể làm việc này.",
    "zaten-acik": "Đã có một hồ sơ đang mở trên thiết bị này. Hãy tải lại trang.",
    "tarih-gecersiz": "Bạn không thể chọn ngày này.",
-   "kurtarma-gerekli": "Hãy lấy mã cá nhân trước khi đăng xuất.",
    "baglanti-yok": "Không thể kết nối. Vui lòng kiểm tra kết nối mạng rồi thử lại.",
    "google-olmadi": "Không đăng nhập được bằng Google. Bạn thử lại nhé?",
    "google-dolu": "Tài khoản Google này đã được liên kết với một hồ sơ khác. Để chuyển sang hồ sơ đó, hãy đăng xuất tại đây rồi chạm vào “Tiếp tục bằng Google”."
@@ -114,7 +104,6 @@
   "sahipHayir": "Không phải tôi",
   "sahipRed": "Đã rõ, trình duyệt không được liên kết",
   "baglandi": "Đã liên kết trình duyệt mới với hồ sơ của bạn",
-  "kisiselKodBurada": "Đây là mã cá nhân của bạn. Hãy nhập mã mời gồm 8 ký tự vào đây.",
   "bugun": "Hôm nay",
   "dun": "Hôm qua",
   "oncekiGun": "Ngày trước",
@@ -200,18 +189,17 @@
   "hafta": "Tuần",
   "grup": "Nhóm",
   "davet": "Mời",
-  "davetAciklama": "Dùng liên kết này để mời người khác vào nhóm. Ai đăng nhập bằng Google sẽ vào nhóm ngay. Ai chỉ nhập tên sẽ vào nhóm khi người tạo nhóm duyệt yêu cầu.",
+  "davetAciklama": "Ai mở liên kết sẽ nhập tên và vào nhóm khi người tạo nhóm duyệt yêu cầu.",
   "linkKopyala": "Sao chép liên kết",
   "koduKopyala": "Sao chép mã",
   "paylas": "Chia sẻ",
   "kopyalandi": "Đã sao chép",
   "kopyalanamadi": "Không sao chép được. Bạn có thể tự nhập mã {kod}",
-  "paylasMetni": "Tham gia nhóm ‘{grup}’ để chúng ta cùng theo dõi các lễ nguyện nhé!",
+  "paylasMetni": "Tham gia nhóm ‘{grup}’ của chúng mình để cùng theo dõi 5 lễ nguyện mỗi ngày nhé!",
   "uyeler": "Thành viên",
   "uyeSayisi": {
    "other": "{n} người"
   },
-  "gruplarim": "Nhóm của tôi",
   "seciliGrup": "Nhóm đang mở",
   "yeniGrup": "Tạo nhóm mới",
   "kodlaKatil": "Tham gia bằng mã",
@@ -221,9 +209,7 @@
   "kaydet": "Lưu",
   "cikisYap": "Đăng xuất",
   "cikisSoru": "Đăng xuất?",
-  "cikisAciklama": "Dữ liệu của bạn vẫn được giữ lại. Bạn sẽ cần mã cá nhân để đăng nhập lại. Nếu chưa có sẵn mã, hãy hủy và lấy mã mới.",
-  "cikisKodSoru": "Hãy lấy mã cá nhân trước",
-  "cikisKodAciklama": "Vì không dùng mật khẩu nên sau khi đăng xuất, bạn chỉ có thể mở lại dữ liệu bằng mã này. Hãy lưu mã rồi chạm lại vào ‘Đăng xuất’.",
+  "cikisAciklama": "Dữ liệu của bạn vẫn được giữ lại. Hãy chạm vào “Tiếp tục bằng Google” để đăng nhập lại.",
   "rengin": "Màu của bạn",
   "renkler": [
    "Xanh dương",
@@ -257,23 +243,13 @@
   "ornekKapatAciklama": "Dữ liệu mẫu trên thiết bị này sẽ bị xóa và bạn sẽ trở về màn hình chào mừng.",
   "evetKapat": "Có, đóng",
   "katilinca": "Các thành viên trong nhóm xem được toàn bộ lịch sử lễ nguyện của bạn, kể cả những ngày trước.",
-  "kodHatirlat": "Nếu bạn đổi điện thoại hoặc dữ liệu trình duyệt bị xóa, bạn có thể dùng mã cá nhân để mở lại dữ liệu của mình.",
-  "kodSonra": "Ẩn",
   "cihazNotu": "Chỉ những người cùng nhóm với bạn mới xem được các lễ nguyện bạn đã đánh dấu.",
   "cikar": "Gỡ",
   "cikarOku": "Gỡ {ad} khỏi nhóm",
   "cikarSoru": "Gỡ {ad} khỏi nhóm?",
-  "cikarAciklama": "Liên kết mời vẫn giữ nguyên. Từ giờ, bất kỳ ai mở liên kết này đều phải chờ bạn duyệt yêu cầu tham gia, kể cả khi họ đăng nhập bằng Google.",
+  "cikarAciklama": "Liên kết mời vẫn giữ nguyên. Từ giờ, bất kỳ ai mở liên kết này đều phải chờ bạn duyệt yêu cầu tham gia.",
   "evetCikar": "Có, gỡ",
   "cikarildi": "Đã gỡ {ad} khỏi nhóm",
-  "telefon": "Mã cá nhân của bạn",
-  "telefonAciklama": "Mỗi người có một mã cá nhân riêng. Khi đổi điện thoại hoặc muốn dùng thiết bị khác, hãy nhập mã này ở màn hình chào mừng để mở lại dữ liệu của bạn. Mã này không dùng để mời người khác vào nhóm. Để mời, hãy gửi liên kết mời ở màn hình Nhóm. Bất kỳ ai biết mã cá nhân của bạn đều có thể đăng nhập dưới tên bạn, nên đừng chia sẻ mã này.",
-  "telefonVar": "Bạn đã lấy mã rồi. Nếu bạn lấy mã mới, mã cũ sẽ hết hiệu lực.",
-  "kodAl": "Lấy mã cá nhân của tôi",
-  "koduAl": "Lấy mã",
-  "kodYenile": "Lấy mã mới",
-  "kodYenileSoru": "Lấy mã cá nhân mới?",
-  "kodSakla": "Mã này sẽ không hiển thị lại. Hãy sao chép ngay và lưu ở nơi an toàn.",
   "hesapSil": "Xóa toàn bộ dữ liệu của tôi",
   "hesapSilSoru": "Xóa toàn bộ dữ liệu của bạn?",
   "hesapSilAciklama": "Tên, dữ liệu lễ nguyện và ghi chú của bạn sẽ bị xóa vĩnh viễn khỏi máy chủ. Bạn không thể hoàn tác việc này.",
@@ -287,17 +263,17 @@
   "gizlilikAd": "Quyền riêng tư",
   "googleDevam": "Tiếp tục bằng Google",
   "googleIpucu": "Các thành viên trong nhóm không xem được email của bạn. Bạn có thể đổi tên sau.",
-  "googlesiz": "Tiếp tục không dùng Google",
-  "googlesizDavet": "Chỉ dùng tên của tôi để tham gia",
   "yaDa": "hoặc",
   "googleHesap": "Tài khoản Google của bạn",
   "googleBagla": "Sau khi liên kết, bạn chỉ cần chạm vào “Tiếp tục bằng Google” trên điện thoại hoặc trình duyệt khác để mở lại dữ liệu của mình.",
   "googleBaglaDugme": "Liên kết tài khoản Google của tôi",
   "googleBagli": "Đã liên kết. Hãy chạm vào “Tiếp tục bằng Google” trên điện thoại hoặc trình duyệt khác để mở lại dữ liệu của bạn.",
   "googleBaglandi": "Đã liên kết tài khoản Google của bạn",
-  "googleHatirlat": "Hãy liên kết tài khoản Google của bạn để không mất dữ liệu khi đổi điện thoại hoặc trình duyệt.",
+  "googleHatirlat": "Giờ đây, bạn đăng nhập bằng Google. Hãy liên kết tài khoản một lần để không bao giờ mất dữ liệu.",
   "davetGeldiGoogle": "Hãy chọn tài khoản Google của bạn để tham gia nhóm.",
-  "cikisGoogle": "Dữ liệu của bạn vẫn được giữ lại. Hãy chạm vào “Tiếp tục bằng Google” để đăng nhập lại."
+  "davetAciklamaGoogle": "Ai mở liên kết sẽ chọn tài khoản Google của mình để tham gia nhóm.",
+  "baskaGrup": "Nhóm khác",
+  "davetKodumVar": "Tôi có mã mời"
  },
  "sayfa": {
   "title": "Theo dõi lễ nguyện Salah cùng gia đình và bạn bè",
@@ -326,10 +302,10 @@
        "Các nhóm bạn tạo hoặc tham gia",
        "Các lễ nguyện bạn đã đánh dấu (đúng giờ hoặc lễ bù) và ghi chú trong ngày",
        "Một số ngẫu nhiên được gán cho thiết bị của bạn để nhận diện thiết bị",
-       "Chỉ khi bạn đăng nhập bằng Google: tên, địa chỉ email và đường dẫn đến ảnh hồ sơ do Google gửi"
+       "Khi bạn đăng nhập bằng Google: tên, địa chỉ email và đường dẫn đến ảnh hồ sơ do Google gửi"
       ]
      },
-     "Trang web không yêu cầu số điện thoại, mật khẩu hay vị trí của bạn. Bạn không bắt buộc phải đăng nhập bằng Google mà có thể tham gia bằng cách nhập tên. Trang web không bao giờ nhận được mật khẩu Google của bạn. Trang không có quảng cáo và không theo dõi người truy cập. Bạn không cần dùng tên thật."
+     "Trang web không yêu cầu số điện thoại, mật khẩu hay vị trí của bạn. Bạn đăng nhập bằng tài khoản Google của mình. Trang web không bao giờ nhận được mật khẩu Google của bạn. Trang không có quảng cáo và không theo dõi người truy cập. Tên của bạn được lấy từ tài khoản Google. Bạn có thể đổi thành tên tùy ý ở màn hình Hồ sơ."
     ]
    },
    {
@@ -350,8 +326,8 @@
     "h": "Làm sao để xóa dữ liệu?",
     "b": [
      "Khi bạn chọn <strong>Hồ sơ → Xóa toàn bộ dữ liệu của tôi</strong>, tên, dữ liệu lễ nguyện, ghi chú và thông tin thành viên của bạn trong các nhóm sẽ bị xóa ngay khỏi máy chủ. Nếu bạn đã đăng nhập bằng Google, địa chỉ email của bạn cũng sẽ bị xóa ngay khỏi máy chủ. Nếu nhóm không còn ai khác, nhóm cũng sẽ bị xóa.",
-     "Thao tác <strong>Đăng xuất</strong> không xóa dữ liệu của bạn. Bạn có thể đăng nhập lại bằng tài khoản Google hoặc mã cá nhân.",
-     "Dữ liệu đã xóa không thể khôi phục. Nếu bạn bị mất điện thoại, chưa liên kết tài khoản Google và cũng không có mã cá nhân, hãy viết thư đến địa chỉ bên dưới."
+     "Thao tác <strong>Đăng xuất</strong> không xóa dữ liệu của bạn. Bạn có thể đăng nhập lại bằng tài khoản Google.",
+     "Dữ liệu đã xóa không thể khôi phục. Nếu bạn không vào được tài khoản Google của mình, hãy viết thư đến địa chỉ bên dưới."
     ]
    }
   ]
@@ -369,9 +345,9 @@
      "b": [
       {
        "ol": [
-        "Nhập tên của bạn và tên nhóm rồi tạo nhóm.",
+        "Đăng nhập bằng Google rồi đặt tên cho nhóm của bạn.",
         "Gửi liên kết mời hoặc mã mời gồm 8 ký tự từ màn hình Nhóm.",
-        "Người mở liên kết có thể đăng nhập bằng Google để vào nhóm ngay. Ai không muốn đăng nhập bằng Google thì nhập tên và vào nhóm khi bạn duyệt yêu cầu."
+        "Ai mở liên kết sẽ chọn tài khoản Google của mình để tham gia nhóm."
        ]
       }
      ]
@@ -387,7 +363,7 @@
      "h": "Những điều cần biết",
      "b": [
       "Mỗi nhóm có tối đa 50 người. Bạn có thể tham gia nhiều nhóm cùng lúc, chẳng hạn một nhóm gia đình và một nhóm bạn bè.",
-      "Bạn không cần cung cấp số điện thoại hay mật khẩu. Khi đổi điện thoại, bạn có thể mở lại dữ liệu của mình bằng tài khoản Google. Nếu không dùng Google, hãy dùng mã cá nhân ở màn hình Hồ sơ để mở lại dữ liệu."
+      "Bạn không cần cung cấp số điện thoại hay mật khẩu. Khi đổi điện thoại, bạn có thể mở lại dữ liệu của mình bằng tài khoản Google."
      ]
     }
    ]

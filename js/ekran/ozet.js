@@ -1,6 +1,6 @@
 // Özet: kişi kartları ve haftalık karşılaştırma. Sıralama yok; üyeler katılma sırasıyla, ben başta.
 import { buyukHarf, t, tarihKisa, yuzde as yuzdeYaz } from '../metin.js';
-import { h, rozet, temizle, doldur } from '../dom.js';
+import { dilDugmesi, h, rozet, temizle, doldur } from '../dom.js';
 import { HAFTA_EN_FAZLA, gunAyir, ozet, aralik, haftalikTablo, suAnkiSeri, enUzunSeri, buHafta } from '../hesap.js';
 
 export function ozetEkrani(kok, ctx) {
@@ -111,7 +111,7 @@ export function ozetEkrani(kok, ctx) {
     tablo.open = !!acikti;
 
     doldur(kok, 
-      h('header', { class: 'sayfa-ust' }, h('h1', { text: t('ozet') }), ctx.grup() && h('span', { class: 'sayfa-yan', text: ctx.grup().ad })),
+      h('header', { class: 'sayfa-ust' }, h('h1', { text: t('ozet') }), h('div', { class: 'ust-sag' }, ctx.grup() && h('span', { class: 'sayfa-yan', text: ctx.grup().ad }), dilDugmesi())),
       secim, aySecim,
       h('p', { class: 'aralik-yazi', text: aralikYazi }),
       kartlar,

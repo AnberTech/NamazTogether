@@ -39,18 +39,11 @@
   "adin": "Adın",
   "grupKur": "Grup kur",
   "kodumVar": "Kodum var",
-  "kodun": "Kodun",
-  "kodIpucu": {
-   "bos": "Davet kodu (8 hane): seni gruba çağıran gönderir. Kişisel kod (16 hane): kendi Profil ekranından alırsın, kayıtlarını burada açar.",
-   "davet": "Davet kodu 8 hanelidir. Adını da yaz, isteğin grubu kurana gitsin.",
-   "eksik": "Kişisel kod 16 hanelidir. Yazmaya devam et.",
-   "kisisel": "Bu senin kişisel kodun. Ad yazmana gerek yok, kayıtların geri gelecek."
-  },
-  "kodEksik": "Kod tamam değil. Davet kodu 8, kişisel kod 16 hanelidir.",
+  "kodIpucu": "Davet kodunu, seni gruba çağıran kişi gönderir.",
+  "kodEksik": "Davet kodu 8 hanelidir. Eksik ya da fazla yazmış olabilirsin.",
   "baskaKod": "Başka bir kod yaz",
   "davetleDevam": "Davetle devam et",
   "istekGonder": "Katılma isteği gönder",
-  "devamEt": "Devam et",
   "grupAdi": "Grubun adı",
   "davetKodu": "Davet kodu",
   "davetKoduAlan": "8 haneli davet kodu",
@@ -62,10 +55,8 @@
   "grupAdiGerekli": "Gruba bir ad verir misin?",
   "kodGerekli": "Kodu yazar mısın?",
   "misafir": "Misafir",
-  "tekrarHosgeldin": "Tekrar hoş geldin! Bu telefondan çıkış yapmıştın. Kişisel kodunu yaz, kaldığın yerden devam et.",
   "hataKodu": {
    "kod-bulunamadi": "Bu kodla bir grup bulunamadı. Kodu kontrol eder misin?",
-   "kurtarma-bulunamadi": "Bu kişisel kod bulunamadı. Yeni bir kod aldıysan eskisi geçersizdir.",
    "kod-gerekli": "Kodu yazar mısın?",
    "istek-yok": "Bu istek artık geçerli değil.",
    "istek-siniri": "Şu an çok fazla bekleyen istek var. Sonra tekrar dene.",
@@ -76,7 +67,6 @@
    "yetki-yok": "Bunu yalnız grubu kuran yapabilir.",
    "zaten-acik": "Bu cihazda zaten bir kayıt açık. Sayfayı yenile.",
    "tarih-gecersiz": "Bu tarih seçilemiyor.",
-   "kurtarma-gerekli": "Çıkmadan önce kişisel kodunu almalısın.",
    "baglanti-yok": "Bağlantı kurulamadı. İnternetini kontrol edip tekrar dener misin?",
    "google-olmadi": "Google ile giriş tamamlanamadı. Tekrar dener misin?",
    "google-dolu": "Bu Google hesabı başka bir kayda bağlı. O kayda geçmek için buradan çıkıp “Google ile devam et” de."
@@ -112,7 +102,6 @@
   "sahipHayir": "Ben değilim",
   "sahipRed": "Tamam, bağlanmadı",
   "baglandi": "Yeni tarayıcı kaydına bağlandı",
-  "kisiselKodBurada": "Bu senin kişisel kodun. Buraya 8 haneli davet kodunu yaz.",
   "bugun": "Bugün",
   "dun": "Dün",
   "oncekiGun": "Önceki gün",
@@ -188,16 +177,15 @@
   "hafta": "Hafta",
   "grup": "Grup",
   "davet": "Davet",
-  "davetAciklama": "Başkalarını bu gruba çağırmak için. Google ile giren hemen katılır; adını yazarak giren, grubu kuran onaylayınca katılır.",
+  "davetAciklama": "Linki açan adını yazar, grubu kuran onaylayınca katılır.",
   "linkKopyala": "Linki kopyala",
   "koduKopyala": "Kodu kopyala",
   "paylas": "Paylaş",
   "kopyalandi": "Kopyalandı",
   "kopyalanamadi": "Kopyalanamadı. Kodu elle yazabilirsin: {kod}",
-  "paylasMetni": "{grup} grubuna katıl, namazları birlikte takip edelim.",
+  "paylasMetni": "“{grup}” grubumuza katıl, beş vakti birlikte takip edelim.",
   "uyeler": "Üyeler",
   "uyeSayisi": "{n} kişi",
-  "gruplarim": "Gruplarım",
   "seciliGrup": "Açık olan grup",
   "yeniGrup": "Yeni grup kur",
   "kodlaKatil": "Kodla katıl",
@@ -207,9 +195,7 @@
   "kaydet": "Kaydet",
   "cikisYap": "Çıkış yap",
   "cikisSoru": "Çıkış yapılsın mı?",
-  "cikisAciklama": "Kayıtların silinmez. Geri girmek için kişisel kodun gerekir; kodun yanında değilse vazgeçip yeni bir kod al.",
-  "cikisKodSoru": "Önce kişisel kodunu al",
-  "cikisKodAciklama": "Şifre olmadığı için çıktıktan sonra kayıtlarına yalnız bu kodla dönebilirsin. Kodu kaydettikten sonra tekrar “Çıkış yap”a dokun.",
+  "cikisAciklama": "Kayıtların silinmez. “Google ile devam et” diyerek geri girersin.",
   "rengin": "Rengin",
   "renkler": [
    "Mavi",
@@ -243,23 +229,13 @@
   "ornekKapatAciklama": "Bu cihazdaki örnek veriler silinir ve karşılama ekranına dönersin.",
   "evetKapat": "Evet, kapat",
   "katilinca": "Gruptakiler vakit kayıtlarının hepsini görür, eski günler dahil.",
-  "kodHatirlat": "Telefonun değişir ya da tarayıcı verilerin silinirse kayıtlarına kişisel kodunla dönersin.",
-  "kodSonra": "Gizle",
   "cihazNotu": "Vakitlerini yalnız gruplarındaki kişiler görür.",
   "cikar": "Çıkar",
   "cikarOku": "{ad} adlı üyeyi gruptan çıkar",
   "cikarSoru": "{ad} gruptan çıkarılsın mı?",
-  "cikarAciklama": "Davet linki aynı kalır. Bundan sonra linkle gelen herkes, Google ile girse de, senin onayını bekler.",
+  "cikarAciklama": "Davet linki aynı kalır. Bundan sonra linkle gelen herkes senin onayını bekler.",
   "evetCikar": "Evet, çıkar",
   "cikarildi": "{ad} gruptan çıkarıldı",
-  "telefon": "Kişisel kodun",
-  "telefonAciklama": "Herkesin kendi kişisel kodu vardır. Telefonun değişirse ya da başka bir cihazda kullanmak istersen girişte bu kodu yazar, kendi kayıtlarına dönersin. Gruba birini çağırmak için değildir; onun için Grup ekranındaki davet linkini gönder. Kodu bilen senin yerine girebilir, kimseyle paylaşma.",
-  "telefonVar": "Daha önce bir kod aldın. Yenisini alırsan eskisi geçersiz olur.",
-  "kodAl": "Kişisel kodumu al",
-  "koduAl": "Kodu al",
-  "kodYenile": "Yeni kod al",
-  "kodYenileSoru": "Yeni kişisel kod alınsın mı?",
-  "kodSakla": "Bu kod bir daha gösterilmez. Şimdi kopyalayıp güvenli bir yere kaydet.",
   "hesapSil": "Kaydımı tamamen sil",
   "hesapSilSoru": "Bütün kaydın silinsin mi?",
   "hesapSilAciklama": "Adın, vakitlerin ve notların sunucudan kalıcı olarak silinir. Geri alınamaz.",
@@ -271,21 +247,21 @@
   "gizlilikAd": "Gizlilik",
   "googleDevam": "Google ile devam et",
   "googleIpucu": "Gruptakiler e-postanı görmez. Adını sonra değiştirebilirsin.",
-  "googlesiz": "Google olmadan devam et",
-  "googlesizDavet": "Google olmadan, adımla gir",
   "yaDa": "ya da",
   "googleHesap": "Google hesabın",
   "googleBagla": "Bağlarsan başka bir telefon ya da tarayıcıda “Google ile devam et” demen yeter; kendi kaydın açılır.",
   "googleBaglaDugme": "Google hesabımı bağla",
   "googleBagli": "Bağlı. Başka bir telefon ya da tarayıcıda “Google ile devam et” de, kendi kaydın açılır.",
   "googleBaglandi": "Google hesabın bağlandı",
-  "googleHatirlat": "Telefonun ya da tarayıcın değişirse kaydın kaybolmasın: Google hesabını bağla.",
+  "googleHatirlat": "Artık Google ile giriliyor. Hesabını bir kez bağla, kaydın hiç kaybolmasın.",
   "davetGeldiGoogle": "Google hesabını seç, gruba gir.",
-  "cikisGoogle": "Kayıtların silinmez. “Google ile devam et” diyerek geri girersin."
+  "davetAciklamaGoogle": "Linki açan, Google hesabını seçip gruba girer.",
+  "baskaGrup": "Başka bir grup",
+  "davetKodumVar": "Davet kodum var"
  },
  "sayfa": {
   "title": "Birlikte Namaz Takibi: Aile ve Arkadaş Grubu",
-  "desc": "Aileni ve arkadaşlarını tek linkle davet et, beş vakti birlikte işaretleyin. Kaza takibi, aylık takvim ve özet. Ücretsiz; uygulama, üyelik ve şifre yok.",
+  "desc": "Aileni ve arkadaşlarını tek linkle davet et, beş vakti birlikte işaretleyin. Kaza takibi, aylık takvim ve özet. Ücretsiz; uygulama ve şifre yok.",
   "js": "Sayfanın çalışması için tarayıcıda JavaScript açık olmalı.",
   "don": "NamazTogether'a dön",
   "ac": "NamazTogether'ı aç",
@@ -310,10 +286,10 @@
        "Kurduğun ya da katıldığın gruplar",
        "Vakit işaretlerin (vaktinde ya da kaza) ve günün notları",
        "Seni tanımak için cihazına verilen rastgele bir numara",
-       "Yalnız Google ile girersen: Google'ın gönderdiği ad, e-posta adresi ve profil resmi adresi"
+       "Google ile girince Google'ın gönderdiği ad, e-posta adresi ve profil resmi adresi"
       ]
      },
-     "Telefon numarası, şifre ya da konum istenmez. Google ile girmek zorunlu değildir; adını yazarak da katılabilirsin. Google şifreni bu sayfa görmez. Sayfada reklam ve ziyaretçi takibi yoktur. Gerçek adını yazmak zorunda değilsin."
+     "Telefon numarası, şifre ya da konum istenmez. Girişte Google hesabın kullanılır; Google şifreni bu sayfa görmez. Sayfada reklam ve ziyaretçi takibi yoktur. Adın Google hesabından gelir; Profil ekranından istediğin gibi değiştirebilirsin."
     ]
    },
    {
@@ -334,8 +310,8 @@
     "h": "Nasıl silinir?",
     "b": [
      "<strong>Profil → Kaydımı tamamen sil</strong> dediğinde adın, vakitlerin, notların ve grup üyeliklerin ve Google ile girdiysen e-postan sunucudan hemen silinir. Grupta başka kimse kalmadıysa grup da silinir.",
-     "<strong>Çıkış yap</strong> kayıtlarını silmez; Google hesabınla ya da kişisel kodunla geri girebilirsin.",
-     "Silinen kayıt geri getirilemez. Telefonunu kaybettiysen, Google hesabın bağlı değilse ve kişisel kodun da yoksa aşağıdaki adrese yaz."
+     "<strong>Çıkış yap</strong> kayıtlarını silmez; Google hesabınla geri girebilirsin.",
+     "Silinen kayıt geri getirilemez. Google hesabına giremiyorsan aşağıdaki adrese yaz."
     ]
    }
   ]
@@ -353,9 +329,9 @@
      "b": [
       {
        "ol": [
-        "Adını ve grubun adını yaz, grubu kur.",
+        "Google ile gir, grubuna bir ad ver.",
         "Grup ekranından davet linkini ya da 8 haneli kodu gönder.",
-        "Linki açan Google ile girer ve hemen katılır; istemeyen adını yazar, sen onaylayınca katılır."
+        "Linki açan Google hesabını seçer ve gruba katılır."
        ]
       }
      ]
@@ -371,7 +347,7 @@
      "h": "Bilmen iyi olur",
      "b": [
       "Bir grupta en fazla 50 kişi olabilir. Aynı anda birden fazla grupta yer alabilirsin, örneğin biri ailen, biri arkadaşların için.",
-      "Telefon numarası ya da şifre istenmez. Telefonun değişirse Google hesabınla, Google kullanmıyorsan Profil ekranından aldığın kişisel kodla kaydına dönersin."
+      "Telefon numarası ya da şifre istenmez. Telefonun değişirse Google hesabınla kaydına dönersin."
      ]
     }
    ]

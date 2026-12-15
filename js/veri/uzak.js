@@ -8,12 +8,11 @@ const ADRES = 'https://ipjtcuidxpzvvqmdlajx.supabase.co';
 const ANAHTAR = 'sb_publishable_Xs6Z0xl5BKpARpl__UDGDw_FtLZghPw'; // herkese açık anahtar, gizli değildir
 const OTURUM = 'nt.oturum';
 const HAL = 'nt.hal.v1';
-const CIKIS = 'nt.cikis'; // bu cihazdan çıkış yapıldı: karşılama önce kişisel kodu sorar
 const GIRIS = 'nt.giris'; // Google'a gidip dönene kadar: doğrulama anahtarı, yazılan ad, davet
 const GOOGLE = 'nt.google'; // Google girişi sunucuda açık mı (son bilinen)
 const YOKLAMA = 8000;
 const OTURUM_YOK = new Set(['refresh_token_not_found', 'refresh_token_already_used', 'session_not_found', 'session_expired', 'user_not_found', 'user_banned', 'invalid_grant']);
-const BOS = { surum: null, ben: null, kurtarma: false, google: false, gruplar: [], istekler: [], onaylar: [], bekleyen: [], kayitlar: {}, notlar: {} };
+const BOS = { surum: null, ben: null, google: false, gruplar: [], istekler: [], onaylar: [], bekleyen: [], kayitlar: {}, notlar: {} };
 
 const dinleyiciler = new Set();
 let hal = halOku();
@@ -244,12 +243,12 @@ async function googleSor() {
 const veri = {
   uzak: true,
 
-  /** Google girişi açık mı? Son bilinen cevap; googleSor sunucuya sorar. */
+  /** Google girişi açık mı? Son bilinen cevap; googleSor sunucuya sorar, cevap alamazsa açık sayar. */
   googleAcik: () => !!oku(GOOGLE),
-  googleSor: () => googleSor().catch(() => !!oku(GOOGLE)),
+  googleSor: () => googleSor().catch(() => true),
   googleBagli: () => !!hal.google,
   /** Google'a gider, sayfa kapanır. bagla: açık olan kayda Google hesabı eklenir. Dönüşü googleDonus karşılar. */
-  async googleBasla({ bagla = false, ad = '', grupAdi = '' } = {}) {
+  async googleBasla({ bagla = false, davet } = {}) {
     const anahtar = b64(crypto.getRandomValues(new Uint8Array(48)));
     const ozet = b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(anahtar)));
     const p = new URLSearchParams(location.search);
@@ -266,10 +265,10 @@ const veri = {
       if (y.durum !== 200 || !y.veri?.url) throw hata('google-olmadi');
       hedef = y.veri.url;
     }
-    sakla(GIRIS, { anahtar, bagla, ad: ad.trim(), grupAdi: grupAdi.trim(), davet: p.get('davet'), grup: p.get('grup') });
+    sakla(GIRIS, { anahtar, bagla, davet: davet || p.get('davet') });
     location.assign(hedef);
   },
-  /** Google'dan dönüldüyse oturumu açar: { bagla, ad, grupAdi } ya da { bagla, hata }. Dönüş değilse null. */
+  /** Google'dan dönüldüyse oturumu açar: { bagla, ad } ya da { bagla, hata }. Dönüş değilse null. */
   async googleDonus() {
     const u = new URL(location.href);
     const capa = new URLSearchParams(u.hash.slice(1));
@@ -280,7 +279,7 @@ const veri = {
     const g = oku(GIRIS);
     sakla(GIRIS, null);
     for (const k of ['code', 'error', 'error_code', 'error_description']) u.searchParams.delete(k);
-    for (const k of ['davet', 'grup']) if (g?.[k]) u.searchParams.set(k, g[k]);
+    if (g?.davet) u.searchParams.set('davet', g.davet);
     u.hash = '';
     history.replaceState(null, '', u);
     if (!g) return null;
@@ -295,11 +294,10 @@ const veri = {
         return c.veri;
       });
     } catch (h) { return { bagla, hata: h.kod || 'google-olmadi' }; }
-    sakla(CIKIS, null);
     if (bagla) hal.surum = null;
     else { hal = { ...BOS }; halYaz(); }
     const tam = String(y.user?.user_metadata?.full_name || y.user?.user_metadata?.name || '').trim().split(/\s+/);
-    return { bagla, grupAdi: g.grupAdi, ad: (g.ad || (tam.length > 1 ? tam.slice(0, -1) : tam).join(' ')).slice(0, 24) }; // soyadı alınmaz
+    return { bagla, ad: (tam.length > 1 ? tam.slice(0, -1) : tam).join(' ').slice(0, 24) }; // soyadı alınmaz
   },
 
   async oturum() {
@@ -317,26 +315,12 @@ const veri = {
     return ben;
   },
 
-  /** Kurtarma koduyla bu cihazı var olan kişiye bağlar. */
-  async kurtar(kod) {
-    const ben = await islem('nt_kurtar', { p_kod: kod }, { ac: true });
-    sakla(CIKIS, null);
-    yokla();
-    return ben;
-  },
-  /** Yeni kurtarma kodu (XXXX-XXXX-XXXX-XXXX); eskisi geçersiz olur. */
-  async kurtarmaKodu() {
-    return (await islem('nt_kurtarma_kodu')).match(/.{4}/g).join('-');
-  },
-  kurtarmaVar: () => !!hal.kurtarma,
-  /** Bu cihazdan çıkış yapılmış ve henüz geri girilmemiş mi? */
-  cikilmis: () => !!oku(CIKIS),
-  cikisUnut: () => sakla(CIKIS, null),
-
   profilGuncelle: ({ ad, renk } = {}) => islem('nt_profil', { p_ad: ad ?? null, p_renk: renk ?? null }),
   grupOlustur: (ad) => islem('nt_grup_olustur', { p_ad: ad, p_bugun: gunStr() }),
   /** Üyeysem grup; değilsem istek açılır: { bekliyor: true, id, ad }. */
   kodlaKatil: (kod) => islem('nt_katil', { p_kod: kod }),
+  /** Davet kodunun grup adı; kod yanlışsa ya da bağlantı yoksa null. Oturum gerekmez. */
+  davetAdi: (kod) => istek('/rest/v1/rpc/nt_davet', { p_kod: kod }).then((y) => (y.durum === 200 ? y.veri : null), () => null),
   bekleyenler: () => ({ istekler: hal.istekler, onaylar: hal.onaylar, bekleyen: hal.bekleyen }),
   /** karar: 'kabul' | 'red' | 'esle' (hedef: var olan üye). Yalnız kurucu. */
   istekYanitla: (grupId, kisiId, karar, hedef) => islem('nt_istek_yanitla', { p_grup: grupId, p_kisi: kisiId, p_karar: karar, p_hedef: hedef ?? null }),
@@ -383,13 +367,11 @@ const veri = {
   },
   notlariDinle: (cb) => abone(() => kopya(hal.notlar), cb),
 
-  /** Bu cihazdan çıkar; kayıtlar durur, Google ya da kurtarma koduyla geri girilir. */
+  /** Bu cihazdan çıkar; kayıtlar durur, Google ile geri girilir. */
   async cikis() {
-    const google = hal.google;
     await gonder(null, null, () => cagir('nt_cikis'));
     const jeton = oku(OTURUM)?.jeton;
-    if (google && jeton) await istek('/auth/v1/logout?scope=local', {}, jeton).catch(() => {});
-    sakla(CIKIS, google ? null : 1);
+    if (jeton) await istek('/auth/v1/logout?scope=local', {}, jeton).catch(() => {});
     sakla(OTURUM, null);
     hal = { ...BOS };
     halYaz();

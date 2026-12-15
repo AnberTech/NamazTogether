@@ -39,18 +39,11 @@
   "adin": "Je naam",
   "grupKur": "Nieuwe groep",
   "kodumVar": "Ik heb een code",
-  "kodun": "Je code",
-  "kodIpucu": {
-   "bos": "De uitnodigingscode (8 tekens) krijg je van degene die je uitnodigt voor een groep. Je persoonlijke code (16 tekens) haal je op via ‘Profiel’. Daarmee kun je hier je eigen gegevens openen.",
-   "davet": "Een uitnodigingscode heeft 8 tekens. Vul ook je naam in. Je verzoek gaat dan naar degene die de groep heeft aangemaakt.",
-   "eksik": "Een persoonlijke code heeft 16 tekens. Typ nog even verder.",
-   "kisisel": "Dit is je persoonlijke code. Je hoeft geen naam in te vullen. Je krijgt je gegevens weer te zien."
-  },
-  "kodEksik": "De code is nog niet compleet. Een uitnodigingscode heeft 8 tekens en een persoonlijke code 16.",
+  "kodIpucu": "De uitnodigingscode krijg je van degene die je uitnodigt voor de groep.",
+  "kodEksik": "Een uitnodigingscode heeft 8 tekens. Misschien heb je te weinig of te veel tekens getypt.",
   "baskaKod": "Andere code invoeren",
   "davetleDevam": "Verder met de uitnodiging",
   "istekGonder": "Aanmeldverzoek sturen",
-  "devamEt": "Verder",
   "grupAdi": "Groepsnaam",
   "davetKodu": "Uitnodigingscode",
   "davetKoduAlan": "Uitnodigingscode van 8 tekens",
@@ -62,10 +55,8 @@
   "grupAdiGerekli": "Geef je groep een naam.",
   "kodGerekli": "Vul de code in.",
   "misafir": "Gast",
-  "tekrarHosgeldin": "Welkom terug! Je bent op deze telefoon uitgelogd. Vul je persoonlijke code in om verder te gaan waar je gebleven was.",
   "hataKodu": {
    "kod-bulunamadi": "Er is geen groep gevonden met deze code. Controleer de code.",
-   "kurtarma-bulunamadi": "Deze persoonlijke code is niet gevonden. Heb je een nieuwe code opgehaald? Dan werkt de oude niet meer.",
    "kod-gerekli": "Vul de code in.",
    "istek-yok": "Dit verzoek is niet meer geldig.",
    "istek-siniri": "Er staan momenteel te veel verzoeken open. Probeer het later opnieuw.",
@@ -76,7 +67,6 @@
    "yetki-yok": "Alleen degene die de groep heeft aangemaakt, kan dit doen.",
    "zaten-acik": "Op dit apparaat is al een profiel geopend. Vernieuw de pagina.",
    "tarih-gecersiz": "Je kunt deze datum niet kiezen.",
-   "kurtarma-gerekli": "Haal je persoonlijke code op voordat je uitlogt.",
    "baglanti-yok": "Kan geen verbinding maken. Controleer je internetverbinding en probeer het opnieuw.",
    "google-olmadi": "Inloggen met Google is niet gelukt. Wil je het nog eens proberen?",
    "google-dolu": "Dit Google-account is gekoppeld aan andere gegevens. Wil je die gegevens openen? Kies hier dan ‘Uitloggen’ en tik op ‘Doorgaan met Google’."
@@ -115,7 +105,6 @@
   "sahipHayir": "Dat ben ik niet",
   "sahipRed": "Oké, de browser is niet gekoppeld",
   "baglandi": "De nieuwe browser is aan je gegevens gekoppeld",
-  "kisiselKodBurada": "Dit is je persoonlijke code. Vul hier de uitnodigingscode van 8 tekens in.",
   "bugun": "Vandaag",
   "dun": "Gisteren",
   "oncekiGun": "Vorige dag",
@@ -206,19 +195,18 @@
   "hafta": "Week",
   "grup": "Groep",
   "davet": "Uitnodigen",
-  "davetAciklama": "Hiermee nodig je anderen uit voor deze groep. Wie inlogt met Google, wordt meteen lid. Wie alleen een naam invult, wordt lid zodra degene die de groep heeft aangemaakt het verzoek goedkeurt.",
+  "davetAciklama": "Wie de link opent, vult zijn of haar naam in en wordt lid zodra degene die de groep heeft aangemaakt het verzoek goedkeurt.",
   "linkKopyala": "Link kopiëren",
   "koduKopyala": "Code kopiëren",
   "paylas": "Delen",
   "kopyalandi": "Gekopieerd",
   "kopyalanamadi": "Kopiëren is niet gelukt. Je kunt de code {kod} zelf overtypen.",
-  "paylasMetni": "Doe mee met ‘{grup}’. Dan houden we samen onze gebeden bij.",
+  "paylasMetni": "Doe mee met onze groep ‘{grup}’. Dan houden we samen de vijf dagelijkse gebeden bij.",
   "uyeler": "Leden",
   "uyeSayisi": {
    "one": "{n} persoon",
    "other": "{n} personen"
   },
-  "gruplarim": "Mijn groepen",
   "seciliGrup": "Geopende groep",
   "yeniGrup": "Nieuwe groep aanmaken",
   "kodlaKatil": "Lid worden met een code",
@@ -228,9 +216,7 @@
   "kaydet": "Opslaan",
   "cikisYap": "Uitloggen",
   "cikisSoru": "Uitloggen?",
-  "cikisAciklama": "Je gegevens blijven bewaard. Om weer in te loggen heb je je persoonlijke code nodig. Heb je die niet bij de hand? Annuleer dan en haal een nieuwe code op.",
-  "cikisKodSoru": "Haal eerst je persoonlijke code op",
-  "cikisKodAciklama": "Je hebt geen wachtwoord. Na het uitloggen kun je alleen met deze code weer bij je gegevens. Bewaar de code en tik dan opnieuw op ‘Uitloggen’.",
+  "cikisAciklama": "Je gegevens blijven bewaard. Tik op ‘Doorgaan met Google’ om weer in te loggen.",
   "rengin": "Je kleur",
   "renkler": [
    "Blauw",
@@ -264,23 +250,13 @@
   "ornekKapatAciklama": "De voorbeeldgegevens op dit apparaat worden verwijderd en je keert terug naar het welkomstscherm.",
   "evetKapat": "Ja, sluiten",
   "katilinca": "Groepsleden zien al je afgevinkte gebeden, ook die van eerdere dagen.",
-  "kodHatirlat": "Krijg je een nieuwe telefoon of worden je browsergegevens gewist? Met je persoonlijke code krijg je weer toegang tot je gegevens.",
-  "kodSonra": "Verbergen",
   "cihazNotu": "Alleen mensen in je groepen kunnen je gebeden zien.",
   "cikar": "Verwijderen",
   "cikarOku": "{ad} uit de groep verwijderen",
   "cikarSoru": "{ad} uit de groep verwijderen?",
-  "cikarAciklama": "De uitnodigingslink blijft hetzelfde. Vanaf nu moet iedereen die de link gebruikt op je goedkeuring wachten, ook wie inlogt met Google.",
+  "cikarAciklama": "De uitnodigingslink blijft hetzelfde. Vanaf nu moet iedereen die de link gebruikt op je goedkeuring wachten.",
   "evetCikar": "Ja, verwijderen",
   "cikarildi": "{ad} is uit de groep verwijderd",
-  "telefon": "Je persoonlijke code",
-  "telefonAciklama": "Iedereen heeft een eigen persoonlijke code. Heb je een nieuwe telefoon of wil je een ander apparaat gebruiken? Vul deze code in op het welkomstscherm om weer bij je gegevens te kunnen. Deze code is niet bedoeld om iemand uit te nodigen voor de groep. Stuur daarvoor de uitnodigingslink via ‘Groep’. Iedereen die je persoonlijke code kent, kan als jou inloggen. Deel de code dus met niemand.",
-  "telefonVar": "Je hebt al een code opgehaald. Als je een nieuwe ophaalt, werkt de oude niet meer.",
-  "kodAl": "Persoonlijke code ophalen",
-  "koduAl": "Code ophalen",
-  "kodYenile": "Nieuwe code ophalen",
-  "kodYenileSoru": "Nieuwe persoonlijke code ophalen?",
-  "kodSakla": "Je krijgt deze code maar één keer te zien. Kopieer de code nu en bewaar die op een veilige plek.",
   "hesapSil": "Al mijn gegevens verwijderen",
   "hesapSilSoru": "Al je gegevens verwijderen?",
   "hesapSilAciklama": "Je naam, gebeden en notities worden definitief van de server verwijderd. Dit kun je niet ongedaan maken.",
@@ -295,17 +271,17 @@
   "gizlilikAd": "Privacy",
   "googleDevam": "Doorgaan met Google",
   "googleIpucu": "De groep kan je e-mailadres niet zien. Je kunt je naam later wijzigen.",
-  "googlesiz": "Doorgaan zonder Google",
-  "googlesizDavet": "Lid worden met alleen mijn naam",
   "yaDa": "of",
   "googleHesap": "Je Google-account",
   "googleBagla": "Zodra je Google-account is gekoppeld, hoef je op een andere telefoon of in een andere browser alleen op ‘Doorgaan met Google’ te tikken. Je krijgt dan je eigen gegevens te zien.",
   "googleBaglaDugme": "Mijn Google-account koppelen",
   "googleBagli": "Gekoppeld. Tik op een andere telefoon of in een andere browser op ‘Doorgaan met Google’. Je krijgt dan je eigen gegevens te zien.",
   "googleBaglandi": "Je Google-account is gekoppeld",
-  "googleHatirlat": "Koppel je Google-account, zodat je je gegevens niet kwijtraakt als je een andere telefoon of browser gaat gebruiken.",
+  "googleHatirlat": "Je logt nu in met Google. Koppel je Google-account één keer, zodat je je gegevens nooit kwijtraakt.",
   "davetGeldiGoogle": "Kies je Google-account om lid te worden van de groep.",
-  "cikisGoogle": "Je gegevens blijven bewaard. Tik op ‘Doorgaan met Google’ om weer in te loggen."
+  "davetAciklamaGoogle": "Wie de link opent, kiest zijn of haar Google-account en wordt lid van de groep.",
+  "baskaGrup": "Andere groep",
+  "davetKodumVar": "Ik heb een uitnodigingscode"
  },
  "sayfa": {
   "title": "Gebeden bijhouden met familie en vrienden",
@@ -334,10 +310,10 @@
        "De groepen die je aanmaakt of waarvan je lid wordt",
        "Je afgevinkte gebeden (op tijd of qada) en je dagnotities",
        "Een willekeurig nummer waarmee je apparaat wordt herkend",
-       "Alleen als je inlogt met Google: je naam, je e-mailadres en het webadres van je profielfoto, zoals Google die doorgeeft"
+       "Als je inlogt met Google: je naam, je e-mailadres en het webadres van je profielfoto, zoals Google die doorgeeft"
       ]
      },
-     "Er wordt niet gevraagd om je telefoonnummer, wachtwoord of locatie. Inloggen met Google is niet verplicht: je kunt ook lid worden door een naam in te vullen. Deze pagina kan je Google-wachtwoord nooit zien. De pagina bevat geen advertenties en volgt bezoekers niet. Je hoeft je echte naam niet te gebruiken."
+     "Er wordt niet gevraagd om je telefoonnummer, wachtwoord of locatie. Je logt in met je Google-account. Deze pagina kan je Google-wachtwoord nooit zien. De pagina bevat geen advertenties en volgt bezoekers niet. Je naam komt uit je Google-account. Op het scherm ‘Profiel’ kun je elke naam kiezen die je wilt."
     ]
    },
    {
@@ -358,8 +334,8 @@
     "h": "Hoe verwijder ik mijn gegevens?",
     "b": [
      "Kies je voor <strong>Profiel → Al mijn gegevens verwijderen</strong>, dan worden je naam, gebeden, notities en groepslidmaatschappen meteen van de server verwijderd. Als je met Google hebt ingelogd, geldt dat ook voor je e-mailadres. Als er niemand meer in de groep zit, wordt ook de groep verwijderd.",
-     "Als je kiest voor <strong>Uitloggen</strong>, blijven je gegevens bewaard. Met je Google-account of je persoonlijke code kun je weer inloggen.",
-     "Verwijderde gegevens kunnen niet worden hersteld. Ben je je telefoon kwijt, is je Google-account niet gekoppeld en heb je ook je persoonlijke code niet meer? Schrijf dan naar het adres hieronder."
+     "Als je kiest voor <strong>Uitloggen</strong>, blijven je gegevens bewaard. Met je Google-account kun je weer inloggen.",
+     "Verwijderde gegevens kunnen niet worden hersteld. Kun je niet inloggen op je Google-account? Schrijf dan naar het adres hieronder."
     ]
    }
   ]
@@ -377,9 +353,9 @@
      "b": [
       {
        "ol": [
-        "Vul je naam en een groepsnaam in en maak de groep aan.",
+        "Log in met Google en geef je groep een naam.",
         "Deel via ‘Groep’ de uitnodigingslink of de uitnodigingscode van 8 tekens.",
-        "Wie de link opent en inlogt met Google, wordt meteen lid. Wie liever niet met Google inlogt, vult zijn of haar naam in en wordt lid zodra je het verzoek goedkeurt."
+        "Wie de link opent, kiest zijn of haar Google-account en wordt lid van de groep."
        ]
       }
      ]
@@ -395,7 +371,7 @@
      "h": "Goed om te weten",
      "b": [
       "Een groep kan maximaal 50 leden hebben. Je kunt tegelijk in meerdere groepen zitten, bijvoorbeeld één voor familie en één voor vrienden.",
-      "Er wordt niet gevraagd om je telefoonnummer of wachtwoord. Krijg je een nieuwe telefoon? Dan krijg je met je Google-account weer toegang tot je gegevens. Gebruik je geen Google? Dan kan dat met je persoonlijke code uit ‘Profiel’."
+      "Er wordt niet gevraagd om je telefoonnummer of wachtwoord. Krijg je een nieuwe telefoon? Dan krijg je met je Google-account weer toegang tot je gegevens."
      ]
     }
    ]

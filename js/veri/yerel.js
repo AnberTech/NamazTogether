@@ -93,7 +93,7 @@ export function kodDuzelt(kod) {
 function kodUret() {
   let kod;
   do {
-    const sayilar = crypto.getRandomValues(new Uint8Array(6));
+    const sayilar = crypto.getRandomValues(new Uint8Array(8));
     kod = [...sayilar].map((n) => KOD_HARFLERI[n % KOD_HARFLERI.length]).join('');
   } while (Object.values(depo.gruplar).some((g) => g.kod === kod));
   return kod;

@@ -61,13 +61,13 @@
   <link rel="icon" href="../simge/simge.svg?v=2" type="image/svg+xml">
   <link rel="icon" href="../simge/simge-192.png?v=2" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="../simge/simge-180.png?v=2">
-  <link rel="stylesheet" href="../css/stil.css?v=1.5.0">
+  <link rel="stylesheet" href="../css/stil.css?v=1.5.1">
   <script>
     // Dil ve tema ilk boyamadan önce uygulanır (parlama olmasın).
     try {
       var ds = ["tr","en","ar","cs","da","de","el","es","es-MX","fa","fi","fr","he","hi","hu","id","it","ja","ko","ms","nb","nl","pl","pt-BR","pt-PT","ro","ru","sv","th","uk","vi","zh-Hans","zh-Hant"], l = location, kod = "th", s = JSON.parse(localStorage.getItem('nt.ayar') || '{}').dil, h = null;
       if (s && ds.indexOf(s) >= 0) { if (kod === 'tr' && s !== 'tr') h = s; }
-      else if (!s && /[?&]davet=/.test(l.search) && !localStorage.getItem('nt.oturum')) {
+      else if (!s && /[?&]davet=|^\?[A-Za-z0-9]{8}(=?&|=?$)/.test(l.search) && !localStorage.getItem('nt.oturum')) {
         var bul = function (x) { x = x.toLowerCase(); if (/^zh/.test(x)) return /hant|tw|hk|mo/.test(x) ? 'zh-Hant' : 'zh-Hans'; if (x === 'pt') return 'pt-BR'; if (/^no|^nn/.test(x)) return 'nb';
           if (/^es-(?!es)/.test(x)) return 'es-MX'; return ds.find(function (d) { return d.toLowerCase() === x; }) || ds.find(function (d) { return d === x.split('-')[0]; }); };
         var istek = (navigator.languages || [navigator.language]).map(bul).filter(Boolean);

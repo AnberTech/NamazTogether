@@ -39,18 +39,11 @@
   "adin": "Nimesi",
   "grupKur": "Uusi ryhmä",
   "kodumVar": "Minulla on koodi",
-  "kodun": "Koodisi",
-  "kodIpucu": {
-   "bos": "Kutsukoodi (8 merkkiä): sen lähettää henkilö, joka kutsuu sinut ryhmään. Henkilökohtainen koodi (16 merkkiä): saat sen omasta Profiili-näkymästäsi, ja se avaa tietosi täällä.",
-   "davet": "Kutsukoodissa on 8 merkkiä. Lisää myös nimesi, niin pyyntösi lähtee ryhmän perustajalle.",
-   "eksik": "Henkilökohtaisessa koodissa on 16 merkkiä. Jatka kirjoittamista.",
-   "kisisel": "Tämä on henkilökohtainen koodisi. Nimeä ei tarvitse kirjoittaa, tietosi palautuvat."
-  },
-  "kodEksik": "Koodi ei ole valmis. Kutsukoodissa on 8 merkkiä ja henkilökohtaisessa koodissa 16.",
+  "kodIpucu": "Kutsukoodin saat henkilöltä, joka kutsui sinut ryhmään.",
+  "kodEksik": "Kutsukoodissa on 8 merkkiä. Olet ehkä kirjoittanut liian vähän tai liian monta merkkiä.",
   "baskaKod": "Syötä toinen koodi",
   "davetleDevam": "Jatka kutsulla",
   "istekGonder": "Lähetä liittymispyyntö",
-  "devamEt": "Jatka",
   "grupAdi": "Ryhmän nimi",
   "davetKodu": "Kutsukoodi",
   "davetKoduAlan": "8 merkin kutsukoodi",
@@ -62,10 +55,8 @@
   "grupAdiGerekli": "Anna ryhmälle nimi.",
   "kodGerekli": "Syötä koodi.",
   "misafir": "Vieras",
-  "tekrarHosgeldin": "Tervetuloa takaisin! Kirjauduit ulos tällä puhelimella. Syötä henkilökohtainen koodisi, niin pääset jatkamaan siitä, mihin jäit.",
   "hataKodu": {
    "kod-bulunamadi": "Tällä koodilla ei löytynyt ryhmää. Tarkista koodi.",
-   "kurtarma-bulunamadi": "Tätä henkilökohtaista koodia ei löytynyt. Jos hankit uuden koodin, vanha ei enää toimi.",
    "kod-gerekli": "Syötä koodi.",
    "istek-yok": "Tämä pyyntö ei ole enää voimassa.",
    "istek-siniri": "Odottavia pyyntöjä on tällä hetkellä liikaa. Yritä myöhemmin uudelleen.",
@@ -76,7 +67,6 @@
    "yetki-yok": "Vain ryhmän perustaja voi tehdä tämän.",
    "zaten-acik": "Tällä laitteella on jo tiedot auki. Päivitä sivu.",
    "tarih-gecersiz": "Tätä päivämäärää ei voi valita.",
-   "kurtarma-gerekli": "Hanki henkilökohtainen koodisi ennen uloskirjautumista.",
    "baglanti-yok": "Yhteyttä ei saatu. Tarkista nettiyhteytesi ja yritä uudelleen.",
    "google-olmadi": "Googlella kirjautuminen ei onnistunut. Voisitko yrittää uudelleen?",
    "google-dolu": "Tämä Google-tili on yhdistetty toisiin tietoihin. Jos haluat siirtyä niihin, kirjaudu täällä ulos ja napauta ”Jatka Googlella”."
@@ -115,7 +105,6 @@
   "sahipHayir": "Se en ole minä",
   "sahipRed": "Selvä, sitä ei yhdistetty",
   "baglandi": "Uusi selain on yhdistetty tietoihisi",
-  "kisiselKodBurada": "Tämä on henkilökohtainen koodisi. Syötä tähän 8 merkin kutsukoodi.",
   "bugun": "Tänään",
   "dun": "Eilen",
   "oncekiGun": "Edellinen päivä",
@@ -206,19 +195,18 @@
   "hafta": "Viikko",
   "grup": "Ryhmä",
   "davet": "Kutsu",
-  "davetAciklama": "Tällä voit kutsua muita tähän ryhmään. Googlella kirjautuva liittyy mukaan heti. Pelkän nimen kirjoittava liittyy mukaan, kun ryhmän perustaja hyväksyy pyynnön.",
+  "davetAciklama": "Linkin avaava henkilö kirjoittaa nimensä ja liittyy mukaan, kun ryhmän perustaja hyväksyy pyynnön.",
   "linkKopyala": "Kopioi linkki",
   "koduKopyala": "Kopioi koodi",
   "paylas": "Jaa",
   "kopyalandi": "Kopioitu",
   "kopyalanamadi": "Kopiointi ei onnistunut. Voit kirjoittaa koodin käsin: {kod}",
-  "paylasMetni": "Liity ryhmään ”{grup}”, niin seurataan rukouksiamme yhdessä.",
+  "paylasMetni": "Liity ryhmäämme ”{grup}”, niin seurataan viittä päivittäistä rukousta yhdessä.",
   "uyeler": "Jäsenet",
   "uyeSayisi": {
    "one": "{n} henkilö",
    "other": "{n} henkilöä"
   },
-  "gruplarim": "Omat ryhmäni",
   "seciliGrup": "Valittu ryhmä",
   "yeniGrup": "Luo uusi ryhmä",
   "kodlaKatil": "Liity koodilla",
@@ -228,9 +216,7 @@
   "kaydet": "Tallenna",
   "cikisYap": "Kirjaudu ulos",
   "cikisSoru": "Kirjaudutaanko ulos?",
-  "cikisAciklama": "Tietojasi ei poisteta. Tarvitset henkilökohtaisen koodisi palataksesi takaisin; jos sinulla ei ole sitä tallessa, peruuta ja hanki uusi.",
-  "cikisKodSoru": "Hanki ensin henkilökohtainen koodisi",
-  "cikisKodAciklama": "Salasanaa ei ole, joten uloskirjautumisen jälkeen tämä koodi on ainoa tapa palata tietoihisi. Tallenna koodi ja napauta sitten ”Kirjaudu ulos” uudelleen.",
+  "cikisAciklama": "Tietojasi ei poisteta. Pääset takaisin napauttamalla ”Jatka Googlella”.",
   "rengin": "Värisi",
   "renkler": [
    "Sininen",
@@ -264,23 +250,13 @@
   "ornekKapatAciklama": "Esimerkkitiedot poistetaan tältä laitteelta ja palaat aloitusnäkymään.",
   "evetKapat": "Kyllä, sulje",
   "katilinca": "Ryhmän jäsenet näkevät kaikki rukousmerkintäsi, myös menneet päivät.",
-  "kodHatirlat": "Jos vaihdat puhelinta tai selaimen tiedot tyhjennetään, henkilökohtainen koodisi palauttaa tietosi.",
-  "kodSonra": "Piilota",
   "cihazNotu": "Vain ryhmiesi jäsenet näkevät rukouksesi.",
   "cikar": "Poista",
   "cikarOku": "Poista {ad} ryhmästä",
   "cikarSoru": "Poistetaanko {ad} ryhmästä?",
-  "cikarAciklama": "Kutsulinkki pysyy samana. Tästä lähtien kaikki linkin kautta tulevat odottavat hyväksyntääsi, vaikka kirjautuisivat Googlella.",
+  "cikarAciklama": "Kutsulinkki pysyy samana. Tästä lähtien kaikki linkin kautta tulevat odottavat hyväksyntääsi.",
   "evetCikar": "Kyllä, poista",
   "cikarildi": "{ad} poistettiin ryhmästä",
-  "telefon": "Henkilökohtainen koodisi",
-  "telefonAciklama": "Jokaisella on oma henkilökohtainen koodi. Jos vaihdat puhelinta tai haluat käyttää toista laitetta, syötä tämä koodi aloitusnäkymässä palataksesi tietoihisi. Sillä ei kutsuta muita ryhmään; sitä varten lähetä kutsulinkki Ryhmä-näkymästä. Kuka tahansa koodin tietävä voi kirjautua sinuna, joten älä jaa sitä.",
-  "telefonVar": "Olet jo hankkinut koodin. Jos hankit uuden, vanha lakkaa toimimasta.",
-  "kodAl": "Hanki henkilökohtainen koodi",
-  "koduAl": "Hanki koodi",
-  "kodYenile": "Hanki uusi koodi",
-  "kodYenileSoru": "Hankitaanko uusi henkilökohtainen koodi?",
-  "kodSakla": "Tätä koodia ei näytetä enää uudelleen. Kopioi se nyt ja säilytä varmassa paikassa.",
   "hesapSil": "Poista tietoni kokonaan",
   "hesapSilSoru": "Poistetaanko kaikki tietosi?",
   "hesapSilAciklama": "Nimesi, rukouksesi ja muistiinpanosi poistetaan palvelimelta pysyvästi. Tätä ei voi perua.",
@@ -295,17 +271,17 @@
   "gizlilikAd": "Tietosuoja",
   "googleDevam": "Jatka Googlella",
   "googleIpucu": "Ryhmä ei näe sähköpostiosoitettasi. Voit vaihtaa nimesi myöhemmin.",
-  "googlesiz": "Jatka ilman Googlea",
-  "googlesizDavet": "Liity pelkällä nimelläni",
   "yaDa": "tai",
   "googleHesap": "Google-tilisi",
   "googleBagla": "Kun tilisi on yhdistetty, riittää, että napautat toisella puhelimella tai toisessa selaimessa ”Jatka Googlella”, niin omat tietosi avautuvat.",
   "googleBaglaDugme": "Yhdistä Google-tilini",
   "googleBagli": "Yhdistetty. Napauta toisella puhelimella tai toisessa selaimessa ”Jatka Googlella”, niin omat tietosi avautuvat.",
   "googleBaglandi": "Google-tilisi on yhdistetty",
-  "googleHatirlat": "Yhdistä Google-tilisi, jotta et menetä tietojasi, jos vaihdat puhelinta tai selainta.",
+  "googleHatirlat": "Nyt kirjaudut Googlella. Yhdistä Google-tilisi kerran, niin tietosi pysyvät tallessa.",
   "davetGeldiGoogle": "Valitse Google-tilisi, niin pääset liittymään ryhmään.",
-  "cikisGoogle": "Tietojasi ei poisteta. Pääset takaisin napauttamalla ”Jatka Googlella”."
+  "davetAciklamaGoogle": "Linkin avaava henkilö valitsee Google-tilinsä ja liittyy ryhmään.",
+  "baskaGrup": "Toinen ryhmä",
+  "davetKodumVar": "Minulla on kutsukoodi"
  },
  "sayfa": {
   "title": "Rukousten seuranta perheelle ja ystäville",
@@ -334,10 +310,10 @@
        "Luomasi ryhmät ja ryhmät, joihin liityt",
        "Rukousmerkintäsi (ajallaan tai qada) ja päivän muistiinpanosi",
        "Laitteellesi annettu satunnainen numero, jotta se voidaan tunnistaa",
-       "Vain jos kirjaudut Googlella: nimi, sähköpostiosoite ja profiilikuvan osoite, jotka Google lähettää"
+       "Kun kirjaudut Googlella: nimi, sähköpostiosoite ja profiilikuvan osoite, jotka Google lähettää"
       ]
      },
-     "Puhelinnumeroa, salasanaa tai sijaintia ei kysytä. Googlella kirjautuminen on vapaaehtoista. Voit liittyä myös kirjoittamalla nimen. Tämä sivu ei koskaan näe Google-tilisi salasanaa. Sivulla ei ole mainoksia eikä kävijäseurantaa. Sinun ei tarvitse käyttää oikeaa nimeäsi."
+     "Puhelinnumeroa, salasanaa tai sijaintia ei kysytä. Kirjaudut Google-tililläsi. Tämä sivu ei koskaan näe Google-tilisi salasanaa. Sivulla ei ole mainoksia eikä kävijäseurantaa. Nimesi tulee Google-tililtäsi, ja voit vaihtaa sen haluamaksesi Profiili-näkymässä."
     ]
    },
    {
@@ -358,8 +334,8 @@
     "h": "Miten poistan tietoni?",
     "b": [
      "Kun valitset <strong>Profiili → Poista tietoni kokonaan</strong>, nimesi, rukouksesi, muistiinpanosi ja ryhmäjäsenyytesi poistetaan palvelimelta heti. Jos kirjauduit Googlella, samalla poistetaan myös sähköpostiosoitteesi. Jos ryhmään ei jää ketään muuta, myös ryhmä poistetaan.",
-     "<strong>Kirjaudu ulos</strong> ei poista tietojasi; voit palata takaisin Google-tililläsi tai henkilökohtaisella koodillasi.",
-     "Poistettuja tietoja ei voi palauttaa. Jos kadotit puhelimesi eikä Google-tiliäsi ole yhdistetty eikä sinulla ole henkilökohtaista koodiasikaan, kirjoita alla olevaan osoitteeseen."
+     "<strong>Kirjaudu ulos</strong> ei poista tietojasi; voit palata takaisin Google-tililläsi.",
+     "Poistettuja tietoja ei voi palauttaa. Jos et pääse kirjautumaan Google-tilillesi, kirjoita alla olevaan osoitteeseen."
     ]
    }
   ]
@@ -377,9 +353,9 @@
      "b": [
       {
        "ol": [
-        "Kirjoita nimesi ja ryhmän nimi ja luo ryhmä.",
+        "Kirjaudu Googlella ja anna ryhmällesi nimi.",
         "Lähetä kutsulinkki tai 8 merkin kutsukoodi Ryhmä-näkymästä.",
-        "Linkin avaava henkilö kirjautuu Googlella ja liittyy mukaan heti. Jos hän ei halua kirjautua Googlella, hän kirjoittaa nimensä ja liittyy mukaan, kun hyväksyt pyynnön."
+        "Linkin avaava henkilö valitsee Google-tilinsä ja liittyy ryhmään."
        ]
       }
      ]
@@ -395,7 +371,7 @@
      "h": "Hyvä tietää",
      "b": [
       "Ryhmässä voi olla enintään 50 henkilöä. Voit olla useassa ryhmässä samanaikaisesti, esimerkiksi yhdessä perheen ja toisessa ystävien kanssa.",
-      "Puhelinnumeroa tai salasanaa ei kysytä. Jos vaihdat puhelinta, pääset takaisin tietoihisi Google-tililläsi. Jos et käytä Googlea, pääset takaisin henkilökohtaisella koodillasi, jonka saat Profiili-näkymästä."
+      "Puhelinnumeroa tai salasanaa ei kysytä. Jos vaihdat puhelinta, pääset takaisin tietoihisi Google-tililläsi."
      ]
     }
    ]

@@ -39,18 +39,11 @@
   "adin": "Nama anda",
   "grupKur": "Kumpulan baharu",
   "kodumVar": "Saya ada kod",
-  "kodun": "Kod anda",
-  "kodIpucu": {
-   "bos": "Kod jemputan (8 aksara): dihantar oleh orang yang menjemput anda ke kumpulan. Kod peribadi (16 aksara): dapatkannya di skrin Profil anda dan gunakannya untuk buka semula rekod anda di sini.",
-   "davet": "Kod jemputan ada 8 aksara. Masukkan juga nama anda supaya permintaan anda dihantar kepada orang yang membuat kumpulan itu.",
-   "eksik": "Kod peribadi ada 16 aksara. Teruskan menaip.",
-   "kisisel": "Ini kod peribadi anda. Tak perlu masukkan nama, rekod anda akan dibuka semula."
-  },
-  "kodEksik": "Kod belum lengkap. Kod jemputan ada 8 aksara, kod peribadi ada 16 aksara.",
+  "kodIpucu": "Kod jemputan diberikan oleh orang yang menjemput anda ke kumpulan.",
+  "kodEksik": "Kod jemputan ada 8 aksara. Anda mungkin menaip terlalu sedikit atau terlalu banyak aksara.",
   "baskaKod": "Masukkan kod lain",
   "davetleDevam": "Teruskan dengan jemputan",
   "istekGonder": "Hantar permintaan untuk menyertai kumpulan",
-  "devamEt": "Teruskan",
   "grupAdi": "Nama kumpulan",
   "davetKodu": "Kod jemputan",
   "davetKoduAlan": "Kod jemputan 8 aksara",
@@ -62,10 +55,8 @@
   "grupAdiGerekli": "Sila berikan nama untuk kumpulan.",
   "kodGerekli": "Sila masukkan kod.",
   "misafir": "Tetamu",
-  "tekrarHosgeldin": "Selamat kembali! Anda sudah log keluar pada telefon ini. Masukkan kod peribadi untuk sambung semula.",
   "hataKodu": {
    "kod-bulunamadi": "Tiada kumpulan dengan kod ini. Sila semak kod itu.",
-   "kurtarma-bulunamadi": "Kod peribadi ini tidak ditemui. Jika anda sudah dapat kod baharu, kod lama tidak lagi berfungsi.",
    "kod-gerekli": "Sila masukkan kod.",
    "istek-yok": "Permintaan ini tidak lagi sah.",
    "istek-siniri": "Terlalu banyak permintaan sedang menunggu. Cuba lagi nanti.",
@@ -76,7 +67,6 @@
    "yetki-yok": "Hanya orang yang membuat kumpulan ini boleh berbuat demikian.",
    "zaten-acik": "Sudah ada rekod yang dibuka pada peranti ini. Muat semula halaman.",
    "tarih-gecersiz": "Tarikh ini tidak boleh dipilih.",
-   "kurtarma-gerekli": "Dapatkan kod peribadi anda sebelum log keluar.",
    "baglanti-yok": "Sambungan gagal. Sila semak sambungan internet dan cuba lagi.",
    "google-olmadi": "Tak dapat log masuk dengan Google. Boleh cuba lagi?",
    "google-dolu": "Akaun Google ini sudah dipautkan pada rekod lain. Untuk beralih ke rekod itu, log keluar di sini dan ketik ‘Teruskan dengan Google’."
@@ -114,7 +104,6 @@
   "sahipHayir": "Bukan saya",
   "sahipRed": "Baik, pautan tidak dibuat",
   "baglandi": "Pelayar baharu sudah dipautkan pada rekod anda",
-  "kisiselKodBurada": "Ini kod peribadi anda. Masukkan kod jemputan 8 aksara di sini.",
   "bugun": "Hari ini",
   "dun": "Semalam",
   "oncekiGun": "Hari sebelumnya",
@@ -200,18 +189,17 @@
   "hafta": "Minggu",
   "grup": "Kumpulan",
   "davet": "Jemput",
-  "davetAciklama": "Gunakan ini untuk menjemput orang lain ke kumpulan ini. Sesiapa yang log masuk dengan Google terus menyertai kumpulan. Sesiapa yang hanya memasukkan nama boleh menyertai kumpulan selepas orang yang membuatnya memberi kelulusan.",
+  "davetAciklama": "Sesiapa yang membuka pautan itu memasukkan nama dan menyertai kumpulan selepas orang yang membuatnya memberi kelulusan.",
   "linkKopyala": "Salin pautan",
   "koduKopyala": "Salin kod",
   "paylas": "Kongsi",
   "kopyalandi": "Disalin",
   "kopyalanamadi": "Tak dapat disalin. Anda boleh taip kod ini sendiri: {kod}",
-  "paylasMetni": "Jom sertai ‘{grup}’ dan rekod solat kita bersama-sama.",
+  "paylasMetni": "Jom sertai kumpulan kami ‘{grup}’ dan rekod solat lima waktu bersama-sama.",
   "uyeler": "Ahli",
   "uyeSayisi": {
    "other": "{n} orang"
   },
-  "gruplarim": "Kumpulan saya",
   "seciliGrup": "Kumpulan yang sedang dibuka",
   "yeniGrup": "Buat kumpulan baharu",
   "kodlaKatil": "Sertai dengan kod",
@@ -221,9 +209,7 @@
   "kaydet": "Simpan",
   "cikisYap": "Log keluar",
   "cikisSoru": "Log keluar?",
-  "cikisAciklama": "Rekod anda tidak dipadam. Anda perlukan kod peribadi untuk masuk semula. Jika kod itu tiada pada anda, batalkan dan dapatkan kod baharu.",
-  "cikisKodSoru": "Dapatkan kod peribadi dahulu",
-  "cikisKodAciklama": "Tiada kata laluan, jadi selepas log keluar, kod ini satu-satunya cara untuk buka semula rekod anda. Simpan kod itu, kemudian ketik ‘Log keluar’ sekali lagi.",
+  "cikisAciklama": "Rekod anda tidak dipadam. Ketik ‘Teruskan dengan Google’ untuk masuk semula.",
   "rengin": "Warna anda",
   "renkler": [
    "Biru",
@@ -257,23 +243,13 @@
   "ornekKapatAciklama": "Data contoh pada peranti ini akan dipadam dan anda akan kembali ke skrin alu-aluan.",
   "evetKapat": "Ya, tutup",
   "katilinca": "Ahli kumpulan boleh melihat semua rekod solat anda, termasuk rekod hari yang lepas.",
-  "kodHatirlat": "Jika anda tukar telefon atau data pelayar dipadam, gunakan kod peribadi untuk buka semula rekod anda.",
-  "kodSonra": "Sembunyikan",
   "cihazNotu": "Hanya ahli kumpulan yang anda sertai boleh melihat rekod solat anda.",
   "cikar": "Keluarkan",
   "cikarOku": "Keluarkan {ad} daripada kumpulan",
   "cikarSoru": "Keluarkan {ad} daripada kumpulan?",
-  "cikarAciklama": "Pautan jemputan kekal sama. Mulai sekarang, sesiapa yang membuka pautan itu perlu menunggu kelulusan anda, walaupun log masuk dengan Google.",
+  "cikarAciklama": "Pautan jemputan kekal sama. Mulai sekarang, sesiapa yang membuka pautan itu perlu menunggu kelulusan anda.",
   "evetCikar": "Ya, keluarkan",
   "cikarildi": "{ad} telah dikeluarkan daripada kumpulan",
-  "telefon": "Kod peribadi anda",
-  "telefonAciklama": "Setiap orang ada kod peribadi sendiri. Jika anda tukar telefon atau mahu guna peranti lain, masukkan kod ini pada skrin alu-aluan untuk buka semula rekod anda. Kod ini bukan untuk menjemput orang ke kumpulan. Untuk menjemput, hantar pautan jemputan dari skrin Kumpulan. Sesiapa yang tahu kod ini boleh masuk atas nama anda, jadi jangan kongsikannya.",
-  "telefonVar": "Anda sudah dapat kod. Jika anda dapatkan kod baharu, kod lama tidak lagi berfungsi.",
-  "kodAl": "Dapatkan kod peribadi",
-  "koduAl": "Dapatkan kod",
-  "kodYenile": "Dapatkan kod baharu",
-  "kodYenileSoru": "Dapatkan kod peribadi baharu?",
-  "kodSakla": "Kod ini tidak akan dipaparkan lagi. Salin sekarang dan simpan di tempat yang selamat.",
   "hesapSil": "Padam rekod saya sepenuhnya",
   "hesapSilSoru": "Padam semua rekod anda?",
   "hesapSilAciklama": "Nama, rekod solat dan catatan anda akan dipadam daripada pelayan secara kekal. Tindakan ini tidak boleh dibatalkan.",
@@ -287,17 +263,17 @@
   "gizlilikAd": "Privasi",
   "googleDevam": "Teruskan dengan Google",
   "googleIpucu": "Ahli kumpulan tak boleh melihat alamat e-mel anda. Anda boleh tukar nama kemudian.",
-  "googlesiz": "Teruskan tanpa Google",
-  "googlesizDavet": "Sertai dengan nama saya sahaja",
   "yaDa": "atau",
   "googleHesap": "Akaun Google anda",
   "googleBagla": "Selepas akaun dipautkan, anda cuma perlu ketik ‘Teruskan dengan Google’ pada telefon atau pelayar lain untuk buka semula rekod anda sendiri.",
   "googleBaglaDugme": "Pautkan akaun Google saya",
   "googleBagli": "Sudah dipautkan. Ketik ‘Teruskan dengan Google’ pada telefon atau pelayar lain untuk buka semula rekod anda sendiri.",
   "googleBaglandi": "Akaun Google anda sudah dipautkan",
-  "googleHatirlat": "Pautkan akaun Google anda supaya rekod anda tak hilang jika anda tukar telefon atau pelayar.",
+  "googleHatirlat": "Sekarang, anda log masuk dengan Google. Pautkan akaun anda sekali sahaja supaya rekod anda tak hilang.",
   "davetGeldiGoogle": "Pilih akaun Google anda untuk menyertai kumpulan.",
-  "cikisGoogle": "Rekod anda tidak dipadam. Ketik ‘Teruskan dengan Google’ untuk masuk semula."
+  "davetAciklamaGoogle": "Sesiapa yang membuka pautan itu memilih akaun Google sendiri dan menyertai kumpulan.",
+  "baskaGrup": "Kumpulan lain",
+  "davetKodumVar": "Saya ada kod jemputan"
  },
  "sayfa": {
   "title": "Rekod Solat untuk Keluarga dan Rakan",
@@ -326,10 +302,10 @@
        "Kumpulan yang anda buat atau sertai",
        "Tanda solat anda (dalam waktu atau qada) dan catatan harian anda",
        "Nombor rawak yang diberikan kepada peranti anda supaya peranti itu boleh dikenal pasti",
-       "Hanya jika anda log masuk dengan Google: nama, alamat e-mel dan alamat gambar profil yang dihantar oleh Google"
+       "Apabila anda log masuk dengan Google: nama, alamat e-mel dan alamat gambar profil yang dihantar oleh Google"
       ]
      },
-     "Kami tidak meminta nombor telefon, kata laluan atau lokasi. Log masuk dengan Google tidak wajib; anda juga boleh menyertai kumpulan dengan memasukkan nama. Halaman ini tidak pernah menerima kata laluan Google anda. Halaman ini tidak memaparkan iklan atau menjejak pelawat. Anda tak perlu guna nama sebenar."
+     "Kami tidak meminta nombor telefon, kata laluan atau lokasi. Anda log masuk dengan akaun Google anda; halaman ini tidak pernah menerima kata laluan Google anda. Halaman ini tidak memaparkan iklan atau menjejak pelawat. Nama anda diambil daripada akaun Google anda. Anda boleh tukar nama itu kepada apa-apa nama yang anda suka pada skrin Profil."
     ]
    },
    {
@@ -350,8 +326,8 @@
     "h": "Bagaimana cara memadamkannya?",
     "b": [
      "Apabila anda memilih <strong>Profil → Padam rekod saya sepenuhnya</strong>, nama, rekod solat, catatan dan keahlian kumpulan anda (serta alamat e-mel anda jika anda log masuk dengan Google) dipadam serta-merta daripada pelayan. Jika tiada ahli lain yang tinggal, kumpulan itu juga dipadam.",
-     "<strong>Log keluar</strong> tidak memadam rekod anda. Anda boleh masuk semula dengan akaun Google atau kod peribadi anda.",
-     "Rekod yang dipadam tidak boleh dipulihkan. Jika telefon anda hilang, akaun Google anda tidak dipautkan dan anda juga tiada kod peribadi, hubungi kami di alamat di bawah."
+     "<strong>Log keluar</strong> tidak memadam rekod anda. Anda boleh masuk semula dengan akaun Google anda.",
+     "Rekod yang dipadam tidak boleh dipulihkan. Jika anda tak dapat log masuk ke akaun Google anda, tulis kepada kami di alamat di bawah."
     ]
    }
   ]
@@ -369,9 +345,9 @@
      "b": [
       {
        "ol": [
-        "Masukkan nama anda dan nama kumpulan, kemudian buat kumpulan itu.",
+        "Log masuk dengan Google dan berikan nama untuk kumpulan anda.",
         "Hantar pautan jemputan atau kod jemputan 8 aksara dari skrin Kumpulan.",
-        "Sesiapa yang membuka pautan itu boleh log masuk dengan Google dan terus menyertai kumpulan. Orang yang tak mahu guna Google boleh masukkan nama dan menyertai kumpulan selepas anda meluluskannya."
+        "Sesiapa yang membuka pautan itu memilih akaun Google sendiri dan menyertai kumpulan."
        ]
       }
      ]
@@ -387,7 +363,7 @@
      "h": "Perkara yang elok diketahui",
      "b": [
       "Satu kumpulan boleh memuatkan hingga 50 orang. Anda boleh sertai beberapa kumpulan serentak, contohnya satu untuk keluarga dan satu lagi untuk rakan.",
-      "Kami tidak meminta nombor telefon atau kata laluan. Jika anda tukar telefon, anda boleh buka semula rekod anda dengan akaun Google anda atau, jika anda tak guna Google, dengan kod peribadi dari skrin Profil."
+      "Kami tidak meminta nombor telefon atau kata laluan. Jika anda tukar telefon, anda boleh buka semula rekod anda dengan akaun Google anda."
      ]
     }
    ]

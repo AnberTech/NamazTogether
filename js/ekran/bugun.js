@@ -1,7 +1,7 @@
 // Bugün: seçili günün beş vakti, kendi serim, grubun o günkü durumu, günün notu.
 // İşaretleme sırasında odak ve animasyon bozulmasın diye bu ekran yerinde güncellenir.
 import { SAGDAN, t, tarihUzun } from '../metin.js';
-import { googleDugmesi, h, ikon, boncuk, rozet, temizle } from '../dom.js';
+import { dilDugmesi, googleDugmesi, h, ikon, boncuk, rozet, temizle } from '../dom.js';
 import { VAKITLER, HAFTA_EN_FAZLA, gunEkle, haftaGunu, gunToplami, suAnkiSeri, enUzunSeri, buHafta } from '../hesap.js';
 import { yayCiz } from './yay.js';
 import { bekleyenler, istekSatiri } from './istek.js';
@@ -18,13 +18,14 @@ export function bugunEkrani(kok, ctx) {
   // --- Üst bölüm: gün gezinme + yay + sayı ---
   const onceki = h('button', { type: 'button', class: 'gun-dugme', 'data-odak': 'onceki', onClick: () => ctx.gunSec(gunEkle(durum.seciliGun, -1)) });
   const sonraki = h('button', { type: 'button', class: 'gun-dugme', 'data-odak': 'sonraki', 'aria-label': t('sonrakiGun'), onClick: () => ctx.gunSec(gunEkle(durum.seciliGun, 1)) }, ikon('sag', 22));
+  const dil = dilDugmesi('ustte'); // bugündeyken sonraki günün yeri boştur
   const baslik = h('h1', { class: 'gun-baslik' });
   const altTarih = h('p', { class: 'gun-tarih' });
   const yay = yayCiz();
   const sayi = h('p', { class: 'gun-sayi', dir: 'ltr' });
   const altSatir = h('div', { class: 'gun-alt' });
   const ust = h('header', { class: 'gun-ust' },
-    h('div', { class: 'gun-gezinme' }, onceki, h('div', { class: 'gun-orta', 'aria-live': 'polite' }, baslik, altTarih), sonraki),
+    h('div', { class: 'gun-gezinme' }, onceki, h('div', { class: 'gun-orta', 'aria-live': 'polite' }, baslik, altTarih), h('div', { class: 'gun-sag' }, sonraki, dil)),
     h('div', { class: 'gun-yay' }, yay.svg, sayi),
     altSatir,
   );
@@ -51,17 +52,10 @@ export function bugunEkrani(kok, ctx) {
   // --- Alt bölümler ---
   const seriKutu = h('section', { class: 'kart seri-kart', 'aria-label': t('serim') });
   const grupKutu = h('section', { class: 'kart grup-kart' });
-  const kodKutu = h('section', { class: 'kart kod-kart', hidden: true },
-    h('p', { text: t('kodHatirlat') }),
-    h('div', { class: 'dugme-sira' },
-      h('a', { class: 'dugme', href: '#profil', text: t('kodAl') }),
-      h('button', { type: 'button', class: 'dugme ikincil', text: t('kodSonra'), onClick: () => ctx.hatirlatmaKapat() })),
-  );
   const googleKutu = h('section', { class: 'kart google-kart', hidden: true },
     h('p', { text: t('googleHatirlat') }),
     h('div', { class: 'dugme-sira' },
-      googleDugmesi(t('googleBaglaDugme'), () => ctx.dene(() => ctx.veri.googleBasla({ bagla: true })), 'google-bagla'),
-      h('button', { type: 'button', class: 'dugme ikincil', text: t('kodSonra'), onClick: () => ctx.googleSonra() })),
+      googleDugmesi(t('googleBaglaDugme'), () => ctx.dene(() => ctx.veri.googleBasla({ bagla: true })), 'google-bagla')),
   );
   const notAlani = h('textarea', { id: 'gun-not', class: 'giris not-alani', rows: 2, maxlength: 280, placeholder: t('notOrnek'), 'data-odak': 'not' });
   const notDurum = h('span', { class: 'not-durum', role: 'status' });
@@ -91,8 +85,8 @@ export function bugunEkrani(kok, ctx) {
 
   const istekKutu = h('div', { class: 'istek-kutu' });
   kok.append(
-    h('div', { class: 'bugun-sol' }, ust, istekKutu, liste),
-    h('div', { class: 'bugun-sag' }, googleKutu, seriKutu, grupKutu, notKutu, kodKutu),
+    h('div', { class: 'bugun-sol' }, ust, istekKutu, googleKutu, liste),
+    h('div', { class: 'bugun-sag' }, seriKutu, grupKutu, notKutu),
   );
 
   // Yana kaydırınca gün değişir (sağa: önceki gün). Ekran kenarı tarayıcının geri hareketine bırakılır.
@@ -165,7 +159,7 @@ export function bugunEkrani(kok, ctx) {
     onceki.setAttribute('aria-label', bugunMu ? t('dun') : t('oncekiGun'));
     onceki.classList.toggle('yazili', yazili);
     sonraki.disabled = bugunMu;
-    sonraki.classList.toggle('gizli', bugunMu);
+    sonraki.hidden = !(dil.hidden = !bugunMu);
 
     // yay ve sayı
     yay.ayarla(kayit);
@@ -219,9 +213,7 @@ export function bugunEkrani(kok, ctx) {
     istekKutu.hidden = !satir;
 
     grupCiz(gun);
-    // Kişisel kod önerisi: gerçek kayıtta, en az iki günlük kaydı olup kod almamış kişiye
-    googleKutu.hidden = !(ctx.veri.uzak && ctx.veri.googleAcik() && !ctx.veri.googleBagli() && ctx.ayar.googleHatirlat);
-    kodKutu.hidden = !(ctx.veri.uzak && !ctx.veri.googleBagli() && !ctx.veri.googleAcik() && ctx.ayar.kodHatirlat && !ctx.veri.kurtarmaVar() && Object.keys(benim).length > 1);
+    googleKutu.hidden = !(ctx.veri.uzak && ctx.veri.googleAcik() && !ctx.veri.googleBagli());
 
     // not (yazarken üzerine yazma; gün değişirse bekleyen not kendi gününe kaydedilir)
     if (gunDegisti && bekleyenNot) notKaydet();

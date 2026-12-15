@@ -39,18 +39,11 @@
   "adin": "Seu nome",
   "grupKur": "Novo grupo",
   "kodumVar": "Tenho um código",
-  "kodun": "Seu código",
-  "kodIpucu": {
-   "bos": "Código de convite (8 caracteres): enviado por quem convida você para um grupo. Código pessoal (16 caracteres): você gera na sua tela Perfil e usa para abrir seus registros aqui.",
-   "davet": "O código de convite tem 8 caracteres. Coloque também seu nome, e seu pedido vai para quem criou o grupo.",
-   "eksik": "O código pessoal tem 16 caracteres. Continue digitando.",
-   "kisisel": "Este é o seu código pessoal. Não precisa digitar o nome, seus registros vão voltar."
-  },
-  "kodEksik": "O código está incompleto. O código de convite tem 8 caracteres e o código pessoal tem 16.",
+  "kodIpucu": "O código de convite vem de quem convidou você para o grupo.",
+  "kodEksik": "O código de convite tem 8 caracteres. Talvez você tenha digitado caracteres a menos ou a mais.",
   "baskaKod": "Usar outro código",
   "davetleDevam": "Continuar com o convite",
   "istekGonder": "Pedir para entrar",
-  "devamEt": "Continuar",
   "grupAdi": "Nome do grupo",
   "davetKodu": "Código de convite",
   "davetKoduAlan": "Código de convite de 8 caracteres",
@@ -62,10 +55,8 @@
   "grupAdiGerekli": "Dê um nome para o grupo.",
   "kodGerekli": "Digite o código.",
   "misafir": "Visitante",
-  "tekrarHosgeldin": "Que bom ver você de volta! Você saiu neste celular. Digite seu código pessoal para continuar de onde parou.",
   "hataKodu": {
    "kod-bulunamadi": "Nenhum grupo encontrado com este código. Confira se digitou certo.",
-   "kurtarma-bulunamadi": "Este código pessoal não foi encontrado. Se você gerou um novo código, o antigo não funciona mais.",
    "kod-gerekli": "Digite o código.",
    "istek-yok": "Este pedido não vale mais.",
    "istek-siniri": "Há muitos pedidos pendentes agora. Tente de novo mais tarde.",
@@ -76,7 +67,6 @@
    "yetki-yok": "Só quem criou o grupo pode fazer isso.",
    "zaten-acik": "Já existe um registro aberto neste aparelho. Atualize a página.",
    "tarih-gecersiz": "Não dá para escolher esta data.",
-   "kurtarma-gerekli": "Gere seu código pessoal antes de sair.",
    "baglanti-yok": "Não foi possível conectar. Confira sua internet e tente de novo.",
    "google-olmadi": "Não foi possível entrar com o Google. Pode tentar de novo?",
    "google-dolu": "Esta conta do Google está vinculada a outro registro. Para abrir esse registro, escolha “Sair” aqui e toque em “Continuar com o Google”."
@@ -115,7 +105,6 @@
   "sahipHayir": "Não sou eu",
   "sahipRed": "Tudo bem, não foi vinculado",
   "baglandi": "O novo navegador foi vinculado ao seu registro",
-  "kisiselKodBurada": "Este é o seu código pessoal. Digite aqui o código de convite de 8 caracteres.",
   "bugun": "Hoje",
   "dun": "Ontem",
   "oncekiGun": "Dia anterior",
@@ -206,19 +195,18 @@
   "hafta": "Semana",
   "grup": "Grupo",
   "davet": "Convidar",
-  "davetAciklama": "Use isto para convidar outras pessoas para este grupo. Quem entra com o Google entra no grupo na hora. Quem só digita o nome entra assim que quem criou o grupo aprovar.",
+  "davetAciklama": "Quem abrir o link digita o nome e entra assim que quem criou o grupo aprovar.",
   "linkKopyala": "Copiar link",
   "koduKopyala": "Copiar código",
   "paylas": "Compartilhar",
   "kopyalandi": "Copiado",
   "kopyalanamadi": "Não foi possível copiar. Você pode digitar o código à mão: {kod}",
-  "paylasMetni": "Entre em “{grup}” para acompanharmos nossas orações em conjunto.",
+  "paylasMetni": "Entre no nosso grupo “{grup}” para acompanharmos as cinco orações diárias em conjunto.",
   "uyeler": "Participantes",
   "uyeSayisi": {
    "one": "{n} pessoa",
    "other": "{n} pessoas"
   },
-  "gruplarim": "Meus grupos",
   "seciliGrup": "Grupo aberto",
   "yeniGrup": "Criar novo grupo",
   "kodlaKatil": "Entrar com código",
@@ -228,9 +216,7 @@
   "kaydet": "Salvar",
   "cikisYap": "Sair",
   "cikisSoru": "Sair?",
-  "cikisAciklama": "Seus registros não são apagados. Você vai precisar do seu código pessoal para voltar; se não tiver com você agora, cancele e gere um novo.",
-  "cikisKodSoru": "Gere seu código pessoal antes",
-  "cikisKodAciklama": "Não há senha, então depois de sair este código é a única forma de voltar aos seus registros. Guarde o código e depois toque em “Sair” novamente.",
+  "cikisAciklama": "Seus registros não são apagados. Toque em “Continuar com o Google” para voltar.",
   "rengin": "Sua cor",
   "renkler": [
    "Azul",
@@ -264,23 +250,13 @@
   "ornekKapatAciklama": "Os dados de exemplo neste aparelho são apagados e você volta para a tela inicial.",
   "evetKapat": "Sim, fechar",
   "katilinca": "Quem está no grupo vê todos os seus registros de oração, inclusive os dias anteriores.",
-  "kodHatirlat": "Se você trocar de celular ou se os dados do navegador forem apagados, seu código pessoal traz seus registros de volta.",
-  "kodSonra": "Ocultar",
   "cihazNotu": "Só as pessoas dos seus grupos veem suas orações.",
   "cikar": "Remover",
   "cikarOku": "Remover {ad} do grupo",
   "cikarSoru": "Remover {ad} do grupo?",
-  "cikarAciklama": "O link de convite continua o mesmo. A partir de agora, quem abrir o link vai precisar esperar sua aprovação, mesmo se entrar com o Google.",
+  "cikarAciklama": "O link de convite continua o mesmo. A partir de agora, quem vier pelo link vai precisar esperar sua aprovação.",
   "evetCikar": "Sim, remover",
   "cikarildi": "Você removeu {ad} do grupo",
-  "telefon": "Seu código pessoal",
-  "telefonAciklama": "Cada pessoa tem o seu próprio código pessoal. Se você trocar de celular ou quiser usar outro aparelho, digite este código na tela inicial para voltar aos seus registros. Ele não serve para convidar ninguém para o grupo; para isso, envie o link de convite na tela Grupo. Qualquer pessoa com este código pode entrar como você, então não compartilhe.",
-  "telefonVar": "Você já gerou um código. Se gerar um novo, o antigo deixa de funcionar.",
-  "kodAl": "Gerar meu código pessoal",
-  "koduAl": "Gerar código",
-  "kodYenile": "Gerar novo código",
-  "kodYenileSoru": "Gerar um novo código pessoal?",
-  "kodSakla": "Este código não será mostrado de novo. Copie agora e guarde em um lugar seguro.",
   "hesapSil": "Apagar todo o meu registro",
   "hesapSilSoru": "Apagar todo o seu registro?",
   "hesapSilAciklama": "Seu nome, suas orações e suas notas são apagados para sempre do servidor. Não há como desfazer.",
@@ -295,17 +271,17 @@
   "gizlilikAd": "Privacidade",
   "googleDevam": "Continuar com o Google",
   "googleIpucu": "O grupo não vê seu e-mail. Você pode mudar seu nome depois.",
-  "googlesiz": "Continuar sem o Google",
-  "googlesizDavet": "Entrar só com meu nome",
   "yaDa": "ou",
   "googleHesap": "Sua conta do Google",
   "googleBagla": "Depois de vincular sua conta, é só tocar em “Continuar com o Google” em outro celular ou navegador para abrir seu registro.",
   "googleBaglaDugme": "Vincular minha conta do Google",
   "googleBagli": "Conta vinculada. Toque em “Continuar com o Google” em outro celular ou navegador para abrir seu registro.",
   "googleBaglandi": "Sua conta do Google foi vinculada",
-  "googleHatirlat": "Vincule sua conta do Google para não perder seu registro se você trocar de celular ou navegador.",
+  "googleHatirlat": "Agora você entra com o Google. Vincule sua conta uma única vez para nunca perder seu registro.",
   "davetGeldiGoogle": "Escolha sua conta do Google para entrar no grupo.",
-  "cikisGoogle": "Seus registros não são apagados. Toque em “Continuar com o Google” para voltar."
+  "davetAciklamaGoogle": "Quem abrir o link escolhe sua conta do Google e entra no grupo.",
+  "baskaGrup": "Outro grupo",
+  "davetKodumVar": "Tenho um código de convite"
  },
  "sayfa": {
   "title": "Controle de Orações para Família e Amigos",
@@ -334,10 +310,10 @@
        "Os grupos que você cria ou em que entra",
        "Suas marcações de oração (no horário ou qada) e suas notas do dia",
        "Um número aleatório dado ao seu aparelho para reconhecê-lo",
-       "Só se você entrar com o Google: o nome, o endereço de e-mail e o endereço da foto de perfil que o Google envia"
+       "Quando você entra com o Google: o nome, o endereço de e-mail e o endereço da foto de perfil que o Google envia"
       ]
      },
-     "Não pedimos telefone, senha nem localização. Entrar com o Google é opcional. Você também pode entrar digitando um nome. Esta página nunca vê sua senha do Google. A página não tem anúncios nem rastreamento de visitas. Você não precisa usar seu nome verdadeiro."
+     "Não pedimos telefone, senha nem localização. Você entra com sua conta do Google; esta página nunca vê sua senha do Google. A página não tem anúncios nem rastreamento de visitas. Seu nome vem da sua conta do Google, mas você pode mudar para o nome que quiser na tela Perfil."
     ]
    },
    {
@@ -358,8 +334,8 @@
     "h": "Como faço para apagar?",
     "b": [
      "Quando você escolhe <strong>Perfil → Apagar todo o meu registro</strong>, seu nome, suas orações, suas notas, sua participação nos grupos e, se você entrou com o Google, seu e-mail são apagados do servidor na hora. Se não sobrar mais ninguém no grupo, o grupo também é apagado.",
-     "<strong>Sair</strong> não apaga seus registros; você pode voltar usando sua conta do Google ou seu código pessoal.",
-     "Registros apagados não podem ser recuperados. Se você perdeu o celular, sua conta do Google não está vinculada e você também não tem seu código pessoal, escreva para o endereço abaixo."
+     "<strong>Sair</strong> não apaga seus registros; você pode voltar usando sua conta do Google.",
+     "Registros apagados não podem ser recuperados. Se você não conseguir entrar na sua conta do Google, escreva para o endereço abaixo."
     ]
    }
   ]
@@ -377,9 +353,9 @@
      "b": [
       {
        "ol": [
-        "Digite seu nome e o nome do grupo, e crie o grupo.",
+        "Entre com o Google e dê um nome para o seu grupo.",
         "Envie o link de convite ou o código de 8 caracteres pela tela Grupo.",
-        "Quem abrir o link pode entrar no grupo na hora usando a conta do Google. Quem preferir não usar o Google digita o nome e entra assim que você aprovar."
+        "Quem abrir o link escolhe sua conta do Google e entra no grupo."
        ]
       }
      ]
@@ -395,7 +371,7 @@
      "h": "Bom saber",
      "b": [
       "Um grupo pode ter até 50 pessoas. Você pode participar de vários grupos ao mesmo tempo, por exemplo um para a família e outro para amigos.",
-      "Não pedimos telefone nem senha. Se você trocar de celular, pode voltar ao seu registro com sua conta do Google ou, se não usar o Google, com o código pessoal da tela Perfil."
+      "Não pedimos telefone nem senha. Se você trocar de celular, pode voltar ao seu registro com sua conta do Google."
      ]
     }
    ]

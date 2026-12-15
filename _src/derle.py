@@ -4,7 +4,7 @@ Kaynak: _src/dil/<dil>.json (Türkçe ve İngilizce elle, kalanı çeviri). Üre
 Üretilen dosyalar elle düzenlenmez. Türkçe kökte (/NamazTogether/), diğer diller küçük harfli klasörde (/NamazTogether/pt-br/)."""
 import html, json, pathlib, re, shutil
 KOK = pathlib.Path(__file__).resolve().parents[1]; SRC = KOK / "_src/dil"; U = "https://anbertech.github.io/NamazTogether/"; ANA = "https://anbertech.github.io/"
-GUNCEL = "2026-12-15"; CSS = "1.5.0"
+GUNCEL = "2026-12-15"; CSS = "1.5.1"
 DILLER = [("tr", "Türkçe", "tr_TR"), ("en", "English", "en_US"), ("ar", "العربية", "ar_AR"), ("cs", "Čeština", "cs_CZ"), ("da", "Dansk", "da_DK"), ("de", "Deutsch", "de_DE"),
           ("el", "Ελληνικά", "el_GR"), ("es", "Español", "es_ES"), ("es-MX", "Español (México)", "es_MX"), ("fa", "فارسی", "fa_IR"), ("fi", "Suomi", "fi_FI"), ("fr", "Français", "fr_FR"),
           ("he", "עברית", "he_IL"), ("hi", "हिन्दी", "hi_IN"), ("hu", "Magyar", "hu_HU"), ("id", "Bahasa Indonesia", "id_ID"), ("it", "Italiano", "it_IT"), ("ja", "日本語", "ja_JP"),
@@ -25,7 +25,7 @@ TEMA = "try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a
 YONLEN = """try {
       var ds = %s, l = location, kod = %s, s = JSON.parse(localStorage.getItem('nt.ayar') || '{}').dil, h = null;
       if (s && ds.indexOf(s) >= 0) { if (kod === 'tr' && s !== 'tr') h = s; }
-      else if (!s && /[?&]davet=/.test(l.search) && !localStorage.getItem('nt.oturum')) {
+      else if (!s && /[?&]davet=|^\\?[A-Za-z0-9]{8}(=?&|=?$)/.test(l.search) && !localStorage.getItem('nt.oturum')) {
         var bul = function (x) { x = x.toLowerCase(); if (/^zh/.test(x)) return /hant|tw|hk|mo/.test(x) ? 'zh-Hant' : 'zh-Hans'; if (x === 'pt') return 'pt-BR'; if (/^no|^nn/.test(x)) return 'nb';
           if (/^es-(?!es)/.test(x)) return 'es-MX'; return ds.find(function (d) { return d.toLowerCase() === x; }) || ds.find(function (d) { return d === x.split('-')[0]; }); };
         var istek = (navigator.languages || [navigator.language]).map(bul).filter(Boolean);
@@ -174,3 +174,5 @@ NamazTogether, ailenle ve arkadaşlarınla beş vakit namazı birlikte takip etm
 - destek.anbertech@gmail.com
 """)
 print(len(VAR), "dil,", len(harita), "sayfa")
+eksik = {k: sorted(set(M["tr"]["ui"]) ^ set(M[k]["ui"])) for k in M}  # eksik dille yayın yapılmasın
+if any(eksik.values()): raise SystemExit(f"YAYINLAMA, anahtarı eksik/fazla diller: { {k: v for k, v in eksik.items() if v} }")

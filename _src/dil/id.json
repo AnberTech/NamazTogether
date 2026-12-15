@@ -39,18 +39,11 @@
   "adin": "Nama kamu",
   "grupKur": "Grup baru",
   "kodumVar": "Saya punya kode",
-  "kodun": "Kode kamu",
-  "kodIpucu": {
-   "bos": "Kode undangan (8 karakter): dikirim oleh orang yang mengundang kamu ke grup. Kode pribadi (16 karakter): bisa diambil dari layar Profil kamu untuk membuka kembali catatan di sini.",
-   "davet": "Kode undangan terdiri dari 8 karakter. Isi juga nama kamu, lalu permintaan akan dikirim ke pembuat grup.",
-   "eksik": "Kode pribadi terdiri dari 16 karakter. Lanjutkan mengetik.",
-   "kisisel": "Ini kode pribadi kamu. Tidak perlu mengisi nama, catatan kamu akan muncul kembali."
-  },
-  "kodEksik": "Kodenya belum lengkap. Kode undangan terdiri dari 8 karakter, kode pribadi 16 karakter.",
+  "kodIpucu": "Kode undangan berasal dari orang yang mengundang kamu ke grup.",
+  "kodEksik": "Kode undangan terdiri dari 8 karakter. Mungkin kamu mengetik terlalu sedikit atau terlalu banyak.",
   "baskaKod": "Masukkan kode lain",
   "davetleDevam": "Lanjutkan dengan undangan",
   "istekGonder": "Kirim permintaan gabung",
-  "devamEt": "Lanjutkan",
   "grupAdi": "Nama grup",
   "davetKodu": "Kode undangan",
   "davetKoduAlan": "Kode undangan 8 karakter",
@@ -62,10 +55,8 @@
   "grupAdiGerekli": "Beri nama untuk grup ini.",
   "kodGerekli": "Masukkan kodenya dulu.",
   "misafir": "Tamu",
-  "tekrarHosgeldin": "Selamat datang kembali! Kamu sudah keluar dari ponsel ini. Masukkan kode pribadi kamu untuk melanjutkan catatan sebelumnya.",
   "hataKodu": {
    "kod-bulunamadi": "Tidak ada grup dengan kode ini. Coba periksa kembali.",
-   "kurtarma-bulunamadi": "Kode pribadi ini tidak ditemukan. Jika kamu sudah membuat kode baru, kode lama tidak berlaku lagi.",
    "kod-gerekli": "Masukkan kodenya dulu.",
    "istek-yok": "Permintaan ini sudah tidak berlaku.",
    "istek-siniri": "Sedang terlalu banyak permintaan yang menunggu. Coba lagi nanti.",
@@ -76,7 +67,6 @@
    "yetki-yok": "Hanya pembuat grup yang bisa melakukan ini.",
    "zaten-acik": "Sudah ada catatan yang terbuka di perangkat ini. Muat ulang halaman.",
    "tarih-gecersiz": "Tanggal ini tidak bisa dipilih.",
-   "kurtarma-gerekli": "Ambil kode pribadi kamu sebelum keluar.",
    "baglanti-yok": "Tidak bisa terhubung. Periksa koneksi internet kamu lalu coba lagi.",
    "google-olmadi": "Masuk dengan Google tidak berhasil. Bisa coba lagi?",
    "google-dolu": "Akun Google ini sudah terhubung ke catatan lain. Untuk beralih ke catatan tersebut, keluar dari sini lalu ketuk “Lanjutkan dengan Google”."
@@ -114,7 +104,6 @@
   "sahipHayir": "Bukan saya",
   "sahipRed": "Baik, tidak dihubungkan",
   "baglandi": "Browser baru sudah terhubung ke catatan kamu",
-  "kisiselKodBurada": "Ini kode pribadi kamu. Masukkan kode undangan 8 karakter di sini.",
   "bugun": "Hari ini",
   "dun": "Kemarin",
   "oncekiGun": "Hari sebelumnya",
@@ -200,18 +189,17 @@
   "hafta": "Minggu",
   "grup": "Grup",
   "davet": "Undang",
-  "davetAciklama": "Gunakan ini untuk mengundang orang lain ke grup ini. Siapa pun yang masuk dengan Google langsung bergabung; yang hanya mengisi nama akan bergabung setelah disetujui pembuat grup.",
+  "davetAciklama": "Siapa pun yang membuka tautan mengisi namanya dan bergabung setelah disetujui pembuat grup.",
   "linkKopyala": "Salin tautan",
   "koduKopyala": "Salin kode",
   "paylas": "Bagikan",
   "kopyalandi": "Tersalin",
   "kopyalanamadi": "Tidak bisa menyalin. Kamu bisa mengetik kodenya langsung: {kod}",
-  "paylasMetni": "Yuk gabung ke “{grup}” dan kita catat salat bersama.",
+  "paylasMetni": "Yuk gabung ke grup kami “{grup}” dan kita catat salat lima waktu bersama.",
   "uyeler": "Anggota",
   "uyeSayisi": {
    "other": "{n} orang"
   },
-  "gruplarim": "Grup saya",
   "seciliGrup": "Grup yang sedang dibuka",
   "yeniGrup": "Buat grup baru",
   "kodlaKatil": "Gabung dengan kode",
@@ -221,9 +209,7 @@
   "kaydet": "Simpan",
   "cikisYap": "Keluar",
   "cikisSoru": "Keluar?",
-  "cikisAciklama": "Catatan kamu tidak dihapus. Kamu butuh kode pribadi untuk masuk kembali. Jika kode itu tidak bisa kamu akses sekarang, batalkan dulu dan buat kode baru.",
-  "cikisKodSoru": "Ambil kode pribadi kamu dulu",
-  "cikisKodAciklama": "Karena tidak ada kata sandi, setelah keluar kode ini satu-satunya cara untuk kembali ke catatan kamu. Simpan kodenya, lalu ketuk “Keluar” lagi.",
+  "cikisAciklama": "Catatan kamu tidak dihapus. Ketuk “Lanjutkan dengan Google” untuk masuk kembali.",
   "rengin": "Warna kamu",
   "renkler": [
    "Biru",
@@ -257,23 +243,13 @@
   "ornekKapatAciklama": "Data contoh di perangkat ini akan dihapus dan kamu akan kembali ke halaman awal.",
   "evetKapat": "Ya, tutup",
   "katilinca": "Anggota grup bisa melihat semua catatan salat kamu, termasuk hari-hari sebelumnya.",
-  "kodHatirlat": "Jika kamu ganti ponsel atau data browser terhapus, kode pribadi dapat mengembalikan catatan kamu.",
-  "kodSonra": "Sembunyikan",
   "cihazNotu": "Hanya orang di grup kamu yang bisa melihat salat kamu.",
   "cikar": "Keluarkan",
   "cikarOku": "Keluarkan {ad} dari grup",
   "cikarSoru": "Keluarkan {ad} dari grup?",
-  "cikarAciklama": "Tautan undangan tetap sama. Mulai sekarang, setiap orang yang datang lewat tautan ini menunggu persetujuan kamu, meskipun mereka masuk dengan Google.",
+  "cikarAciklama": "Tautan undangan tetap sama. Mulai sekarang, setiap orang yang datang lewat tautan ini menunggu persetujuan kamu.",
   "evetCikar": "Ya, keluarkan",
   "cikarildi": "{ad} sudah dikeluarkan dari grup",
-  "telefon": "Kode pribadi kamu",
-  "telefonAciklama": "Setiap orang punya kode pribadi masing-masing. Jika kamu ganti ponsel atau ingin memakai perangkat lain, masukkan kode ini di halaman awal untuk kembali ke catatan kamu. Kode ini bukan untuk mengundang orang ke grup; untuk itu, kirim tautan undangan dari layar Grup. Siapa pun yang tahu kode ini bisa masuk sebagai kamu, jadi jangan dibagikan.",
-  "telefonVar": "Kamu sudah pernah mengambil kode. Jika membuat yang baru, kode lama tidak berlaku lagi.",
-  "kodAl": "Ambil kode pribadi saya",
-  "koduAl": "Ambil kode",
-  "kodYenile": "Buat kode baru",
-  "kodYenileSoru": "Buat kode pribadi baru?",
-  "kodSakla": "Kode ini tidak akan ditampilkan lagi. Salin sekarang dan simpan di tempat yang aman.",
   "hesapSil": "Hapus catatan saya sepenuhnya",
   "hesapSilSoru": "Hapus seluruh catatan kamu?",
   "hesapSilAciklama": "Nama, catatan salat, dan catatan harian kamu akan dihapus permanen dari server. Tindakan ini tidak bisa dibatalkan.",
@@ -287,17 +263,17 @@
   "gizlilikAd": "Privasi",
   "googleDevam": "Lanjutkan dengan Google",
   "googleIpucu": "Grup tidak bisa melihat email kamu. Kamu bisa mengubah nama nanti.",
-  "googlesiz": "Lanjutkan tanpa Google",
-  "googlesizDavet": "Gabung dengan nama saya saja",
   "yaDa": "atau",
   "googleHesap": "Akun Google kamu",
   "googleBagla": "Setelah terhubung, cukup ketuk “Lanjutkan dengan Google” di ponsel atau browser lain dan catatan kamu sendiri akan terbuka.",
   "googleBaglaDugme": "Hubungkan akun Google saya",
   "googleBagli": "Terhubung. Ketuk “Lanjutkan dengan Google” di ponsel atau browser lain dan catatan kamu sendiri akan terbuka.",
   "googleBaglandi": "Akun Google kamu sudah terhubung",
-  "googleHatirlat": "Hubungkan akun Google kamu agar catatan kamu tidak hilang jika ganti ponsel atau browser.",
+  "googleHatirlat": "Masuk sekarang dilakukan dengan Google. Hubungkan akun kamu sekali saja agar catatan kamu tidak pernah hilang.",
   "davetGeldiGoogle": "Pilih akun Google kamu untuk bergabung ke grup.",
-  "cikisGoogle": "Catatan kamu tidak dihapus. Ketuk “Lanjutkan dengan Google” untuk masuk kembali."
+  "davetAciklamaGoogle": "Siapa pun yang membuka tautan memilih akun Google mereka dan bergabung ke grup.",
+  "baskaGrup": "Grup lain",
+  "davetKodumVar": "Saya punya kode undangan"
  },
  "sayfa": {
   "title": "Catatan Salat Bersama Keluarga dan Teman",
@@ -326,10 +302,10 @@
        "Grup yang kamu buat atau ikuti",
        "Tanda salat kamu (tepat waktu atau qada) dan catatan harian kamu",
        "Nomor acak yang diberikan ke perangkat kamu agar bisa dikenali",
-       "Hanya jika kamu masuk dengan Google: nama, alamat email, dan alamat foto profil yang dikirim Google"
+       "Saat kamu masuk dengan Google: nama, alamat email, dan alamat foto profil yang dikirim Google"
       ]
      },
-     "Tidak ada permintaan nomor telepon, kata sandi, atau lokasi. Masuk dengan Google bersifat opsional; kamu juga bisa bergabung dengan mengisi nama. Halaman ini tidak pernah melihat kata sandi Google kamu. Halaman ini bebas iklan dan tidak melacak pengunjung. Kamu tidak harus memakai nama asli."
+     "Tidak ada permintaan nomor telepon, kata sandi, atau lokasi. Kamu masuk dengan akun Google kamu; halaman ini tidak pernah melihat kata sandi Google kamu. Halaman ini bebas iklan dan tidak melacak pengunjung. Nama kamu diambil dari akun Google kamu; kamu bisa mengubahnya sesuai keinginan kamu di layar Profil."
     ]
    },
    {
@@ -350,8 +326,8 @@
     "h": "Bagaimana cara menghapusnya?",
     "b": [
      "Saat kamu memilih <strong>Profil → Hapus catatan saya sepenuhnya</strong>, nama, catatan salat, catatan harian, dan keanggotaan grup kamu, serta email kamu jika masuk dengan Google, langsung dihapus dari server. Jika tidak ada orang lain yang tersisa di grup, grup tersebut juga ikut dihapus.",
-     "<strong>Keluar</strong> tidak menghapus catatan kamu; kamu bisa masuk kembali dengan akun Google atau kode pribadi kamu.",
-     "Catatan yang sudah dihapus tidak bisa dikembalikan. Jika kamu kehilangan ponsel, akun Google kamu tidak terhubung, dan kamu juga tidak menyimpan kode pribadi, kirim pesan ke alamat di bawah ini."
+     "<strong>Keluar</strong> tidak menghapus catatan kamu; kamu bisa masuk kembali dengan akun Google kamu.",
+     "Catatan yang sudah dihapus tidak bisa dikembalikan. Jika kamu tidak bisa masuk ke akun Google kamu, kirim pesan ke alamat di bawah ini."
     ]
    }
   ]
@@ -369,9 +345,9 @@
      "b": [
       {
        "ol": [
-        "Masukkan nama kamu dan nama grup, lalu buat grupnya.",
+        "Masuk dengan Google dan beri nama grup kamu.",
         "Kirim tautan undangan atau kode undangan 8 karakter dari layar Grup.",
-        "Siapa pun yang membuka tautan masuk dengan Google dan langsung bergabung; yang memilih tidak masuk dengan Google cukup mengisi nama lalu bergabung setelah kamu setujui."
+        "Siapa pun yang membuka tautan memilih akun Google mereka dan bergabung ke grup."
        ]
       }
      ]
@@ -387,7 +363,7 @@
      "h": "Perlu diketahui",
      "b": [
       "Satu grup bisa menampung hingga 50 orang. Kamu bisa berada di beberapa grup sekaligus, misalnya satu untuk keluarga dan satu untuk teman.",
-      "Tidak perlu nomor telepon atau kata sandi. Jika kamu ganti ponsel, kamu bisa kembali ke catatan kamu dengan akun Google atau, jika tidak memakai Google, dengan kode pribadi dari layar Profil."
+      "Tidak perlu nomor telepon atau kata sandi. Jika kamu ganti ponsel, kamu bisa kembali ke catatan kamu dengan akun Google kamu."
      ]
     }
    ]

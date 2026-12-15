@@ -2,7 +2,7 @@
 import { DIL, buyukHarf, dilSec, t } from './metin.js';
 import { DILLER } from './diller/liste.js';
 
-export const SURUM = '1.5.0';
+export const SURUM = '1.5.1';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 function kur(el, ozellik, cocuklar) {
@@ -83,23 +83,18 @@ export function ikon(ad, boyut = 24) {
 /** Metin alanı: simge + kutunun içinde duran etiket (yazınca küçülüp üste çıkar). */
 export function metinAlani(giris, etiket, simge) {
   giris.placeholder = ' '; // etiketin yeri :placeholder-shown ile anlaşılır
-  return h('div', { class: 'kutu' }, giris, h('label', { for: giris.id, text: etiket }), ikon(simge, 22));
+  return h('div', { class: 'kutu' }, giris, h('label', { for: giris.id, class: etiket.length > 24 && 'uzun', text: etiket }), ikon(simge, 22));
 }
 
 /** Davet kodu alanına linkin ya da mesajın tamamı yapıştırılırsa içinden kodu alır. */
 export function davetKodu(giris) {
   giris.addEventListener('input', () => {
-    const kod = giris.value.match(/[?&]davet=([A-Za-z0-9]{8})/)?.[1];
+    const kod = giris.value.match(/(?:[?&]davet=|NamazTogether\/(?:[\w-]+\/)?\?)([A-Za-z0-9]{8})\b/)?.[1];
     if (kod) giris.value = kod.toUpperCase();
   });
   return giris;
 }
 
-/** Yazılan kod hangisi? Davet kodu 8, kişisel kod 16 hanedir. */
-export function kodTuru(kod) {
-  const n = kod.replace(/[^A-Za-z0-9]/g, '').length;
-  return !n ? 'bos' : n <= 8 ? 'davet' : n === 16 ? 'kisisel' : 'eksik';
-}
 
 /** Panoya kopyalar; olmadıysa false döner. */
 export async function kopyala(metin) {
@@ -144,10 +139,27 @@ export function imza() {
   return h('p', { class: 'imza' }, anberTech(), ` · v${SURUM} · `, h('a', { href: DIL === 'tr' ? 'gizlilik/' : 'privacy/', text: t('gizlilikAd') }));
 }
 
-/** Dil seçimi: adlar kendi dilinde yazılır. */
-export function dilSecimi(sinif = '') {
-  return h('select', { class: `secim dil-sec ${sinif}`, 'aria-label': t('dil'), 'data-odak': 'dil', onChange: (e) => dilSec(e.target.value) },
-    DILLER.map(([kod, ad]) => h('option', { value: kod, lang: kod, selected: kod === DIL, text: ad })));
+const bayrak = (kod) => h('span', { class: 'bayrak', 'aria-hidden': 'true', style: { '--sira': DILLER.findIndex(([k]) => k === kod), '--bayraklar': `url("${gorsel('bayrak.webp')}")` } });
+
+/** Dil menüsü. Dokununca kurulur; bayrakların hepsi tek küçük resimdir (docs/branding/bayrak), o yüzden takılmadan açılır. */
+function dilMenusu() {
+  const kapat = () => pencere.close();
+  const pencere = h('dialog', {
+    class: 'dil-menu', 'aria-label': t('dil'),
+    onClick: (e) => { if (e.target === pencere) kapat(); }, // dışına dokunma
+    onClose: () => pencere.remove(),
+  }, h('div', { class: 'dil-liste' }, DILLER.map(([kod, ad]) => h('button', {
+    type: 'button', class: 'dil-secenek', lang: kod, 'data-dil': kod, 'aria-current': kod === DIL && 'true', autofocus: kod === DIL,
+    onClick: () => (kod === DIL ? kapat() : dilSec(kod)),
+  }, bayrak(kod), h('span', { dir: 'auto', text: ad })))));
+  document.body.append(pencere);
+  pencere.showModal();
+}
+
+/** Sağ üstteki bayraklı dil düğmesi. */
+export function dilDugmesi(sinif = '') {
+  return h('button', { type: 'button', class: `dil-dugme ${sinif}`, 'aria-haspopup': 'dialog', 'aria-label': `${t('dil')}: ${DILLER.find(([k]) => k === DIL)[1]}`, 'data-odak': 'dil', onClick: dilMenusu },
+    bayrak(DIL), h('span', { 'aria-hidden': 'true', text: DIL.split('-')[0].toUpperCase() }));
 }
 
 /** Küçük durum boncuğu: v = tik, k = K harfi, boş = halka. Renk tek başına anlam taşımaz. */

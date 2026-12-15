@@ -1,6 +1,6 @@
 // Takvim: ay görünümü. Kendi günlerim dokununca açılır; üyelerin takvimi salt okunur.
 import { t } from '../metin.js';
-import { h, s, ikon, boncuk, rozet, temizle, doldur } from '../dom.js';
+import { dilDugmesi, h, s, ikon, boncuk, rozet, temizle, doldur } from '../dom.js';
 import { VAKITLER, gunAyir, gunYap, ayIzgarasi, gunToplami, kazaSayisi, tamGunMu } from '../hesap.js';
 import { tarihYaz } from './bugun.js';
 
@@ -140,7 +140,9 @@ export function takvimEkrani(kok, ctx) {
     doldur(kok, 
       h('header', { class: 'sayfa-ust' },
         h('h1', { text: t('takvim') }),
-        h('button', { type: 'button', class: 'hap acik', disabled: buAyMi, 'data-odak': 'bugune', onClick: () => { Object.assign(tk, { yil: bugun.yil, ay: bugun.ay, gun: null }); ctx.yenile(); } }, t('bugun')),
+        h('div', { class: 'ust-sag' },
+          h('button', { type: 'button', class: 'hap acik', disabled: buAyMi, 'data-odak': 'bugune', onClick: () => { Object.assign(tk, { yil: bugun.yil, ay: bugun.ay, gun: null }); ctx.yenile(); } }, t('bugun')),
+          dilDugmesi()),
       ),
       kisiler,
       h('section', { class: 'kart takvim-kart' },

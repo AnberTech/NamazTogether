@@ -39,18 +39,11 @@
   "adin": "Numele tău",
   "grupKur": "Grup nou",
   "kodumVar": "Am un cod",
-  "kodun": "Codul tău",
-  "kodIpucu": {
-   "bos": "Cod de invitație (8 caractere): îl primești de la persoana care te invită într-un grup. Cod personal (16 caractere): îl obții din ecranul tău Profil și îți deschide evidența aici.",
-   "davet": "Codul de invitație are 8 caractere. Adaugă și numele tău, iar cererea va ajunge la persoana care a creat grupul.",
-   "eksik": "Codul personal are 16 caractere. Continuă să scrii.",
-   "kisisel": "Acesta este codul tău personal. Nu trebuie să scrii un nume, evidența ta va reveni."
-  },
-  "kodEksik": "Codul nu este complet. Codul de invitație are 8 caractere, iar codul personal are 16.",
+  "kodIpucu": "Codul de invitație îl primești de la persoana care te-a invitat în grup.",
+  "kodEksik": "Codul de invitație are 8 caractere. Poate ai introdus prea puține sau prea multe.",
   "baskaKod": "Introdu alt cod",
   "davetleDevam": "Continuă cu invitația",
   "istekGonder": "Trimite cererea",
-  "devamEt": "Continuă",
   "grupAdi": "Numele grupului",
   "davetKodu": "Cod de invitație",
   "davetKoduAlan": "Cod de invitație din 8 caractere",
@@ -62,10 +55,8 @@
   "grupAdiGerekli": "Te rugăm să dai un nume grupului.",
   "kodGerekli": "Te rugăm să introduci codul.",
   "misafir": "Oaspete",
-  "tekrarHosgeldin": "Bine ai revenit! Te-ai deconectat pe acest telefon. Introdu codul tău personal ca să continui de unde ai rămas.",
   "hataKodu": {
    "kod-bulunamadi": "Nu s-a găsit niciun grup cu acest cod. Te rugăm să îl verifici.",
-   "kurtarma-bulunamadi": "Acest cod personal nu a fost găsit. Dacă ai obținut un cod nou, cel vechi nu mai funcționează.",
    "kod-gerekli": "Te rugăm să introduci codul.",
    "istek-yok": "Această cerere nu mai este valabilă.",
    "istek-siniri": "Sunt prea multe cereri în așteptare acum. Încearcă din nou mai târziu.",
@@ -76,7 +67,6 @@
    "yetki-yok": "Doar persoana care a creat grupul poate face asta.",
    "zaten-acik": "Există deja o evidență deschisă pe acest dispozitiv. Reîncarcă pagina.",
    "tarih-gecersiz": "Această dată nu poate fi selectată.",
-   "kurtarma-gerekli": "Obține codul tău personal înainte să te deconectezi.",
    "baglanti-yok": "Nu s-a putut realiza conexiunea. Verifică internetul și încearcă din nou.",
    "google-olmadi": "Conectarea cu Google nu a reușit. Poți încerca din nou?",
    "google-dolu": "Acest cont Google este asociat cu o altă evidență. Ca să treci la acea evidență, deconectează-te de aici și apasă „Continuă cu Google”."
@@ -116,7 +106,6 @@
   "sahipHayir": "Nu sunt eu",
   "sahipRed": "Bine, nu a fost conectat",
   "baglandi": "Noul browser este conectat la evidența ta",
-  "kisiselKodBurada": "Acesta este codul tău personal. Introdu aici codul de invitație din 8 caractere.",
   "bugun": "Astăzi",
   "dun": "Ieri",
   "oncekiGun": "Ziua anterioară",
@@ -212,20 +201,19 @@
   "hafta": "Săptămâna",
   "grup": "Grup",
   "davet": "Invitație",
-  "davetAciklama": "Folosește-l ca să inviți alte persoane în acest grup. Cine se conectează cu Google se alătură imediat; cine scrie doar un nume se alătură după ce aprobă persoana care a creat grupul.",
+  "davetAciklama": "Cine deschide linkul își scrie numele și se alătură grupului după ce persoana care l-a creat aprobă cererea.",
   "linkKopyala": "Copiază linkul",
   "koduKopyala": "Copiază codul",
   "paylas": "Distribuie",
   "kopyalandi": "Copiat",
   "kopyalanamadi": "Nu s-a putut copia. Poți introduce codul manual: {kod}",
-  "paylasMetni": "Alătură-te grupului „{grup}” și hai să ținem împreună evidența rugăciunilor noastre.",
+  "paylasMetni": "Alătură-te grupului nostru „{grup}” și hai să ținem împreună evidența celor cinci rugăciuni zilnice.",
   "uyeler": "Membri",
   "uyeSayisi": {
    "one": "{n} persoană",
    "few": "{n} persoane",
    "other": "{n} de persoane"
   },
-  "gruplarim": "Grupurile mele",
   "seciliGrup": "Grup deschis",
   "yeniGrup": "Creează un grup nou",
   "kodlaKatil": "Intră cu un cod",
@@ -235,9 +223,7 @@
   "kaydet": "Salvează",
   "cikisYap": "Deconectare",
   "cikisSoru": "Te deconectezi?",
-  "cikisAciklama": "Evidența ta nu se șterge. Vei avea nevoie de codul tău personal ca să revii; dacă nu îl ai la îndemână, renunță și obține unul nou.",
-  "cikisKodSoru": "Obține mai întâi codul tău personal",
-  "cikisKodAciklama": "Nu există parolă, așa că după deconectare acest cod este singura cale de a reveni la evidența ta. Salvează codul, apoi apasă din nou „Deconectare”.",
+  "cikisAciklama": "Evidența ta nu se șterge. Apasă „Continuă cu Google” ca să revii.",
   "rengin": "Culoarea ta",
   "renkler": [
    "Albastru",
@@ -271,23 +257,13 @@
   "ornekKapatAciklama": "Datele de exemplu de pe acest dispozitiv se șterg și revii la ecranul de bun venit.",
   "evetKapat": "Da, închide",
   "katilinca": "Membrii grupului văd toată evidența rugăciunilor tale, inclusiv zilele trecute.",
-  "kodHatirlat": "Dacă schimbi telefonul sau se șterg datele browserului, codul tău personal îți aduce evidența înapoi.",
-  "kodSonra": "Ascunde",
   "cihazNotu": "Doar persoanele din grupurile tale îți văd rugăciunile.",
   "cikar": "Elimină",
   "cikarOku": "Elimină persoana {ad} din grup",
   "cikarSoru": "Elimini persoana {ad} din grup?",
-  "cikarAciklama": "Linkul de invitație rămâne același. De acum înainte, oricine vine prin acest link așteaptă aprobarea ta, chiar dacă se conectează cu Google.",
+  "cikarAciklama": "Linkul de invitație rămâne același. De acum înainte, oricine vine prin acest link așteaptă aprobarea ta.",
   "evetCikar": "Da, elimină",
   "cikarildi": "{ad} nu mai face parte din grup",
-  "telefon": "Codul tău personal",
-  "telefonAciklama": "Fiecare persoană are propriul cod personal. Dacă schimbi telefonul sau vrei să folosești alt dispozitiv, introdu acest cod pe ecranul de bun venit ca să revii la evidența ta. Nu servește pentru a invita pe cineva în grup; pentru asta, trimite linkul de invitație din ecranul Grup. Oricine cunoaște codul poate intra în locul tău, așa că nu îl da nimănui.",
-  "telefonVar": "Ai obținut deja un cod. Dacă obții unul nou, cel vechi nu mai funcționează.",
-  "kodAl": "Obține codul personal",
-  "koduAl": "Obține codul",
-  "kodYenile": "Obține un cod nou",
-  "kodYenileSoru": "Obții un cod personal nou?",
-  "kodSakla": "Acest cod nu va mai fi afișat din nou. Copiază-l acum și păstrează-l într-un loc sigur.",
   "hesapSil": "Șterge complet evidența mea",
   "hesapSilSoru": "Ștergi complet evidența ta?",
   "hesapSilAciklama": "Numele tău, rugăciunile și notițele sunt șterse definitiv de pe server. Acțiunea nu poate fi anulată.",
@@ -303,17 +279,17 @@
   "gizlilikAd": "Confidențialitate",
   "googleDevam": "Continuă cu Google",
   "googleIpucu": "Grupul nu îți poate vedea adresa de e-mail. Îți poți schimba numele mai târziu.",
-  "googlesiz": "Continuă fără Google",
-  "googlesizDavet": "Alătură-te doar cu numele",
   "yaDa": "sau",
   "googleHesap": "Contul tău Google",
   "googleBagla": "După ce este asociat, e de ajuns să apeși „Continuă cu Google” pe alt telefon sau browser și se deschide propria ta evidență.",
   "googleBaglaDugme": "Asociază contul meu Google",
   "googleBagli": "Asociat. Apasă „Continuă cu Google” pe alt telefon sau browser și se deschide propria ta evidență.",
   "googleBaglandi": "Contul tău Google este asociat",
-  "googleHatirlat": "Asociază-ți contul Google ca să nu îți pierzi evidența dacă schimbi telefonul sau browserul.",
+  "googleHatirlat": "Acum te conectezi cu Google. Asociază-ți contul o singură dată ca să nu îți pierzi niciodată evidența.",
   "davetGeldiGoogle": "Alege contul tău Google ca să te alături grupului.",
-  "cikisGoogle": "Evidența ta nu se șterge. Apasă „Continuă cu Google” ca să revii."
+  "davetAciklamaGoogle": "Cine deschide linkul își alege contul Google și se alătură grupului.",
+  "baskaGrup": "Alt grup",
+  "davetKodumVar": "Am un cod de invitație"
  },
  "sayfa": {
   "title": "Evidența rugăciunilor pentru familie și prieteni",
@@ -342,10 +318,10 @@
        "Grupurile pe care le creezi sau în care intri",
        "Marcajele rugăciunilor tale (la timp sau qada) și notițele zilei",
        "Un număr aleatoriu atribuit dispozitivului tău pentru a putea fi recunoscut",
-       "Doar dacă te conectezi cu Google: numele, adresa de e-mail și adresa pozei de profil pe care le trimite Google"
+       "Când te conectezi cu Google: numele, adresa de e-mail și adresa pozei de profil pe care le trimite Google"
       ]
      },
-     "Nu se cer număr de telefon, parolă sau locație. Conectarea cu Google este opțională; te poți alătura și scriind un nume. Această pagină nu vede niciodată parola ta Google. Pagina nu are reclame și nu urmărește vizitatorii. Nu trebuie să folosești numele tău real."
+     "Nu se cer număr de telefon, parolă sau locație. Te conectezi cu contul tău Google. Această pagină nu vede niciodată parola ta Google. Pagina nu are reclame și nu urmărește vizitatorii. Numele tău este preluat din contul tău Google. Pe ecranul Profil, îl poți schimba cu orice nume dorești."
     ]
    },
    {
@@ -366,8 +342,8 @@
     "h": "Cum le pot șterge?",
     "b": [
      "Când alegi <strong>Profil → Șterge complet evidența mea</strong>, numele tău, rugăciunile, notițele și apartenența la grupuri, precum și adresa ta de e-mail dacă te-ai conectat cu Google, sunt șterse imediat de pe server. Dacă nu mai rămâne nimeni în grup, se șterge și grupul.",
-     "<strong>Deconectare</strong> nu îți șterge evidența; poți reveni cu contul tău Google sau cu codul tău personal.",
-     "Evidența ștearsă nu poate fi recuperată. Dacă ți-ai pierdut telefonul, contul tău Google nu este asociat și nu ai nici codul personal, scrie la adresa de mai jos."
+     "<strong>Deconectare</strong> nu îți șterge evidența. Poți reveni cu contul tău Google.",
+     "Evidența ștearsă nu poate fi recuperată. Dacă nu te poți conecta la contul tău Google, scrie la adresa de mai jos."
     ]
    }
   ]
@@ -385,9 +361,9 @@
      "b": [
       {
        "ol": [
-        "Scrie-ți numele și un nume pentru grup, apoi creează grupul.",
+        "Conectează-te cu Google și dă un nume grupului tău.",
         "Trimite linkul de invitație sau codul de invitație din 8 caractere din ecranul Grup.",
-        "Cine deschide linkul se conectează cu Google și se alătură imediat; cine preferă să nu o facă își scrie numele și se alătură după ce aprobi."
+        "Cine deschide linkul își alege contul Google și se alătură grupului."
        ]
       }
      ]
@@ -403,7 +379,7 @@
      "h": "Bine de știut",
      "b": [
       "Un grup poate avea până la 50 de persoane. Poți face parte din mai multe grupuri în același timp, de exemplu unul pentru familie și unul pentru prieteni.",
-      "Nu se cer număr de telefon sau parolă. Dacă schimbi telefonul, revii la evidența ta cu contul tău Google sau, dacă nu folosești Google, cu codul personal din ecranul Profil."
+      "Nu se cer număr de telefon sau parolă. Dacă schimbi telefonul, revii la evidența ta cu contul tău Google."
      ]
     }
    ]
