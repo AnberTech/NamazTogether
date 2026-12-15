@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NamazTogether">
+  <defs>
+    <linearGradient id="z" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1746C7"/>
+      <stop offset="1" stop-color="#0779A8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#z)"/>
+  <g transform="translate(0 -28)">
+  <path d="M96 344 Q256 96 416 344" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+  <g fill="#FFDD4A">
+    <circle cx="96" cy="344" r="34"/>
+    <circle cx="176" cy="251" r="34"/>
+    <circle cx="256" cy="220" r="34"/>
+  </g>
+  <g fill="#0B2559" stroke="#FFDD4A" stroke-width="10">
+    <circle cx="336" cy="251" r="29"/>
+    <circle cx="416" cy="344" r="29"/>
+  </g>
+  <path d="M240 221l12 12 22-24" fill="none" stroke="#0B2559" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M160 252l12 12 22-24" fill="none" stroke="#0B2559" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M80 345l12 12 22-24" fill="none" stroke="#0B2559" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M120 404h272" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".28"/>
+  </g>
+</svg>

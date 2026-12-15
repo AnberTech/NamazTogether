@@ -1,0 +1,19 @@
+{
+  "name": "NamazTogether · Birlikte Namaz Takibi",
+  "short_name": "NamazTogether",
+  "description": "Birlikte Namaz Takibi",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1746C7",
+  "theme_color": "#1746C7",
+  "icons": [
+    { "src": "simge/simge-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "simge/simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "simge/simge-maskeli-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "simge/simge.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

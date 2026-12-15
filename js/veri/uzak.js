@@ -1,0 +1,293 @@
+// uzak.js: veri arayüzünün Supabase uygulaması (ARAYUZ.md'deki sözleşme). Kütüphane yok, yalnız fetch.
+// Sunucuda tablolar kapalıdır; yalnız nt_* fonksiyonları çağrılır (supabase/migrations).
+// Okuma tek çağrıdır: nt_hal, görmeye yetkili olduğum her şeyi verir; değişiklik yoksa "ayni" der.
+
+import { VAKITLER, gunStr, gecerliGun } from '../hesap.js';
+
+const ADRES = 'https://ipjtcuidxpzvvqmdlajx.supabase.co';
+const ANAHTAR = 'sb_publishable_Xs6Z0xl5BKpARpl__UDGDw_FtLZghPw'; // herkese açık anahtar, gizli değildir
+const OTURUM = 'nt.oturum';
+const HAL = 'nt.hal.v1';
+const YOKLAMA = 8000;
+const BOS = { surum: null, ben: null, kurtarma: false, gruplar: [], kayitlar: {}, notlar: {} };
+
+const dinleyiciler = new Set();
+let hal = halOku();
+let bekleyen = 0; // sunucuya gitmekte olan yazmalar
+let yazim = 0; // her yazmada artar; yazma sırasında gelen eski okuma atılır
+let sira = Promise.resolve();
+let sayac = null;
+let hataSayisi = 0;
+
+function oku(ad) {
+  try { return JSON.parse(localStorage.getItem(ad)); } catch { return null; }
+}
+function sakla(ad, deger) {
+  try {
+    if (deger == null) localStorage.removeItem(ad);
+    else localStorage.setItem(ad, JSON.stringify(deger));
+  } catch { /* saklanamasa da bu açılışta çalışır */ }
+}
+function halOku() { return { ...BOS, ...(oku(HAL) || {}) }; }
+const kopya = (x) => JSON.parse(JSON.stringify(x));
+function hata(kod) { const h = new Error(kod); h.kod = kod; return h; }
+
+function duyur() { for (const d of [...dinleyiciler]) d(); }
+function halYaz() { sakla(HAL, hal.ben ? hal : null); duyur(); }
+
+// ---- Oturum (cihaz kimliği) ----
+async function istek(yol, govde, jeton) {
+  const kesici = new AbortController();
+  const z = setTimeout(() => kesici.abort(), 12000);
+  try {
+    const y = await fetch(ADRES + yol, {
+      method: 'POST', signal: kesici.signal, cache: 'no-store',
+      headers: { apikey: ANAHTAR, 'Content-Type': 'application/json', ...(jeton && { Authorization: `Bearer ${jeton}` }) },
+      body: JSON.stringify(govde),
+    });
+    const metin = await y.text();
+    let veri = null;
+    try { veri = metin ? JSON.parse(metin) : null; } catch { /* gövde JSON değil */ }
+    return { durum: y.status, veri };
+  } catch {
+    throw hata('baglanti-yok');
+  } finally {
+    clearTimeout(z);
+  }
+}
+
+const kilitle = (is) => (navigator.locks ? navigator.locks.request('nt-oturum', is) : is());
+
+function oturumKaydet(v) {
+  let o = oku(OTURUM);
+  o = { jeton: v.access_token, yenileme: v.refresh_token, bitis: Date.now() + (v.expires_in || 3600) * 1000 };
+  sakla(OTURUM, o);
+  return o.jeton;
+}
+
+/** Geçerli jeton. Oturum yoksa: ac = true ise cihaz için yeni anonim oturum açar, değilse null. */
+function jetonAl(ac, zorla) {
+  return kilitle(async () => {
+    const o = oku(OTURUM);
+    if (o && o.jeton !== zorla && o.bitis - Date.now() > 60000) return o.jeton;
+    if (o) {
+      const y = await istek('/auth/v1/token?grant_type=refresh_token', { refresh_token: o.yenileme });
+      if (y.durum === 200) return oturumKaydet(y.veri);
+      if (y.durum === 429 || y.durum >= 500) throw hata('baglanti-yok');
+      sakla(OTURUM, null); // oturum sunucuda artık yok
+    }
+    if (!ac) return null;
+    const y = await istek('/auth/v1/signup', {});
+    if (y.durum !== 200) throw hata(y.durum === 429 ? 'cok-deneme' : 'baglanti-yok');
+    return oturumKaydet(y.veri);
+  });
+}
+
+async function cagir(ad, govde = {}, { ac = false } = {}) {
+  let jeton = await jetonAl(ac);
+  if (!jeton) throw hata('oturum-yok');
+  let y = await istek(`/rest/v1/rpc/${ad}`, govde, jeton);
+  if (y.durum === 401) {
+    jeton = await jetonAl(ac, jeton);
+    if (!jeton) throw hata('oturum-yok');
+    y = await istek(`/rest/v1/rpc/${ad}`, govde, jeton);
+  }
+  if (y.durum >= 300) throw hata(y.durum === 400 && y.veri?.message ? y.veri.message : 'baglanti-yok');
+  if (y.veri?.hata) throw hata(y.veri.hata);
+  return y.veri;
+}
+
+// ---- Okuma ----
+let okunan = null;
+function tazele() {
+  return (okunan ||= (async () => {
+    try {
+      const baslangic = yazim;
+      const y = await cagir('nt_hal', { p_surum: hal.surum });
+      hataSayisi = 0;
+      if (y.ayni || bekleyen || yazim !== baslangic) return;
+      if (!y.ben) {
+        // Kişi başka cihazdan silinmiş: karşılamaya dön
+        const vardi = !!hal.ben;
+        hal = { ...BOS };
+        halYaz();
+        if (vardi) location.reload();
+        return;
+      }
+      hal = { ...BOS, ...y };
+      halYaz();
+    } finally {
+      okunan = null;
+    }
+  })());
+}
+
+function yokla() {
+  clearTimeout(sayac);
+  sayac = setTimeout(async () => {
+    if (!document.hidden && hal.ben) {
+      try { await tazele(); } catch (h) {
+        hataSayisi++;
+        if (h.kod === 'oturum-yok') oturumDustu();
+      }
+    }
+    yokla();
+  }, YOKLAMA * Math.min(6, 1 + hataSayisi));
+}
+
+function oturumDustu() {
+  if (!hal.ben || oku(OTURUM)) return;
+  hal = { ...BOS };
+  halYaz();
+  location.reload();
+}
+
+const simdiTazele = () => { if (hal.ben && !document.hidden) tazele().catch((h) => { if (h.kod === 'oturum-yok') oturumDustu(); }); };
+document.addEventListener('visibilitychange', simdiTazele);
+window.addEventListener('focus', simdiTazele);
+window.addEventListener('online', simdiTazele);
+window.addEventListener('storage', (e) => {
+  if (e.key !== HAL || bekleyen) return;
+  hal = halOku();
+  duyur();
+});
+
+// ---- Yazma: sırayla gönderilir; ekrandaki değişiklik hemen, sunucu arkadan ----
+function gonder(uygula, geriAl, is) {
+  yazim++;
+  bekleyen++;
+  uygula?.();
+  const sonuc = sira.then(is).then((y) => { bekleyen--; yazim++; return y; }, (h) => {
+    bekleyen--;
+    yazim++;
+    geriAl?.();
+    halYaz();
+    if (h.kod === 'oturum-yok') oturumDustu();
+    throw h;
+  });
+  sira = sonuc.catch(() => {});
+  return sonuc;
+}
+
+/** Grup ve profil işlemleri: önce sunucu, sonra taze hal. */
+async function islem(ad, govde, ayar) {
+  const y = await gonder(null, null, () => cagir(ad, govde, ayar));
+  hal.surum = null;
+  try {
+    if (okunan) await okunan.catch(() => {});
+    await tazele();
+  } catch { /* işlem oldu; hal sonraki yoklamada gelir */ }
+  return y;
+}
+
+function benGerek(kisiId) {
+  if (!hal.ben) throw hata('oturum-yok');
+  if (kisiId !== undefined && kisiId !== hal.ben.id) throw hata('yetki-yok');
+}
+
+function abone(uret, geriCagri) {
+  let iptal = false;
+  const calistir = () => { if (!iptal) geriCagri(uret()); };
+  dinleyiciler.add(calistir);
+  queueMicrotask(calistir);
+  return () => { iptal = true; dinleyiciler.delete(calistir); };
+}
+
+function isaretKoy(gun, vakit, durum) {
+  const gunler = (hal.kayitlar[hal.ben.id] ||= {});
+  const kayit = (gunler[gun] ||= {});
+  if (durum) kayit[vakit] = durum;
+  else delete kayit[vakit];
+  if (!Object.keys(kayit).length) delete gunler[gun];
+}
+function notKoy(gun, metin) {
+  if (metin) hal.notlar[gun] = metin;
+  else delete hal.notlar[gun];
+}
+
+const veri = {
+  uzak: true,
+
+  async oturum() {
+    if (!oku(OTURUM)) return null;
+    if (!hal.ben) await tazele().catch((h) => { if (h.kod !== 'oturum-yok') throw h; });
+    else simdiTazele();
+    yokla();
+    return hal.ben ? kopya(hal.ben) : null;
+  },
+
+  async oturumAc(ad) {
+    if (!String(ad ?? '').trim()) throw hata('ad-gerekli');
+    const ben = await islem('nt_oturum_ac', { p_ad: ad }, { ac: true });
+    yokla();
+    return ben;
+  },
+
+  /** Kurtarma koduyla bu cihazı var olan kişiye bağlar. */
+  async kurtar(kod) {
+    const ben = await islem('nt_kurtar', { p_kod: kod }, { ac: true });
+    yokla();
+    return ben;
+  },
+  /** Yeni kurtarma kodu (XXXX-XXXX-XXXX-XXXX); eskisi geçersiz olur. */
+  async kurtarmaKodu() {
+    return (await islem('nt_kurtarma_kodu')).match(/.{4}/g).join('-');
+  },
+  kurtarmaVar: () => !!hal.kurtarma,
+
+  profilGuncelle: ({ ad, renk } = {}) => islem('nt_profil', { p_ad: ad ?? null, p_renk: renk ?? null }),
+  grupOlustur: (ad) => islem('nt_grup_olustur', { p_ad: ad, p_bugun: gunStr() }),
+  kodlaKatil: (kod) => islem('nt_katil', { p_kod: kod }),
+  gruptanAyril: (grupId) => islem('nt_ayril', { p_grup: grupId }),
+  uyeCikar: (grupId, kisiId) => islem('nt_uye_cikar', { p_grup: grupId, p_kisi: kisiId }),
+  grupGuncelle: (grupId, { ad, baslangic } = {}) => islem('nt_grup_guncelle', { p_grup: grupId, p_ad: ad ?? null, p_baslangic: baslangic ?? null }),
+  async gruplarim() { return kopya(hal.gruplar); },
+
+  async vakitIsaretle(kisiId, gun, vakit, durum) {
+    benGerek(kisiId);
+    if (!gecerliGun(gun) || gun > gunStr()) throw hata('tarih-gecersiz');
+    if (!VAKITLER.includes(vakit)) throw hata('vakit-gecersiz');
+    const yeni = durum === 'v' || durum === 'k' ? durum : null;
+    const eski = hal.kayitlar[hal.ben.id]?.[gun]?.[vakit] || null;
+    await gonder(
+      () => { isaretKoy(gun, vakit, yeni); halYaz(); },
+      () => { if ((hal.kayitlar[hal.ben?.id]?.[gun]?.[vakit] || null) === yeni) isaretKoy(gun, vakit, eski); },
+      () => cagir('nt_isaretle', { p_gun: gun, p_vakit: vakit, p_durum: yeni }),
+    );
+  },
+
+  async notYaz(kisiId, gun, metin) {
+    benGerek(kisiId);
+    if (!gecerliGun(gun)) throw hata('tarih-gecersiz');
+    const yeni = String(metin ?? '').trim().slice(0, 280);
+    const eski = hal.notlar[gun];
+    await gonder(
+      () => { notKoy(gun, yeni); halYaz(); },
+      () => { if ((hal.notlar[gun] || '') === yeni) notKoy(gun, eski); },
+      () => cagir('nt_not', { p_gun: gun, p_metin: yeni }),
+    );
+  },
+
+  oturumuDinle: (cb) => abone(() => (hal.ben ? kopya(hal.ben) : null), cb),
+  gruplariDinle: (cb) => abone(() => kopya(hal.gruplar), cb),
+  kayitlariDinle(kisiIdler, cb) {
+    const idler = [...kisiIdler];
+    return abone(() => Object.fromEntries(idler.map((id) => [id, kopya(hal.kayitlar[id] || {})])), cb);
+  },
+  notlariDinle: (cb) => abone(() => kopya(hal.notlar), cb),
+
+  /** Kişiyi ve bütün kayıtlarını sunucudan siler. */
+  async hesapSil() {
+    await gonder(null, null, () => cagir('nt_hesap_sil'));
+    hal = { ...BOS };
+    halYaz();
+  },
+  /** Karşılamada yarım kalan kimliği temizler; silinemezse de bu cihazda unutulur. */
+  async sifirla() {
+    await this.hesapSil().catch(() => {});
+    hal = { ...BOS };
+    halYaz();
+  },
+};
+
+export default veri;
