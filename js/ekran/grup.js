@@ -19,7 +19,7 @@ export function grupEkrani(kok, ctx) {
   function davetLinki(g) {
     const adres = new URL(location.href);
     adres.hash = '';
-    adres.search = `?davet=${encodeURIComponent(g.kod)}`;
+    adres.search = new URLSearchParams({ davet: g.kod, grup: g.ad }).toString(); // ad yalnız karşılamada gösterilir
     return adres.toString();
   }
 

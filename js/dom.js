@@ -1,6 +1,6 @@
 // dom.js: küçük DOM yardımcıları. Metin her zaman textContent ile basılır (innerHTML yok).
 
-export const SURUM = '1.3.0';
+export const SURUM = '1.3.1';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 function kur(el, ozellik, cocuklar) {

@@ -377,6 +377,7 @@ async function davetIsle() {
   const g = await dene(() => veri.kodlaKatil(kod).catch((e) => { baglantiYok = e?.kod === 'baglanti-yok'; throw e; }));
   if (!baglantiYok) { // bağlantı yoksa link adreste kalır, yenileyince yeniden denenir
     adres.searchParams.delete('davet');
+    adres.searchParams.delete('grup');
     adres.hash = location.hash;
     history.replaceState(null, '', adres);
   }
@@ -418,8 +419,9 @@ if (durum.ben) {
   basla();
 } else {
   const davet = new URLSearchParams(location.search).get('davet') || '';
+  const davetGrubu = (new URLSearchParams(location.search).get('grup') || '').replace(/\s+/g, ' ').trim().slice(0, 32);
   karsilamaEkrani(kok, {
-    veri, bildir, davet,
+    veri, bildir, davet, davetGrubu,
     async tamam(ben, g) {
       if (veri.uzak) veri.cikisUnut();
       durum.ben = ben;
@@ -427,7 +429,7 @@ if (durum.ben) {
       ayarYaz({ grupId: durum.grupId });
       const adres = new URL(location.href);
       // Davet linkiyle gelip kişisel kodunu kullanan kişi de gruba katılsın (davetIsle)
-      if (!davet || g?.ornek || g?.bekliyor || g?.kod === davet.toUpperCase()) adres.searchParams.delete('davet');
+      if (!davet || g?.ornek || g?.bekliyor || g?.kod === davet.toUpperCase()) for (const ad of ['davet', 'grup']) adres.searchParams.delete(ad);
       adres.hash = '';
       history.replaceState(null, '', adres);
       basla();

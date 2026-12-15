@@ -29,7 +29,7 @@ const tr = {
   kodumVar: 'Kodum var',
   kodun: 'Kodun',
   kodIpucu: {
-    bos: 'Davet kodunu ya da kişisel kodunu yaz. Hangisi olduğunu biz anlarız.',
+    bos: 'Davet kodu (8 hane): seni gruba çağıran gönderir. Kişisel kod (16 hane): kendi Profil ekranından alırsın, kayıtlarını burada açar.',
     davet: 'Davet kodu 8 hanelidir. Adını da yaz, isteğin grubu kurana gitsin.',
     eksik: 'Kişisel kod 16 hanelidir. Yazmaya devam et.',
     kisisel: 'Bu senin kişisel kodun. Ad yazmana gerek yok, kayıtların geri gelecek.',
@@ -70,7 +70,8 @@ const tr = {
   acilmadi: 'Kayıtların şu an getirilemedi. İnternetini kontrol edip tekrar dene.',
   tekrarDene: 'Tekrar dene',
   katildin: '“{grup}” grubuna katıldın',
-  davetGeldi: 'Davet kodun hazır. Adını yaz; grubu kuran onaylayınca katılırsın. Daha önce katıldıysan aynı adı yaz.',
+  davetGrubu: '“{grup}” grubuna davet edildin',
+  davetGeldi: 'Adını yaz; grubu kuran onaylayınca katılırsın. Daha önce katıldıysan aynı adı yaz.',
 
   // Katılma istekleri
   istekGitti: 'İsteğin grubu kurana gitti',
@@ -187,7 +188,7 @@ const tr = {
   // Grup
   grup: 'Grup',
   davet: 'Davet',
-  davetAciklama: 'Bu linki açan kişi adını yazar, grubu kuran onaylayınca katılır.',
+  davetAciklama: 'Başkalarını bu gruba çağırmak için. Linki açan kişi adını yazar, grubu kuran onaylayınca katılır.',
   linkKopyala: 'Linki kopyala',
   koduKopyala: 'Kodu kopyala',
   paylas: 'Paylaş',
@@ -238,8 +239,8 @@ const tr = {
   cikarAciklama: 'Davet kodu da yenilenir; eski link artık çalışmaz.',
   evetCikar: 'Evet, çıkar',
   cikarildi: '{ad} gruptan çıkarıldı',
-  telefon: 'Başka telefonda devam et',
-  telefonAciklama: 'Telefonun değişirse ya da ikinci bir cihazda kullanmak istersen girişte kişisel kodunu yazarsın. Kodu bilen senin yerine girebilir, kimseyle paylaşma.',
+  telefon: 'Kişisel kodun',
+  telefonAciklama: 'Herkesin kendi kişisel kodu vardır. Telefonun değişirse ya da başka bir cihazda kullanmak istersen girişte bu kodu yazar, kendi kayıtlarına dönersin. Gruba birini çağırmak için değildir; onun için Grup ekranındaki davet linkini gönder. Kodu bilen senin yerine girebilir, kimseyle paylaşma.',
   telefonVar: 'Daha önce bir kod aldın. Yenisini alırsan eskisi geçersiz olur.',
   kodAl: 'Kişisel kodumu al',
   koduAl: 'Kodu al',

@@ -3,7 +3,7 @@ import { t } from '../metin.js';
 import { anberTech, davetKodu, kodTuru, h, imza, metinAlani, temizle } from '../dom.js';
 import { yayCiz } from './yay.js';
 
-export function karsilamaEkrani(kok, { veri, davet, tamam }) {
+export function karsilamaEkrani(kok, { veri, davet, davetGrubu, tamam }) {
   const cikilmis = !!veri.uzak && veri.cikilmis(); // çıkış yapan önce kod alanını görür
   let mod = cikilmis || davet ? 'kod' : 'kur';
   let mesgul = false;
@@ -42,7 +42,7 @@ export function karsilamaEkrani(kok, { veri, davet, tamam }) {
     },
   });
 
-  const davetBilgi = davet && h('p', { class: 'davet-bilgi', text: t('davetGeldi') });
+  const davetBilgi = davet && h('div', { class: 'davet-bilgi' }, davetGrubu && h('strong', { text: t('davetGrubu', { grup: davetGrubu }) }), h('p', { text: t('davetGeldi') }));
 
   function ciz() {
     for (const d of dilimler.children) d.setAttribute('aria-selected', String(d.dataset.mod === mod));

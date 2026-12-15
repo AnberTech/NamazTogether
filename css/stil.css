@@ -531,6 +531,7 @@ a { color: inherit; }
 .karsilama-kart .dilimler { margin-bottom: 14px; }
 .karsilama-kart > .ikincil { width: 100%; margin-top: 10px; }
 .davet-bilgi { background: var(--nane); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+.davet-bilgi strong { display: block; margin-bottom: 4px; font: 600 18px/1.3 var(--baslik); overflow-wrap: anywhere; }
 .ornek { text-align: center; display: grid; gap: 8px; justify-items: center; }
 .ornek p { font-size: 13px; color: var(--soluk); }
 
