@@ -4,6 +4,7 @@
 import { veri } from './veri/index.js';
 import { gunStr, gunAyir, gunToplami, gecerliGun } from './hesap.js';
 import { t } from './metin.js';
+import { say } from './sayac.js';
 import { h, ikon, gorsel, temizle } from './dom.js';
 import { karsilamaEkrani } from './ekran/karsilama.js';
 import { bugunEkrani } from './ekran/bugun.js';
@@ -418,6 +419,7 @@ const donus = veri.uzak ? await veri.googleDonus() : null;
 try {
   durum.ben = await veri.oturum();
   if (donus && !donus.hata && !donus.bagla) {
+    say('giris-tamam');
     const davetli = new URLSearchParams(location.search).has('davet'); // davetIsle katar
     durum.ben ||= await veri.oturumAc(donus.ad || t('misafir'));
     const gruplar = await veri.gruplarim();
@@ -439,6 +441,7 @@ if (durum.ben) {
   if (veri.uzak) veri.googleSor();
 } else {
   const davet = new URLSearchParams(location.search).get('davet') || '';
+  if (davet && !donus) say('davetle-geldi');
   const davetGrubu = (new URLSearchParams(location.search).get('grup') || '').replace(/\s+/g, ' ').trim().slice(0, 32);
   karsilamaEkrani(kok, {
     veri, bildir, davet, davetGrubu, hata: donus?.hata,

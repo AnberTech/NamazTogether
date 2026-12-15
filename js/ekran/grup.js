@@ -1,6 +1,7 @@
 // Grup: her grup bir kart. Açık olanın içinde davet, üyeler ve ayarlar durur; başlığa dokununca öbür grup açılır.
 import { t } from '../metin.js';
 import { dilDugmesi, davetKodu, metinAlani, kopyala, h, ikon, rozet, doldur } from '../dom.js';
+import { say } from '../sayac.js';
 import { gunEkle } from '../hesap.js';
 import { istekKartlari } from './istek.js';
 
@@ -39,6 +40,7 @@ export function grupEkrani(kok, ctx) {
     const grupIci = () => {
       const link = davetLinki(g);
       const kopyala1 = async (metin) => ctx.bildir((await kopyala(metin)) ? t('kopyalandi') : t('kopyalanamadi', { kod: g.kod }));
+      const davetSay = (olay) => { if (!g.ornek) say(olay); };
       const benimGrubum = !g.kurucu || g.kurucu === durum.ben.id;
       return h('div', { class: 'grup-ici' },
         h('div', { class: 'davet-kart' },
@@ -47,9 +49,9 @@ export function grupEkrani(kok, ctx) {
           h('div', { class: 'dugme-sira' },
             navigator.share && h('button', {
               type: 'button', class: 'dugme', 'data-odak': 'paylas',
-              onClick: () => navigator.share({ title: t('uygulama'), text: t('paylasMetni', { grup: g.ad }), url: link }).catch(() => {}),
+              onClick: () => navigator.share({ title: t('uygulama'), text: t('paylasMetni', { grup: g.ad }), url: link }).then(() => davetSay('davet-paylas')).catch(() => {}),
             }, ikon('paylas', 20), t('paylas')),
-            h('button', { type: 'button', class: `dugme ${navigator.share ? 'ikincil' : ''}`, 'data-odak': 'link-kopyala', onClick: () => kopyala1(link) }, ikon('kopya', 20), t('linkKopyala'))),
+            h('button', { type: 'button', class: `dugme ${navigator.share ? 'ikincil' : ''}`, 'data-odak': 'link-kopyala', onClick: () => { davetSay('davet-link-kopyala'); kopyala1(link); } }, ikon('kopya', 20), t('linkKopyala'))),
           h('p', { class: 'kart-aciklama', text: t(veri.googleAcik?.() ? 'davetAciklamaGoogle' : 'davetAciklama') })),
 
         h('h3', { class: 'grup-alt', text: t('uyeler') }),

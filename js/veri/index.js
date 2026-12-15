@@ -3,6 +3,7 @@
 // böylece uydurma kayıtlar sunucuya hiç gitmez.
 import uzak from './uzak.js';
 import yerel from './yerel.js';
+import { say } from '../sayac.js';
 
 const MOD = 'nt.mod'; // 'ornek': örnek grup · 'yerel': yalnız deneme script'leri
 const mod = () => { try { return localStorage.getItem(MOD); } catch { return null; } };
@@ -26,6 +27,7 @@ let secili = mod() ? yerel : uzak;
 const ek = {
   /** Uydurma kişilerle dolu örnek grubu bu tarayıcıda açar. */
   async ornekAc(ad) {
+    say('ornek-grup');
     localStorage.setItem(MOD, 'ornek');
     secili = yerel;
     const ben = await yerel.oturumAc(ad);
@@ -37,10 +39,14 @@ const ek = {
   },
 };
 
+// Gerçek veride başarılı olunca sayılanlar; örnek grup sayılmaz.
+const SAYILAN = { grupOlustur: 'grup-kur', kodlaKatil: 'gruba-katil' };
+
 export const veri = new Proxy({}, {
   get(_, ad) {
     if (ad in ek) return ek[ad];
     const d = secili[ad];
+    if (secili === uzak && SAYILAN[ad]) return async (...a) => { const s = await d.apply(uzak, a); say(SAYILAN[ad]); return s; };
     return typeof d === 'function' ? d.bind(secili) : d;
   },
 });

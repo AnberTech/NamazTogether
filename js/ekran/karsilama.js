@@ -1,6 +1,7 @@
 // Karşılama: Google ile gir. Davet kodu elle yazılabilir; o da Google'a götürür.
 // Sunucuda Google girişi kapalıysa eski form görünür: adını yazıp grup kur ya da davet koduyla katıl.
 import { t } from '../metin.js';
+import { say } from '../sayac.js';
 import { anberTech, davetKodu, dilDugmesi, googleDugmesi, h, imza, metinAlani, temizle } from '../dom.js';
 import { yayCiz } from './yay.js';
 
@@ -102,6 +103,7 @@ export function karsilamaEkrani(kok, { veri, davet, davetGrubu, hata: ilkHata, t
     mesgul = true;
     googleDugme.disabled = true;
     hataEl.textContent = '';
+    say('google-giris');
     try {
       await veri.googleBasla({ davet: kod });
       return; // sayfa Google'a gidiyor
