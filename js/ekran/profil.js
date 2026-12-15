@@ -1,6 +1,6 @@
 // Profil: ad, renk, kurtarma kodu, görünüm, çıkış ve kayıt silme.
 import { t } from '../metin.js';
-import { googleDugmesi, h, ikon, imza, kopyala, metinAlani, rozet, doldur } from '../dom.js';
+import { dilSecimi, googleDugmesi, h, ikon, imza, kopyala, metinAlani, rozet, doldur } from '../dom.js';
 
 export function profilEkrani(kok, ctx) {
   const { durum, veri } = ctx;
@@ -81,6 +81,11 @@ export function profilEkrani(kok, ctx) {
             type: 'button', class: 'dilim', role: 'radio', 'aria-checked': String(ctx.ayar.tema === tema), 'data-odak': `tema-${tema}`, text: t(`tema.${tema}`),
             onClick: () => ctx.temaSec(tema),
           }))),
+        ),
+
+        h('section', { class: 'kart' },
+          h('div', { class: 'kart-baslik' }, h('h2', { class: 'kart-ad', text: t('dil') })),
+          dilSecimi(),
         ),
 
         veri.uzak && (veri.googleBagli() || veri.googleAcik()) && h('section', { class: 'kart' },

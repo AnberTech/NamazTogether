@@ -1,0 +1,489 @@
+{
+ "ui": {
+  "altBaslik": "Razem zaznaczamy modlitwy",
+  "ezanAnlam": "Spieszcie na modlitwę",
+  "icerigeGec": "Przejdź do treści",
+  "vakit": {
+   "sabah": "Fadżr",
+   "ogle": "Zuhr",
+   "ikindi": "Asr",
+   "aksam": "Maghrib",
+   "yatsi": "Isza"
+  },
+  "vakitKisa": {
+   "sabah": "F",
+   "ogle": "Z",
+   "ikindi": "A",
+   "aksam": "M",
+   "yatsi": "I"
+  },
+  "durum": {
+   "v": "Odprawiona na czas",
+   "k": "Odrobiona po czasie (kada)",
+   "bos": "Jeszcze bez oznaczenia"
+  },
+  "durumKisa": {
+   "v": "na czas",
+   "k": "kada",
+   "bos": "bez oznaczenia"
+  },
+  "sekme": {
+   "bugun": "Dziś",
+   "takvim": "Kalendarz",
+   "ozet": "Statystyki",
+   "grup": "Grupa",
+   "profil": "Profil"
+  },
+  "sekmeler": "Sekcje",
+  "karsilamaAciklama": "Zaznaczaj pięć codziennych modlitw razem z rodziną i znajomymi. Bez hasła.",
+  "adin": "Twoje imię",
+  "grupKur": "Nowa grupa",
+  "kodumVar": "Mam kod",
+  "kodun": "Twój kod",
+  "kodIpucu": {
+   "bos": "Kod zaproszenia (8 znaków) dostajesz od osoby, która zaprasza cię do grupy. Kod osobisty (16 znaków) pobierasz w zakładce „Profil”. Tutaj ten kod otwiera twoje zapisy.",
+   "davet": "Kod zaproszenia ma 8 znaków. Wpisz też swoje imię, a prośba trafi do osoby, która założyła grupę.",
+   "eksik": "Kod osobisty ma 16 znaków. Wpisz resztę kodu.",
+   "kisisel": "To twój kod osobisty. Nie musisz wpisywać imienia — twoje zapisy się pojawią."
+  },
+  "kodEksik": "Kod jest niepełny. Kod zaproszenia ma 8 znaków, a kod osobisty ma 16.",
+  "baskaKod": "Wpisz inny kod",
+  "davetleDevam": "Użyj zaproszenia",
+  "istekGonder": "Wyślij prośbę o dołączenie",
+  "devamEt": "Dalej",
+  "grupAdi": "Nazwa grupy",
+  "davetKodu": "Kod zaproszenia",
+  "davetKoduAlan": "8-znakowy kod zaproszenia",
+  "basla": "Utwórz grupę i zacznij",
+  "katil": "Dołącz do grupy",
+  "ornekGez": "Zobacz przykładową grupę",
+  "ornekAciklama": "Wypróbuj wszystkie funkcje w grupie z fikcyjnymi osobami.",
+  "adGerekli": "Najpierw wpisz swoje imię.",
+  "grupAdiGerekli": "Wpisz nazwę grupy.",
+  "kodGerekli": "Wpisz kod.",
+  "misafir": "Gość",
+  "tekrarHosgeldin": "Miło cię znów widzieć! Na tym telefonie sesja jest zakończona. Wpisz swój kod osobisty, by wrócić do swoich zapisów.",
+  "hataKodu": {
+   "kod-bulunamadi": "Nie ma grupy z tym kodem. Sprawdź, czy kod jest poprawny.",
+   "kurtarma-bulunamadi": "Nie ma takiego kodu osobistego. Jeśli masz nowy kod, poprzedni już nie działa.",
+   "kod-gerekli": "Wpisz kod.",
+   "istek-yok": "Ta prośba nie jest już aktualna.",
+   "istek-siniri": "Za dużo próśb czeka teraz na odpowiedź. Spróbuj ponownie później.",
+   "birlesemez": "W tej przeglądarce jest już osobna grupa lub prywatna notatka, więc nie można jej połączyć z istniejącym zapisem. Możesz dodać osobę korzystającą z tej przeglądarki jako nową.",
+   "cok-deneme": "Za dużo prób. Spróbuj ponownie za godzinę.",
+   "grup-dolu": "W tej grupie nie ma już miejsca (maksymalnie 50 osób).",
+   "grup-siniri": "Możesz należeć najwyżej do 20 grup.",
+   "yetki-yok": "Może to zrobić tylko osoba, która założyła grupę.",
+   "zaten-acik": "Na tym urządzeniu jest już otwarty zapis. Odśwież stronę.",
+   "tarih-gecersiz": "Nie można wybrać tej daty.",
+   "kurtarma-gerekli": "Przed wylogowaniem pobierz swój kod osobisty.",
+   "baglanti-yok": "Nie udało się połączyć. Sprawdź połączenie z internetem i spróbuj ponownie.",
+   "google-olmadi": "Nie udało się zalogować przez Google. Spróbujesz ponownie?",
+   "google-dolu": "To konto Google jest połączone z innym zapisem. Aby przejść do tamtego zapisu, wyloguj się tutaj i dotknij przycisku „Kontynuuj przez Google”."
+  },
+  "acilmadi": "Nie udało się teraz wczytać twoich zapisów. Sprawdź połączenie z internetem i spróbuj ponownie.",
+  "tekrarDene": "Spróbuj ponownie",
+  "katildin": "Jesteś już w grupie „{grup}”",
+  "davetGrubu": "Masz zaproszenie do grupy „{grup}”",
+  "davetGeldi": "Wpisz swoje imię. Dołączysz, gdy osoba, która założyła grupę, zaakceptuje prośbę. Jeśli dołączasz do tej grupy ponownie, użyj tego samego imienia co wcześniej.",
+  "istekGitti": "Twoja prośba trafiła do osoby, która założyła grupę",
+  "istekSatir": {
+   "few": "{n} prośby o dołączenie czekają na twoją odpowiedź",
+   "many": "{n} próśb o dołączenie czeka na twoją odpowiedź",
+   "one": "{n} prośba o dołączenie czeka na twoją odpowiedź",
+   "other": "{n} prośby o dołączenie czeka na twoją odpowiedź"
+  },
+  "bekliyorSatir": "Prośba o dołączenie do grupy „{grup}” czeka na akceptację",
+  "bekliyorBaslik": "Czekamy na akceptację",
+  "bekliyorAciklama": "Twoja prośba o dołączenie do grupy „{grup}” trafiła do osoby, która ją założyła. Gdy zaakceptuje prośbę, grupa otworzy się tutaj. Do tego czasu nadal możesz zaznaczać swoje modlitwy.",
+  "istekGeri": "Wycofaj prośbę",
+  "istekBaslik": "{ad} chce dołączyć",
+  "istekKabul": "Dodaj nową osobę",
+  "istekZaten": "Już jest w grupie",
+  "istekRed": "Odrzuć",
+  "istekRedSoru": "Odrzucić prośbę o dołączenie ({ad})?",
+  "istekRedOldu": "Prośba odrzucona",
+  "istekEklendi": "Do grupy dodano: {ad}",
+  "benzerVar": "W grupie jest już osoba o imieniu „{ad}”. To może być ta sama osoba, tylko w innej przeglądarce.",
+  "hangisi": "O kogo z grupy chodzi? Nową przeglądarkę połączymy z zapisem tej osoby, więc nie pojawi się ona w grupie drugi raz.",
+  "hedefBekliyor": "Przeglądarka zostanie połączona, gdy {ad} potwierdzi to na urządzeniu, z którego już korzysta.",
+  "hedefRed": "Wybrana osoba odpowiedziała „To nie ja”.",
+  "benimSoru": "Czy to twoja przeglądarka?",
+  "benimAciklama": "Każdy, kto z niej korzysta, może zobaczyć twoje zapisy i prywatne notatki oraz zaznaczać modlitwy w twoim imieniu.",
+  "sahipSatir": "Nowa przeglądarka chce się połączyć z twoim zapisem",
+  "sahipBaslik": "Czy to ty?",
+  "sahipAciklama": "Ktoś próbuje wejść do grupy „{grup}” z nowego telefonu lub nowej przeglądarki, podając imię „{ad}”. Jeśli to nie ty, wybierz „To nie ja”. Jeśli potwierdzisz, będzie tam można zobaczyć twoje zapisy i prywatne notatki.",
+  "sahipEvet": "Tak, to ja",
+  "sahipHayir": "To nie ja",
+  "sahipRed": "W porządku, przeglądarka nie została połączona",
+  "baglandi": "Nowa przeglądarka jest połączona z twoim zapisem",
+  "kisiselKodBurada": "To twój kod osobisty. Tutaj wpisz 8-znakowy kod zaproszenia.",
+  "bugun": "Dziś",
+  "dun": "Wczoraj",
+  "oncekiGun": "Poprzedni dzień",
+  "sonrakiGun": "Następny dzień",
+  "bugunDon": "Wróć do dziś",
+  "vakitSayisiOku": {
+   "few": "Zaznaczono {n} z 5 modlitw",
+   "many": "Zaznaczono {n} z 5 modlitw",
+   "one": "Zaznaczono {n} z 5 modlitw",
+   "other": "Zaznaczono {n} z 5 modlitw"
+  },
+  "gununVakitleri": "Modlitwy dnia",
+  "kaza": "Kada",
+  "kazaIsaretle": "{vakit}: zaznacz jako kada",
+  "kazaKaldir": "{vakit}: usuń oznaczenie kada",
+  "vakitIsaretle": "{vakit}: zaznacz jako odprawioną na czas",
+  "vakitKaldir": "{vakit}: usuń oznaczenie",
+  "isaretlendi": "{vakit}: zaznaczono",
+  "kazaIsaretlendi": "{vakit}: zaznaczono jako kada",
+  "isaretKalkti": "{vakit}: usunięto oznaczenie",
+  "besTamam": "Wszystkie pięć modlitw za tobą. Niech Allah je przyjmie.",
+  "kaydedilemedi": "Nie udało się zapisać. Spróbuj ponownie za chwilę.",
+  "serim": "Moja seria",
+  "seriVar": {
+   "few": "Seria: {n} dni",
+   "many": "Seria: {n} dni",
+   "one": "Seria: {n} dzień",
+   "other": "Seria: {n} dnia"
+  },
+  "buHafta": "Ten tydzień",
+  "enUzunSeri": "Najdłuższa seria",
+  "grupBugun": "Grupa dzisiaj",
+  "grupOGun": "Grupa w tym dniu",
+  "birlikte": {
+   "few": "Razem: {n} modlitwy.",
+   "many": "Razem: {n} modlitw.",
+   "one": "Razem: {n} modlitwa.",
+   "other": "Razem: {n} modlitwy."
+  },
+  "birlikteBos": "Możesz być pierwszą osobą, która dziś zaznaczy modlitwę.",
+  "sen": "ty",
+  "yalnizsin": "Na razie w grupie nie ma nikogo poza tobą. Udostępnij link z zaproszeniem, a pozostałe osoby pojawią się tutaj.",
+  "grupYok": "Nie należysz jeszcze do żadnej grupy. Załóż własną lub dołącz, używając kodu zaproszenia.",
+  "davetEt": "Zaproś",
+  "grubaGit": "Przejdź do zakładki „Grupa”",
+  "not": "Notatka dnia",
+  "notAciklama": "Grupa jej nie widzi.",
+  "notOrnek": "Krótka notatka…",
+  "kaydedildi": "Zapisano",
+  "takvim": "Kalendarz",
+  "kiminTakvimi": "Czyj kalendarz",
+  "ben": "Mój",
+  "oncekiAy": "Poprzedni miesiąc",
+  "sonrakiAy": "Następny miesiąc",
+  "ay": "Miesiąc",
+  "yil": "Rok",
+  "gunOku": {
+   "few": "{tarih}: {n} modlitwy",
+   "many": "{tarih}: {n} modlitw",
+   "one": "{tarih}: {n} modlitwa",
+   "other": "{tarih}: {n} modlitwy"
+  },
+  "gunOkuKaza": "{tarih}: liczba modlitw: {n}, w tym kada: {k}",
+  "gunGelecek": "{tarih}: ten dzień jeszcze nie nadszedł",
+  "aySonucu": "{ay} · modlitwy: {toplam} · pełne dni: {tam}",
+  "saltOkunur": "{ad} — kalendarz tylko do wglądu.",
+  "gunSecIpucu": "Dotknij dnia, by zaznaczyć modlitwy lub poprawić oznaczenia.",
+  "gunuAc": "Otwórz dzień",
+  "gunSecIpucuDiger": "Dotknij dnia, by zobaczyć szczegóły.",
+  "aciklamaVakit": "Każda część to jedna modlitwa",
+  "aciklamaKaza": "Kada",
+  "aciklamaTam": "Wszystkie pięć na czas",
+  "kapat": "Zamknij",
+  "ozet": "Statystyki",
+  "aralik": "Zakres dat",
+  "aralikHafta": "Ten tydzień",
+  "aralikAy": "Ten miesiąc",
+  "aralikAySec": "Wybierz miesiąc",
+  "aralikTumu": "Cały okres",
+  "aralikBos": "W tym okresie nie ma jeszcze żadnych zapisanych dni.",
+  "gunSayisi": {
+   "few": "{n} dni",
+   "many": "{n} dni",
+   "one": "{n} dzień",
+   "other": "{n} dnia"
+  },
+  "vaktinde": "Na czas",
+  "kazaEdilen": "Kada",
+  "tamGun": "Pełne dni",
+  "basari": "Odprawione na czas",
+  "seri": "Seria",
+  "haftalik": "Porównanie tygodniowe",
+  "haftalikAciklama": "Najwyżej 35 modlitw na tydzień. Tygodnie liczymy od daty rozpoczęcia grupy.",
+  "haftaNo": "Tydzień {n}",
+  "haftaDevam": "w trakcie",
+  "cubukOku": "{ad}, {hafta}: {n} z 35 modlitw",
+  "tabloGor": "Pokaż tabelę",
+  "hafta": "Tydzień",
+  "grup": "Grupa",
+  "davet": "Zaproś",
+  "davetAciklama": "Użyj tego linku, by zaprosić inne osoby do tej grupy. Kto zaloguje się przez Google, dołączy od razu. Kto wpisze tylko imię, dołączy, gdy osoba, która założyła grupę, zaakceptuje prośbę.",
+  "linkKopyala": "Skopiuj link",
+  "koduKopyala": "Skopiuj kod",
+  "paylas": "Udostępnij",
+  "kopyalandi": "Skopiowano",
+  "kopyalanamadi": "Nie udało się skopiować. Możesz wpisać kod ręcznie: {kod}",
+  "paylasMetni": "Dołącz do grupy „{grup}” i zaznaczajmy modlitwy razem.",
+  "uyeler": "Osoby w grupie",
+  "uyeSayisi": {
+   "few": "{n} osoby",
+   "many": "{n} osób",
+   "one": "{n} osoba",
+   "other": "{n} osoby"
+  },
+  "gruplarim": "Moje grupy",
+  "seciliGrup": "Otwarta grupa",
+  "yeniGrup": "Utwórz nową grupę",
+  "kodlaKatil": "Dołącz z kodem",
+  "olustur": "Utwórz",
+  "vazgec": "Anuluj",
+  "grupsuz": "Brak grupy",
+  "kaydet": "Zapisz",
+  "cikisYap": "Wyloguj się",
+  "cikisSoru": "Wylogować się?",
+  "cikisAciklama": "Twoje zapisy nie zostaną usunięte. Do powrotu potrzebujesz kodu osobistego. Jeśli nie masz go pod ręką, anuluj wylogowanie i pobierz nowy kod.",
+  "cikisKodSoru": "Najpierw pobierz swój kod osobisty",
+  "cikisKodAciklama": "Tu nie ma hasła, więc po wylogowaniu tylko ten kod pozwoli ci wrócić do zapisów. Zapisz kod, a potem jeszcze raz wybierz „Wyloguj się”.",
+  "rengin": "Twój kolor",
+  "renkler": [
+   "Niebieski",
+   "Pomarańczowy",
+   "Turkusowy",
+   "Żółty",
+   "Różowy",
+   "Zielony",
+   "Fioletowy",
+   "Czerwony"
+  ],
+  "adKaydedildi": "Zapisano nowe imię",
+  "gorunum": "Wygląd",
+  "tema": {
+   "sistem": "Jak w systemie",
+   "acik": "Jasny",
+   "koyu": "Ciemny"
+  },
+  "grupAyar": "Ustawienia grupy",
+  "baslangic": "Data rozpoczęcia",
+  "baslangicKurucu": "Tę datę może zmienić tylko osoba, która założyła grupę.",
+  "baslangicAciklama": "Od tego dnia liczymy tygodnie i statystyki.",
+  "ayril": "Opuść grupę",
+  "ayrilSoru": "Czy chcesz opuścić grupę „{grup}”?",
+  "ayrilAciklama": "Zachowasz swoje oznaczenia. Możesz dołączyć ponownie, używając kodu zaproszenia.",
+  "ayrildin": "Nie należysz już do tej grupy",
+  "evetAyril": "Tak, opuść",
+  "ornekBilgi": "Jesteś w przykładowej grupie. Osoby i oznaczenia tutaj są fikcyjne.",
+  "ornekKapat": "Zamknij przykład i zacznij od nowa",
+  "ornekKapatSoru": "Zamknąć przykładową grupę?",
+  "ornekKapatAciklama": "Przykładowe dane zostaną usunięte z tego urządzenia, a ty wrócisz do ekranu powitalnego.",
+  "evetKapat": "Tak, zamknij",
+  "katilinca": "Osoby w grupie widzą wszystkie twoje zapisy modlitw, także z poprzednich dni.",
+  "kodHatirlat": "Jeśli zmienisz telefon lub dane przeglądarki zostaną wyczyszczone, kod osobisty pozwoli ci odzyskać dostęp do zapisów.",
+  "kodSonra": "Ukryj",
+  "cihazNotu": "Twoje modlitwy widzą tylko osoby z twoich grup.",
+  "cikar": "Usuń",
+  "cikarOku": "Usuń z grupy: {ad}",
+  "cikarSoru": "Usunąć z grupy tę osobę: {ad}?",
+  "cikarAciklama": "Link z zaproszeniem się nie zmieni. Od teraz każda osoba, która skorzysta z linku, będzie czekać na twoją zgodę, nawet jeśli zaloguje się przez Google.",
+  "evetCikar": "Tak, usuń",
+  "cikarildi": "Z grupy usunięto: {ad}",
+  "telefon": "Twój kod osobisty",
+  "telefonAciklama": "Każda osoba ma własny kod osobisty. Jeśli zmienisz telefon lub chcesz skorzystać z innego urządzenia, wpisz ten kod na ekranie powitalnym, by wrócić do swoich zapisów. Kod nie służy do zapraszania do grupy. W tym celu wyślij link z zaproszeniem z zakładki „Grupa”. Każdy, kto zna ten kod, może zalogować się w twoim imieniu, więc nie udostępniaj go.",
+  "telefonVar": "Masz już kod. Jeśli pobierzesz nowy, poprzedni przestanie działać.",
+  "kodAl": "Pobierz mój kod osobisty",
+  "koduAl": "Pobierz kod",
+  "kodYenile": "Pobierz nowy kod",
+  "kodYenileSoru": "Pobrać nowy kod osobisty?",
+  "kodSakla": "Ten kod nie pojawi się ponownie. Skopiuj go teraz i zachowaj w bezpiecznym miejscu.",
+  "hesapSil": "Usuń wszystkie moje dane",
+  "hesapSilSoru": "Usunąć wszystkie twoje dane?",
+  "hesapSilAciklama": "Twoje imię, zapisy modlitw i notatki zostaną trwale usunięte z serwera. Tego nie można cofnąć.",
+  "evetSil": "Tak, usuń",
+  "kazaHarf": "K",
+  "gunBirim": {
+   "few": "dni",
+   "many": "dni",
+   "one": "dzień",
+   "other": "dnia"
+  },
+  "ornekGrup": "Przykładowa rodzina",
+  "dil": "Język",
+  "gizlilikAd": "Prywatność",
+  "googleDevam": "Kontynuuj przez Google",
+  "googleIpucu": "Grupa nie widzi twojego adresu e-mail. Imię możesz zmienić później.",
+  "googlesiz": "Kontynuuj bez Google",
+  "googlesizDavet": "Dołącz, podając tylko imię",
+  "yaDa": "lub",
+  "googleHesap": "Twoje konto Google",
+  "googleBagla": "Po połączeniu konta wystarczy dotknąć przycisku „Kontynuuj przez Google” na innym telefonie lub w innej przeglądarce, a otworzy się twój zapis.",
+  "googleBaglaDugme": "Połącz moje konto Google",
+  "googleBagli": "Konto połączone. Na innym telefonie lub w innej przeglądarce dotknij przycisku „Kontynuuj przez Google”, a otworzy się twój zapis.",
+  "googleBaglandi": "Twoje konto Google jest połączone",
+  "googleHatirlat": "Połącz swoje konto Google, żeby nie stracić zapisu po zmianie telefonu lub przeglądarki.",
+  "davetGeldiGoogle": "Wybierz swoje konto Google, by dołączyć do grupy.",
+  "cikisGoogle": "Twoje zapisy nie zostaną usunięte. Dotknij przycisku „Kontynuuj przez Google”, by wrócić."
+ },
+ "sayfa": {
+  "title": "Kalendarz modlitw dla rodziny i znajomych",
+  "desc": "Zaproś rodzinę i znajomych jednym linkiem. Zaznaczajcie pięć modlitw dziennie. Modlitwy kada, kalendarz miesięczny i statystyki. Za darmo, bez aplikacji i hasła.",
+  "js": "Aby ta strona działała, włącz JavaScript w przeglądarce.",
+  "don": "Wróć do NamazTogether",
+  "ac": "Otwórz NamazTogether",
+  "diger": "Inne poradniki",
+  "iletisim": "Kontakt"
+ },
+ "kart": {
+  "tag": "Zaznaczajcie modlitwy razem",
+  "open": "Załóż własną grupę"
+ },
+ "gizlilik": {
+  "h1": "Prywatność",
+  "desc": "Jakie dane przechowuje NamazTogether, kto je widzi i jak je usunąć.",
+  "tarih": "Ostatnia aktualizacja: 15 grudnia 2026 r.",
+  "bolum": [
+   {
+    "h": "Co przechowujemy?",
+    "b": [
+     {
+      "ul": [
+       "Imię, które wpiszesz, i kolor, który wybierzesz",
+       "Grupy, które założysz lub do których dołączysz",
+       "Twoje oznaczenia modlitw (na czas lub kada) i notatki dnia",
+       "Losowy numer nadany twojemu urządzeniu, żeby można je było rozpoznać",
+       "Tylko jeśli logujesz się przez Google — imię, adres e-mail i adres zdjęcia profilowego, które przekazuje nam Google"
+      ]
+     },
+     "Nie prosimy o numer telefonu, hasło ani lokalizację. Logowanie przez Google jest opcjonalne. Możesz też dołączyć, wpisując imię. Ta strona nigdy nie ma dostępu do twojego hasła do konta Google. Na stronie nie ma reklam i nie śledzimy odwiedzin. Nie musisz podawać prawdziwego imienia."
+    ]
+   },
+   {
+    "h": "Kto może zobaczyć te dane?",
+    "b": [
+     "Twoje imię, kolor i wszystkie oznaczenia modlitw widzą tylko osoby z tej samej grupy co ty. Kto dołączy później, zobaczy także twoje zapisy z poprzednich dni. Gdy prosisz o dołączenie do grupy, osoba, która ją założyła, widzi podane przez ciebie imię przed zaakceptowaniem prośby. Kto loguje się przez Google, może dołączyć do grupy bez osobnej zgody osoby, która ją założyła.",
+     "Osoby w grupie nie widzą twoich notatek ani adresu e-mail powiązanego z twoim kontem Google. AnberTech prowadzi stronę i zarządza bazą danych, więc od strony technicznej ma dostęp do zapisów, notatek i adresów e-mail osób, które logują się przez Google. Nie sprzedajemy tych informacji ani nie używamy ich do celów reklamowych.",
+     "Zapisy modlitw to informacje dotyczące religii. Dołączaj tylko do grup z osobami, którym chcesz je udostępnić."
+    ]
+   },
+   {
+    "h": "Gdzie przechowujemy dane?",
+    "b": [
+     "Zapisy przechowujemy na serwerze Supabase we Frankfurcie, a ich kopię w twojej przeglądarce. Strona działa na GitHub Pages. Jak na każdej stronie internetowej, obie usługi przetwarzają dane połączenia, takie jak adres IP, zgodnie z własnymi zasadami."
+    ]
+   },
+   {
+    "h": "Jak usunąć swoje dane?",
+    "b": [
+     "Gdy wybierzesz <strong>Profil → Usuń wszystkie moje dane</strong>, twoje imię, zapisy modlitw, notatki i informacje o przynależności do grup od razu znikną z serwera. Jeśli do logowania posłużyło ci konto Google, od razu usuniemy też z serwera twój adres e-mail. Jeśli w grupie nie zostanie nikt inny, grupa też zostanie usunięta.",
+     "Opcja <strong>Wyloguj się</strong> nie usuwa twoich zapisów. Możesz do nich wrócić, używając konta Google lub kodu osobistego.",
+     "Usuniętych zapisów nie da się odzyskać. Jeśli po utracie telefonu nie masz połączonego konta Google ani kodu osobistego, napisz na adres podany niżej."
+    ]
+   }
+  ]
+ },
+ "rehber": [
+  {
+   "slug": "modlitwy-z-rodzina",
+   "ad": "Zaznaczanie modlitw z rodziną",
+   "title": "Pięć modlitw dziennie: zaznaczaj je razem z rodziną",
+   "desc": "Załóż grupę dla rodziny lub znajomych, wyślij jeden link i zaznaczajcie razem pięć modlitw dziennie. Za darmo, bez aplikacji i hasła.",
+   "lead": "Każda osoba zaznacza swoje modlitwy na własnym telefonie, a cała grupa widzi zapisy z danego dnia w jednym miejscu.",
+   "bolum": [
+    {
+     "h": "Jak zacząć?",
+     "b": [
+      {
+       "ol": [
+        "Wpisz swoje imię i nazwę grupy, a potem utwórz grupę.",
+        "W zakładce „Grupa” znajdziesz link z zaproszeniem i 8-znakowy kod zaproszenia. Wyślij jeden z nich.",
+        "Każda osoba, która otworzy link, może zalogować się przez Google i od razu dołączyć do grupy. Kto woli nie korzystać z Google, wpisuje swoje imię i dołącza, gdy zaakceptujesz prośbę."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Co widzi grupa?",
+     "b": [
+      "W zakładce „Dziś” widać obok siebie pięć modlitw każdej osoby: na czas, kada lub jeszcze bez oznaczenia. Niżej widać, ile modlitw grupa odprawiła tego dnia.",
+      "Zapisy widzą tylko osoby z tej samej grupy. Kto dołączy później, zobaczy też poprzednie dni. Grupa nie widzi notatki dnia."
+     ]
+    },
+    {
+     "h": "Warto wiedzieć",
+     "b": [
+      "W grupie może być do 50 osób. Możesz należeć do kilku grup naraz, na przykład jednej z rodziną i drugiej ze znajomymi.",
+      "Nie prosimy o numer telefonu ani hasło. Jeśli zmienisz telefon, wrócisz do swoich zapisów za pomocą konta Google. Jeśli nie korzystasz z Google, użyj kodu osobistego z zakładki „Profil”."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "odrabianie-modlitw-kada",
+   "ad": "Zapisy modlitw kada",
+   "title": "Modlitwy kada: sprawdź, które modlitwy masz odrobione",
+   "desc": "Zaznaczaj odrobione modlitwy dzień po dniu. W kalendarzu mają osobny kolor. Możesz też sprawdzić, ile ich jest. Za darmo, bez aplikacji i hasła.",
+   "lead": "Modlitwy odprawione na czas i modlitwy odrobione później zaznaczasz osobno.",
+   "bolum": [
+    {
+     "h": "Jak zaznaczyć modlitwę kada?",
+     "b": [
+      {
+       "ol": [
+        "W zakładce „Dziś” dotknij przycisku <strong>Kada</strong> obok modlitwy.",
+        "Jeśli chodzi o wcześniejszy dzień, cofnij się do poprzedniego dnia albo wybierz datę w zakładce „Kalendarz”.",
+        "Jeśli oznaczenie pojawiło się przez pomyłkę, dotknij tego samego przycisku jeszcze raz, żeby je usunąć."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Jak liczymy modlitwy kada w statystykach?",
+     "b": [
+      "W zakładce „Statystyki” modlitwy na czas i modlitwy kada są liczone osobno. Modlitwy kada nie są zaliczane do modlitw odprawionych na czas.",
+      "Jeśli zaznaczysz wszystkie pięć modlitw, liczy się pełny dzień i seria trwa dalej, nawet jeśli część modlitw to kada."
+     ]
+    },
+    {
+     "h": "A co z zaległymi modlitwami z poprzednich lat?",
+     "b": [
+      "Na tej stronie zapisujesz modlitwy dzień po dniu. Nie ma tu licznika, który wylicza zaległe modlitwy z poprzednich lat albo odejmuje odrobione modlitwy od łącznej liczby zaległości."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "miesieczny-kalendarz-modlitw",
+   "ad": "Miesięczny kalendarz modlitw",
+   "title": "Miesięczny kalendarz modlitw i statystyki",
+   "desc": "Pięć modlitw dziennie w kalendarzu: na każdy dzień kółko z pięciu części, do tego porównanie tygodniowe i podsumowanie miesiąca. Za darmo, w przeglądarce.",
+   "lead": "Zamiast papierowej tabeli masz miesięczny kalendarz, który wypełnia się, gdy zaznaczasz modlitwy.",
+   "bolum": [
+    {
+     "h": "Jak czytać kalendarz?",
+     "b": [
+      "Każdy dzień to kółko z pięciu części, po jednej na każdą modlitwę. Gdy wszystkie pięć modlitw jest odprawionych na czas, całe kółko jest wypełnione. Modlitwy kada mają własny kolor.",
+      "Dotknij dnia, żeby zobaczyć jego modlitwy i uzupełnić lub poprawić oznaczenia. Możesz też zajrzeć do kalendarzy innych osób z grupy, ale nie możesz ich zmieniać."
+     ]
+    },
+    {
+     "h": "Co znajdziesz w zakładce „Statystyki”?",
+     "b": [
+      {
+       "ul": [
+        "Zakres dat: „Ten tydzień”, „Ten miesiąc”, „Wybierz miesiąc” lub „Cały okres”",
+        "Liczbę modlitw na czas, modlitw kada i pełnych dni",
+        "Odsetek modlitw odprawionych na czas i długość serii",
+        "Tygodniowe porównanie wyników z grupą"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Od kiedy liczymy?",
+     "b": [
+      "Tygodnie i statystyki liczymy od daty rozpoczęcia grupy. Osoba, która założyła grupę, może zmienić tę datę w ustawieniach grupy."
+     ]
+    }
+   ]
+  }
+ ]
+}

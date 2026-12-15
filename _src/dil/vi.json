@@ -1,0 +1,465 @@
+{
+ "ui": {
+  "altBaslik": "Cùng theo dõi lễ nguyện",
+  "ezanAnlam": "Hãy đến dâng lễ nguyện",
+  "icerigeGec": "Đến nội dung chính",
+  "vakit": {
+   "sabah": "Fajr",
+   "ogle": "Dhuhr",
+   "ikindi": "Asr",
+   "aksam": "Maghrib",
+   "yatsi": "Isha"
+  },
+  "vakitKisa": {
+   "sabah": "F",
+   "ogle": "D",
+   "ikindi": "A",
+   "aksam": "M",
+   "yatsi": "I"
+  },
+  "durum": {
+   "v": "Đã dâng lễ đúng giờ",
+   "k": "Đã dâng lễ bù (qada)",
+   "bos": "Chưa đánh dấu"
+  },
+  "durumKisa": {
+   "v": "đúng giờ",
+   "k": "lễ bù",
+   "bos": "chưa đánh dấu"
+  },
+  "sekme": {
+   "bugun": "Hôm nay",
+   "takvim": "Lịch",
+   "ozet": "Tổng kết",
+   "grup": "Nhóm",
+   "profil": "Hồ sơ"
+  },
+  "sekmeler": "Các mục",
+  "karsilamaAciklama": "Cùng gia đình và bạn bè theo dõi 5 lễ nguyện Salah mỗi ngày. Không cần mật khẩu.",
+  "adin": "Tên của bạn",
+  "grupKur": "Tạo nhóm",
+  "kodumVar": "Tôi có mã",
+  "kodun": "Mã của bạn",
+  "kodIpucu": {
+   "bos": "Người mời bạn vào nhóm sẽ gửi mã mời (8 ký tự). Bạn lấy mã cá nhân (16 ký tự) ở màn hình Hồ sơ của mình để mở lại dữ liệu tại đây.",
+   "davet": "Mã mời gồm 8 ký tự. Hãy nhập thêm tên của bạn để gửi yêu cầu đến người tạo nhóm.",
+   "eksik": "Mã cá nhân gồm 16 ký tự. Hãy nhập tiếp nhé.",
+   "kisisel": "Đây là mã cá nhân của bạn. Bạn không cần nhập tên, dữ liệu của bạn sẽ hiện lại."
+  },
+  "kodEksik": "Bạn chưa nhập đủ mã. Mã mời gồm 8 ký tự, mã cá nhân gồm 16 ký tự.",
+  "baskaKod": "Nhập mã khác",
+  "davetleDevam": "Tiếp tục với lời mời",
+  "istekGonder": "Gửi yêu cầu tham gia",
+  "devamEt": "Tiếp tục",
+  "grupAdi": "Tên nhóm",
+  "davetKodu": "Mã mời",
+  "davetKoduAlan": "Mã mời gồm 8 ký tự",
+  "basla": "Tạo nhóm và bắt đầu",
+  "katil": "Tham gia nhóm",
+  "ornekGez": "Khám phá nhóm mẫu",
+  "ornekAciklama": "Thử mọi tính năng trong một nhóm gồm các thành viên giả định.",
+  "adGerekli": "Vui lòng nhập tên của bạn trước.",
+  "grupAdiGerekli": "Vui lòng đặt tên cho nhóm.",
+  "kodGerekli": "Vui lòng nhập mã.",
+  "misafir": "Khách",
+  "tekrarHosgeldin": "Mừng bạn trở lại! Bạn đã đăng xuất trên điện thoại này. Hãy nhập mã cá nhân để tiếp tục từ lần trước.",
+  "hataKodu": {
+   "kod-bulunamadi": "Không tìm thấy nhóm nào có mã này. Vui lòng kiểm tra lại mã.",
+   "kurtarma-bulunamadi": "Không tìm thấy mã cá nhân này. Nếu bạn đã lấy mã mới thì mã cũ không còn hiệu lực.",
+   "kod-gerekli": "Vui lòng nhập mã.",
+   "istek-yok": "Yêu cầu này không còn hiệu lực.",
+   "istek-siniri": "Hiện có quá nhiều yêu cầu đang chờ duyệt. Hãy thử lại sau.",
+   "birlesemez": "Trình duyệt này đã có nhóm riêng hoặc ghi chú riêng tư nên không thể liên kết. Bạn có thể thêm người này làm thành viên mới.",
+   "cok-deneme": "Bạn đã thử quá nhiều lần. Vui lòng thử lại sau một giờ.",
+   "grup-dolu": "Nhóm đã đủ người (tối đa 50 người).",
+   "grup-siniri": "Bạn có thể tham gia tối đa 20 nhóm.",
+   "yetki-yok": "Chỉ người tạo nhóm mới có thể làm việc này.",
+   "zaten-acik": "Đã có một hồ sơ đang mở trên thiết bị này. Hãy tải lại trang.",
+   "tarih-gecersiz": "Bạn không thể chọn ngày này.",
+   "kurtarma-gerekli": "Hãy lấy mã cá nhân trước khi đăng xuất.",
+   "baglanti-yok": "Không thể kết nối. Vui lòng kiểm tra kết nối mạng rồi thử lại.",
+   "google-olmadi": "Không đăng nhập được bằng Google. Bạn thử lại nhé?",
+   "google-dolu": "Tài khoản Google này đã được liên kết với một hồ sơ khác. Để chuyển sang hồ sơ đó, hãy đăng xuất tại đây rồi chạm vào “Tiếp tục bằng Google”."
+  },
+  "acilmadi": "Hiện chưa tải được dữ liệu của bạn. Hãy kiểm tra kết nối mạng rồi thử lại.",
+  "tekrarDene": "Thử lại",
+  "katildin": "Bạn đã tham gia nhóm ‘{grup}’",
+  "davetGrubu": "Bạn được mời vào nhóm ‘{grup}’",
+  "davetGeldi": "Hãy nhập tên của bạn. Bạn sẽ vào nhóm khi người tạo nhóm duyệt yêu cầu. Nếu từng tham gia nhóm này, hãy dùng lại tên cũ.",
+  "istekGitti": "Đã gửi yêu cầu của bạn đến người tạo nhóm",
+  "istekSatir": {
+   "other": "Có {n} yêu cầu tham gia đang chờ bạn trả lời"
+  },
+  "bekliyorSatir": "Đang chờ duyệt để vào nhóm ‘{grup}’",
+  "bekliyorBaslik": "Đang chờ duyệt",
+  "bekliyorAciklama": "Đã gửi yêu cầu tham gia nhóm ‘{grup}’ của bạn đến người tạo nhóm. Nhóm sẽ mở tại đây khi yêu cầu được duyệt. Trong lúc chờ, bạn vẫn có thể đánh dấu các lễ nguyện của mình.",
+  "istekGeri": "Rút yêu cầu",
+  "istekBaslik": "{ad} muốn tham gia nhóm",
+  "istekKabul": "Thêm thành viên mới",
+  "istekZaten": "Đã có trong nhóm",
+  "istekRed": "Từ chối",
+  "istekRedSoru": "Từ chối yêu cầu của {ad}?",
+  "istekRedOldu": "Đã từ chối yêu cầu",
+  "istekEklendi": "Đã thêm {ad} vào nhóm",
+  "benzerVar": "Trong nhóm đã có người tên ‘{ad}’. Có thể người này đang dùng một trình duyệt khác.",
+  "hangisi": "Đây là thành viên nào? Trình duyệt mới sẽ được liên kết với hồ sơ của người đó để tránh tạo thêm thành viên trùng lặp.",
+  "hedefBekliyor": "Trình duyệt mới sẽ được liên kết khi {ad} xác nhận trên một thiết bị họ đã dùng từ trước.",
+  "hedefRed": "Người bạn chọn đã trả lời ‘Không phải tôi’.",
+  "benimSoru": "Đây có phải là trình duyệt của bạn không?",
+  "benimAciklama": "Bất kỳ ai dùng trình duyệt này đều có thể xem dữ liệu và ghi chú riêng tư của bạn, cũng như đánh dấu lễ nguyện dưới tên bạn.",
+  "sahipSatir": "Một trình duyệt mới muốn liên kết với hồ sơ của bạn",
+  "sahipBaslik": "Có phải bạn không?",
+  "sahipAciklama": "Có người muốn vào nhóm ‘{grup}’ với tên ‘{ad}’ từ điện thoại hoặc trình duyệt mới. Nếu bạn không mở nhóm từ điện thoại hoặc trình duyệt đó, hãy chọn ‘Không phải tôi’. Nếu bạn đồng ý, người dùng điện thoại hoặc trình duyệt đó có thể xem dữ liệu và ghi chú riêng tư của bạn.",
+  "sahipEvet": "Đúng là tôi",
+  "sahipHayir": "Không phải tôi",
+  "sahipRed": "Đã rõ, trình duyệt không được liên kết",
+  "baglandi": "Đã liên kết trình duyệt mới với hồ sơ của bạn",
+  "kisiselKodBurada": "Đây là mã cá nhân của bạn. Hãy nhập mã mời gồm 8 ký tự vào đây.",
+  "bugun": "Hôm nay",
+  "dun": "Hôm qua",
+  "oncekiGun": "Ngày trước",
+  "sonrakiGun": "Ngày sau",
+  "bugunDon": "Về hôm nay",
+  "vakitSayisiOku": {
+   "other": "Đã đánh dấu {n} trong 5 lễ nguyện"
+  },
+  "gununVakitleri": "Các lễ nguyện trong ngày",
+  "kaza": "Lễ bù",
+  "kazaIsaretle": "Đánh dấu lễ {vakit} là lễ bù",
+  "kazaKaldir": "Bỏ dấu lễ bù cho lễ {vakit}",
+  "vakitIsaretle": "Đánh dấu đã dâng lễ {vakit} đúng giờ",
+  "vakitKaldir": "Bỏ đánh dấu lễ {vakit}",
+  "isaretlendi": "Đã đánh dấu lễ {vakit}",
+  "kazaIsaretlendi": "Đã đánh dấu lễ {vakit} là lễ bù",
+  "isaretKalkti": "Đã bỏ đánh dấu lễ {vakit}",
+  "besTamam": "Bạn đã dâng đủ 5 lễ nguyện. Cầu xin Allah chấp nhận.",
+  "kaydedilemedi": "Không lưu được. Vui lòng thử lại sau giây lát.",
+  "serim": "Chuỗi ngày của tôi",
+  "seriVar": {
+   "other": "{n} ngày liên tiếp"
+  },
+  "buHafta": "Tuần này",
+  "enUzunSeri": "Chuỗi dài nhất",
+  "grupBugun": "Cả nhóm hôm nay",
+  "grupOGun": "Cả nhóm hôm đó",
+  "birlikte": {
+   "other": "Cả nhóm đã dâng {n} lễ nguyện."
+  },
+  "birlikteBos": "Bạn có thể là người đầu tiên đánh dấu lễ nguyện hôm nay.",
+  "sen": "bạn",
+  "yalnizsin": "Hiện nhóm chỉ có mình bạn. Hãy chia sẻ liên kết mời, mọi người sẽ hiện ở đây khi tham gia.",
+  "grupYok": "Bạn chưa tham gia nhóm nào. Hãy tạo nhóm hoặc dùng mã mời để tham gia.",
+  "davetEt": "Mời",
+  "grubaGit": "Đến mục Nhóm",
+  "not": "Ghi chú trong ngày",
+  "notAciklama": "Các thành viên khác không xem được ghi chú này.",
+  "notOrnek": "Viết vài dòng…",
+  "kaydedildi": "Đã lưu",
+  "takvim": "Lịch",
+  "kiminTakvimi": "Lịch của ai",
+  "ben": "Tôi",
+  "oncekiAy": "Tháng trước",
+  "sonrakiAy": "Tháng sau",
+  "ay": "Tháng",
+  "yil": "Năm",
+  "gunOku": {
+   "other": "{tarih}, {n} lễ nguyện"
+  },
+  "gunOkuKaza": "{tarih}, {n} lễ nguyện, trong đó có {k} lễ bù",
+  "gunGelecek": "{tarih}, chưa đến ngày này",
+  "aySonucu": "{ay} · {toplam} lễ nguyện · {tam} ngày đủ 5 lễ",
+  "saltOkunur": "Lịch của {ad}. Bạn chỉ có thể xem.",
+  "gunSecIpucu": "Chạm vào một ngày để đánh dấu hoặc sửa lại.",
+  "gunuAc": "Mở ngày này",
+  "gunSecIpucuDiger": "Chạm vào một ngày để xem chi tiết.",
+  "aciklamaVakit": "Mỗi phần ứng với một lễ nguyện",
+  "aciklamaKaza": "Lễ bù",
+  "aciklamaTam": "Cả 5 lễ đều đúng giờ",
+  "kapat": "Đóng",
+  "ozet": "Tổng kết",
+  "aralik": "Khoảng thời gian",
+  "aralikHafta": "Tuần này",
+  "aralikAy": "Tháng này",
+  "aralikAySec": "Chọn tháng",
+  "aralikTumu": "Tất cả",
+  "aralikBos": "Chưa có ngày nào được ghi lại trong khoảng thời gian này.",
+  "gunSayisi": {
+   "other": "{n} ngày"
+  },
+  "vaktinde": "Đúng giờ",
+  "kazaEdilen": "Lễ bù",
+  "tamGun": "Ngày đủ 5 lễ",
+  "basari": "Đã dâng lễ đúng giờ",
+  "seri": "Chuỗi ngày",
+  "haftalik": "So sánh theo tuần",
+  "haftalikAciklama": "Mỗi tuần có tối đa 35 lễ nguyện. Các tuần được tính từ ngày bắt đầu của nhóm.",
+  "haftaNo": "Tuần {n}",
+  "haftaDevam": "đang diễn ra",
+  "cubukOku": "{ad}, {hafta}, {n} trên 35 lễ nguyện",
+  "tabloGor": "Xem dạng bảng",
+  "hafta": "Tuần",
+  "grup": "Nhóm",
+  "davet": "Mời",
+  "davetAciklama": "Dùng liên kết này để mời người khác vào nhóm. Ai đăng nhập bằng Google sẽ vào nhóm ngay. Ai chỉ nhập tên sẽ vào nhóm khi người tạo nhóm duyệt yêu cầu.",
+  "linkKopyala": "Sao chép liên kết",
+  "koduKopyala": "Sao chép mã",
+  "paylas": "Chia sẻ",
+  "kopyalandi": "Đã sao chép",
+  "kopyalanamadi": "Không sao chép được. Bạn có thể tự nhập mã {kod}",
+  "paylasMetni": "Tham gia nhóm ‘{grup}’ để chúng ta cùng theo dõi các lễ nguyện nhé!",
+  "uyeler": "Thành viên",
+  "uyeSayisi": {
+   "other": "{n} người"
+  },
+  "gruplarim": "Nhóm của tôi",
+  "seciliGrup": "Nhóm đang mở",
+  "yeniGrup": "Tạo nhóm mới",
+  "kodlaKatil": "Tham gia bằng mã",
+  "olustur": "Tạo",
+  "vazgec": "Hủy",
+  "grupsuz": "Chưa có nhóm",
+  "kaydet": "Lưu",
+  "cikisYap": "Đăng xuất",
+  "cikisSoru": "Đăng xuất?",
+  "cikisAciklama": "Dữ liệu của bạn vẫn được giữ lại. Bạn sẽ cần mã cá nhân để đăng nhập lại. Nếu chưa có sẵn mã, hãy hủy và lấy mã mới.",
+  "cikisKodSoru": "Hãy lấy mã cá nhân trước",
+  "cikisKodAciklama": "Vì không dùng mật khẩu nên sau khi đăng xuất, bạn chỉ có thể mở lại dữ liệu bằng mã này. Hãy lưu mã rồi chạm lại vào ‘Đăng xuất’.",
+  "rengin": "Màu của bạn",
+  "renkler": [
+   "Xanh dương",
+   "Cam",
+   "Xanh ngọc lam",
+   "Vàng",
+   "Hồng",
+   "Xanh lá",
+   "Tím",
+   "Đỏ"
+  ],
+  "adKaydedildi": "Đã cập nhật tên của bạn",
+  "gorunum": "Giao diện",
+  "tema": {
+   "sistem": "Theo hệ thống",
+   "acik": "Sáng",
+   "koyu": "Tối"
+  },
+  "grupAyar": "Cài đặt nhóm",
+  "baslangic": "Ngày bắt đầu",
+  "baslangicKurucu": "Chỉ người tạo nhóm mới có thể đổi ngày này.",
+  "baslangicAciklama": "Số liệu trong mục Tổng kết và các tuần đều được tính từ ngày này.",
+  "ayril": "Rời nhóm",
+  "ayrilSoru": "Bạn có muốn rời nhóm ‘{grup}’ không?",
+  "ayrilAciklama": "Các lễ nguyện bạn đã đánh dấu vẫn được lưu. Bạn có thể tham gia lại bằng mã mời.",
+  "ayrildin": "Bạn đã rời nhóm",
+  "evetAyril": "Có, rời nhóm",
+  "ornekBilgi": "Bạn đang ở trong nhóm mẫu. Thành viên và các lượt đánh dấu lễ nguyện ở đây đều là dữ liệu giả định.",
+  "ornekKapat": "Đóng nhóm mẫu và bắt đầu lại",
+  "ornekKapatSoru": "Đóng nhóm mẫu?",
+  "ornekKapatAciklama": "Dữ liệu mẫu trên thiết bị này sẽ bị xóa và bạn sẽ trở về màn hình chào mừng.",
+  "evetKapat": "Có, đóng",
+  "katilinca": "Các thành viên trong nhóm xem được toàn bộ lịch sử lễ nguyện của bạn, kể cả những ngày trước.",
+  "kodHatirlat": "Nếu bạn đổi điện thoại hoặc dữ liệu trình duyệt bị xóa, bạn có thể dùng mã cá nhân để mở lại dữ liệu của mình.",
+  "kodSonra": "Ẩn",
+  "cihazNotu": "Chỉ những người cùng nhóm với bạn mới xem được các lễ nguyện bạn đã đánh dấu.",
+  "cikar": "Gỡ",
+  "cikarOku": "Gỡ {ad} khỏi nhóm",
+  "cikarSoru": "Gỡ {ad} khỏi nhóm?",
+  "cikarAciklama": "Liên kết mời vẫn giữ nguyên. Từ giờ, bất kỳ ai mở liên kết này đều phải chờ bạn duyệt yêu cầu tham gia, kể cả khi họ đăng nhập bằng Google.",
+  "evetCikar": "Có, gỡ",
+  "cikarildi": "Đã gỡ {ad} khỏi nhóm",
+  "telefon": "Mã cá nhân của bạn",
+  "telefonAciklama": "Mỗi người có một mã cá nhân riêng. Khi đổi điện thoại hoặc muốn dùng thiết bị khác, hãy nhập mã này ở màn hình chào mừng để mở lại dữ liệu của bạn. Mã này không dùng để mời người khác vào nhóm. Để mời, hãy gửi liên kết mời ở màn hình Nhóm. Bất kỳ ai biết mã cá nhân của bạn đều có thể đăng nhập dưới tên bạn, nên đừng chia sẻ mã này.",
+  "telefonVar": "Bạn đã lấy mã rồi. Nếu bạn lấy mã mới, mã cũ sẽ hết hiệu lực.",
+  "kodAl": "Lấy mã cá nhân của tôi",
+  "koduAl": "Lấy mã",
+  "kodYenile": "Lấy mã mới",
+  "kodYenileSoru": "Lấy mã cá nhân mới?",
+  "kodSakla": "Mã này sẽ không hiển thị lại. Hãy sao chép ngay và lưu ở nơi an toàn.",
+  "hesapSil": "Xóa toàn bộ dữ liệu của tôi",
+  "hesapSilSoru": "Xóa toàn bộ dữ liệu của bạn?",
+  "hesapSilAciklama": "Tên, dữ liệu lễ nguyện và ghi chú của bạn sẽ bị xóa vĩnh viễn khỏi máy chủ. Bạn không thể hoàn tác việc này.",
+  "evetSil": "Có, xóa",
+  "kazaHarf": "L",
+  "gunBirim": {
+   "other": "ngày"
+  },
+  "ornekGrup": "Gia đình mẫu",
+  "dil": "Ngôn ngữ",
+  "gizlilikAd": "Quyền riêng tư",
+  "googleDevam": "Tiếp tục bằng Google",
+  "googleIpucu": "Các thành viên trong nhóm không xem được email của bạn. Bạn có thể đổi tên sau.",
+  "googlesiz": "Tiếp tục không dùng Google",
+  "googlesizDavet": "Chỉ dùng tên của tôi để tham gia",
+  "yaDa": "hoặc",
+  "googleHesap": "Tài khoản Google của bạn",
+  "googleBagla": "Sau khi liên kết, bạn chỉ cần chạm vào “Tiếp tục bằng Google” trên điện thoại hoặc trình duyệt khác để mở lại dữ liệu của mình.",
+  "googleBaglaDugme": "Liên kết tài khoản Google của tôi",
+  "googleBagli": "Đã liên kết. Hãy chạm vào “Tiếp tục bằng Google” trên điện thoại hoặc trình duyệt khác để mở lại dữ liệu của bạn.",
+  "googleBaglandi": "Đã liên kết tài khoản Google của bạn",
+  "googleHatirlat": "Hãy liên kết tài khoản Google của bạn để không mất dữ liệu khi đổi điện thoại hoặc trình duyệt.",
+  "davetGeldiGoogle": "Hãy chọn tài khoản Google của bạn để tham gia nhóm.",
+  "cikisGoogle": "Dữ liệu của bạn vẫn được giữ lại. Hãy chạm vào “Tiếp tục bằng Google” để đăng nhập lại."
+ },
+ "sayfa": {
+  "title": "Theo dõi lễ nguyện Salah cùng gia đình và bạn bè",
+  "desc": "Mời gia đình và bạn bè qua một liên kết để cùng đánh dấu 5 lễ nguyện mỗi ngày. Theo dõi lễ bù, xem lịch tháng và tổng kết. Miễn phí, không cần ứng dụng hay mật khẩu.",
+  "js": "Bạn cần bật JavaScript trong trình duyệt để sử dụng trang này.",
+  "don": "Quay lại NamazTogether",
+  "ac": "Mở NamazTogether",
+  "diger": "Hướng dẫn khác",
+  "iletisim": "Liên hệ"
+ },
+ "kart": {
+  "tag": "Cùng theo dõi lễ nguyện",
+  "open": "Tạo nhóm của bạn"
+ },
+ "gizlilik": {
+  "h1": "Quyền riêng tư",
+  "desc": "NamazTogether lưu những gì, ai có thể xem và cách xóa dữ liệu của bạn.",
+  "tarih": "Cập nhật lần cuối ngày 15 tháng 12 năm 2026",
+  "bolum": [
+   {
+    "h": "Những thông tin nào được lưu?",
+    "b": [
+     {
+      "ul": [
+       "Tên bạn nhập và màu bạn chọn",
+       "Các nhóm bạn tạo hoặc tham gia",
+       "Các lễ nguyện bạn đã đánh dấu (đúng giờ hoặc lễ bù) và ghi chú trong ngày",
+       "Một số ngẫu nhiên được gán cho thiết bị của bạn để nhận diện thiết bị",
+       "Chỉ khi bạn đăng nhập bằng Google: tên, địa chỉ email và đường dẫn đến ảnh hồ sơ do Google gửi"
+      ]
+     },
+     "Trang web không yêu cầu số điện thoại, mật khẩu hay vị trí của bạn. Bạn không bắt buộc phải đăng nhập bằng Google mà có thể tham gia bằng cách nhập tên. Trang web không bao giờ nhận được mật khẩu Google của bạn. Trang không có quảng cáo và không theo dõi người truy cập. Bạn không cần dùng tên thật."
+    ]
+   },
+   {
+    "h": "Ai có thể xem?",
+    "b": [
+     "Chỉ những người cùng nhóm với bạn mới thấy tên, màu bạn chọn và tất cả các lễ nguyện bạn đã đánh dấu. Người tham gia sau cũng xem được những ngày trước của bạn. Khi bạn gửi yêu cầu tham gia nhóm, người tạo nhóm sẽ thấy tên bạn nhập trước khi duyệt. Người đăng nhập bằng Google có thể vào nhóm mà không cần người tạo nhóm duyệt riêng.",
+     "Các thành viên khác trong nhóm không xem được ghi chú hay địa chỉ email Google của bạn. AnberTech, đơn vị vận hành trang web, quản lý cơ sở dữ liệu nên về mặt kỹ thuật có thể truy cập dữ liệu và ghi chú của bạn, cũng như địa chỉ email của những người đăng nhập bằng Google. Thông tin này không được bán hay dùng để quảng cáo.",
+     "Dữ liệu về lễ nguyện là thông tin tôn giáo. Chỉ nên tham gia nhóm nếu bạn muốn chia sẻ thông tin này với những người trong nhóm."
+    ]
+   },
+   {
+    "h": "Dữ liệu được lưu ở đâu?",
+    "b": [
+     "Dữ liệu được lưu trên máy chủ tại Frankfurt do dịch vụ Supabase vận hành. Trình duyệt của bạn cũng lưu một bản sao. Trang web được lưu trữ trên GitHub Pages. Cũng như khi bạn truy cập bất kỳ trang web nào, hai dịch vụ này xử lý dữ liệu kết nối (chẳng hạn như địa chỉ IP của bạn) theo chính sách riêng của từng dịch vụ."
+    ]
+   },
+   {
+    "h": "Làm sao để xóa dữ liệu?",
+    "b": [
+     "Khi bạn chọn <strong>Hồ sơ → Xóa toàn bộ dữ liệu của tôi</strong>, tên, dữ liệu lễ nguyện, ghi chú và thông tin thành viên của bạn trong các nhóm sẽ bị xóa ngay khỏi máy chủ. Nếu bạn đã đăng nhập bằng Google, địa chỉ email của bạn cũng sẽ bị xóa ngay khỏi máy chủ. Nếu nhóm không còn ai khác, nhóm cũng sẽ bị xóa.",
+     "Thao tác <strong>Đăng xuất</strong> không xóa dữ liệu của bạn. Bạn có thể đăng nhập lại bằng tài khoản Google hoặc mã cá nhân.",
+     "Dữ liệu đã xóa không thể khôi phục. Nếu bạn bị mất điện thoại, chưa liên kết tài khoản Google và cũng không có mã cá nhân, hãy viết thư đến địa chỉ bên dưới."
+    ]
+   }
+  ]
+ },
+ "rehber": [
+  {
+   "slug": "le-nguyen-gia-dinh",
+   "ad": "Theo dõi lễ nguyện trong gia đình",
+   "title": "Cả nhà cùng theo dõi 5 lễ nguyện Salah mỗi ngày",
+   "desc": "Tạo nhóm với gia đình hoặc bạn bè, gửi một liên kết rồi cùng đánh dấu 5 lễ nguyện mỗi ngày. Miễn phí, không cần ứng dụng hay mật khẩu.",
+   "lead": "Mỗi người tự đánh dấu các lễ nguyện trên điện thoại của mình. Cả nhóm cùng xem tình hình trong ngày.",
+   "bolum": [
+    {
+     "h": "Làm sao để bắt đầu?",
+     "b": [
+      {
+       "ol": [
+        "Nhập tên của bạn và tên nhóm rồi tạo nhóm.",
+        "Gửi liên kết mời hoặc mã mời gồm 8 ký tự từ màn hình Nhóm.",
+        "Người mở liên kết có thể đăng nhập bằng Google để vào nhóm ngay. Ai không muốn đăng nhập bằng Google thì nhập tên và vào nhóm khi bạn duyệt yêu cầu."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Các thành viên trong nhóm xem được gì?",
+     "b": [
+      "Màn hình Hôm nay hiển thị 5 lễ nguyện của từng người cạnh nhau. Mỗi lễ có một trong ba trạng thái là đúng giờ, lễ bù hoặc chưa đánh dấu. Bên dưới là tổng số lễ nguyện cả nhóm đã dâng trong ngày.",
+      "Chỉ những người cùng nhóm mới xem được dữ liệu của nhau. Người tham gia sau cũng xem được những ngày trước. Ghi chú trong ngày không bao giờ hiển thị cho nhóm."
+     ]
+    },
+    {
+     "h": "Những điều cần biết",
+     "b": [
+      "Mỗi nhóm có tối đa 50 người. Bạn có thể tham gia nhiều nhóm cùng lúc, chẳng hạn một nhóm gia đình và một nhóm bạn bè.",
+      "Bạn không cần cung cấp số điện thoại hay mật khẩu. Khi đổi điện thoại, bạn có thể mở lại dữ liệu của mình bằng tài khoản Google. Nếu không dùng Google, hãy dùng mã cá nhân ở màn hình Hồ sơ để mở lại dữ liệu."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "theo-doi-le-bu",
+   "ad": "Theo dõi lễ bù",
+   "title": "Theo dõi lễ bù (qada) – Bạn đã dâng bù những lễ nào?",
+   "desc": "Đánh dấu lễ bù theo từng ngày và theo dõi tổng số lễ bù. Trên lịch, các lễ này có màu riêng. Miễn phí, không cần ứng dụng hay mật khẩu.",
+   "lead": "Các lễ nguyện được dâng đúng giờ và các lễ bù được đánh dấu riêng.",
+   "bolum": [
+    {
+     "h": "Làm sao để đánh dấu lễ bù?",
+     "b": [
+      {
+       "ol": [
+        "Trên màn hình Hôm nay, chạm vào nút <strong>Lễ bù</strong> bên cạnh lễ nguyện đó.",
+        "Nếu là lễ nguyện của một ngày đã qua, hãy quay về ngày trước hoặc chọn ngày đó trong mục Lịch.",
+        "Nếu đánh dấu nhầm, hãy chạm lại vào chính nút đó để bỏ dấu."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Lễ bù được tính thế nào trong mục Tổng kết?",
+     "b": [
+      "Màn hình Tổng kết liệt kê riêng các lễ nguyện đúng giờ và lễ bù. Lễ bù không được tính vào tỷ lệ dâng lễ đúng giờ.",
+      "Nếu bạn đã đánh dấu cả 5 lễ nguyện, ngày đó được tính là ngày đủ 5 lễ và chuỗi ngày liên tiếp của bạn vẫn được duy trì, kể cả khi có lễ bù."
+     ]
+    },
+    {
+     "h": "Với những lễ nguyện đã bỏ lỡ từ các năm trước",
+     "b": [
+      "Trang này ghi lại các lễ nguyện theo từng ngày. Trang không có bộ đếm để tính số lễ nguyện đã bỏ lỡ trong nhiều năm hay trừ dần số lễ đã dâng bù khỏi tổng số đó."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "lich-le-nguyen-hang-thang",
+   "ad": "Bảng theo dõi lễ nguyện hằng tháng",
+   "title": "Bảng theo dõi lễ nguyện hằng tháng – Lịch và Tổng kết",
+   "desc": "Bảng theo dõi 5 lễ nguyện mỗi ngày với vòng tròn 5 phần cho từng ngày, so sánh theo tuần và tổng kết tháng. Miễn phí, dùng ngay trên trình duyệt.",
+   "lead": "Lịch tháng thay cho bảng giấy và được tô dần mỗi khi bạn đánh dấu.",
+   "bolum": [
+    {
+     "h": "Xem lịch như thế nào?",
+     "b": [
+      "Mỗi ngày có một vòng tròn chia thành 5 phần, mỗi phần ứng với một lễ nguyện. Khi bạn dâng đủ 5 lễ đúng giờ, cả vòng tròn sẽ được tô kín. Lễ bù có màu riêng.",
+      "Chạm vào một ngày để xem các lễ nguyện hôm đó, đánh dấu những lễ bạn quên ghi hoặc sửa lại. Bạn cũng có thể xem lịch của các thành viên khác trong nhóm nhưng không thể chỉnh sửa."
+     ]
+    },
+    {
+     "h": "Mục Tổng kết có gì?",
+     "b": [
+      {
+       "ul": [
+        "Tuần này, tháng này, tháng bạn chọn hoặc toàn bộ thời gian",
+        "Tổng số lễ đúng giờ, lễ bù và ngày đủ 5 lễ",
+        "Tỷ lệ dâng lễ đúng giờ và chuỗi ngày liên tiếp",
+        "So sánh theo tuần với các thành viên trong nhóm"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Bắt đầu tính từ khi nào?",
+     "b": [
+      "Số liệu trong mục Tổng kết và các tuần đều được tính từ ngày bắt đầu của nhóm. Người tạo nhóm có thể đổi ngày này trong mục Cài đặt nhóm."
+     ]
+    }
+   ]
+  }
+ ]
+}

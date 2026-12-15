@@ -1,0 +1,473 @@
+{
+ "ui": {
+  "altBaslik": "Gemeinsam Gebete verfolgen",
+  "ezanAnlam": "Auf zum Gebet",
+  "icerigeGec": "Zum Inhalt springen",
+  "vakit": {
+   "sabah": "Fajr",
+   "ogle": "Dhuhr",
+   "ikindi": "Asr",
+   "aksam": "Maghrib",
+   "yatsi": "Isha"
+  },
+  "vakitKisa": {
+   "sabah": "F",
+   "ogle": "D",
+   "ikindi": "A",
+   "aksam": "M",
+   "yatsi": "I"
+  },
+  "durum": {
+   "v": "Pünktlich gebetet",
+   "k": "Nachgeholt (Qada)",
+   "bos": "Noch nicht markiert"
+  },
+  "durumKisa": {
+   "v": "pünktlich",
+   "k": "Qada",
+   "bos": "nicht markiert"
+  },
+  "sekme": {
+   "bugun": "Heute",
+   "takvim": "Kalender",
+   "ozet": "Übersicht",
+   "grup": "Gruppe",
+   "profil": "Profil"
+  },
+  "sekmeler": "Bereiche",
+  "karsilamaAciklama": "Verfolge die fünf täglichen Gebete gemeinsam mit Familie und Freundeskreis. Ohne Passwort.",
+  "adin": "Dein Name",
+  "grupKur": "Neue Gruppe",
+  "kodumVar": "Ich habe einen Code",
+  "kodun": "Dein Code",
+  "kodIpucu": {
+   "bos": "Einladungscode (8 Zeichen): Den bekommst du von der Person, die dich in eine Gruppe einlädt. Persönlicher Code (16 Zeichen): Den findest du auf deiner Seite Profil. Er öffnet hier deine Daten.",
+   "davet": "Ein Einladungscode hat 8 Zeichen. Gib auch deinen Namen ein, dann geht deine Anfrage an die Person, die die Gruppe erstellt hat.",
+   "eksik": "Ein persönlicher Code hat 16 Zeichen. Tippe einfach weiter.",
+   "kisisel": "Das ist dein persönlicher Code. Du brauchst keinen Namen einzugeben, deine Daten sind gleich wieder da."
+  },
+  "kodEksik": "Der Code ist nicht vollständig. Ein Einladungscode hat 8 Zeichen, ein persönlicher Code hat 16.",
+  "baskaKod": "Anderen Code eingeben",
+  "davetleDevam": "Mit Einladung fortfahren",
+  "istekGonder": "Beitrittsanfrage senden",
+  "devamEt": "Weiter",
+  "grupAdi": "Gruppenname",
+  "davetKodu": "Einladungscode",
+  "davetKoduAlan": "8-stelliger Einladungscode",
+  "basla": "Gruppe erstellen und loslegen",
+  "katil": "Gruppe beitreten",
+  "ornekGez": "Beispielgruppe ansehen",
+  "ornekAciklama": "Probiere alles in einer Gruppe mit erfundenen Personen aus.",
+  "adGerekli": "Bitte gib zuerst deinen Namen ein.",
+  "grupAdiGerekli": "Bitte gib der Gruppe einen Namen.",
+  "kodGerekli": "Bitte gib den Code ein.",
+  "misafir": "Gast",
+  "tekrarHosgeldin": "Willkommen zurück! Du hast dich auf diesem Handy abgemeldet. Gib deinen persönlichen Code ein, um dort weiterzumachen, wo du aufgehört hast.",
+  "hataKodu": {
+   "kod-bulunamadi": "Mit diesem Code wurde keine Gruppe gefunden. Bitte prüfe ihn noch einmal.",
+   "kurtarma-bulunamadi": "Dieser persönliche Code wurde nicht gefunden. Wenn du einen neuen Code geholt hast, funktioniert der alte nicht mehr.",
+   "kod-gerekli": "Bitte gib den Code ein.",
+   "istek-yok": "Diese Anfrage ist nicht mehr gültig.",
+   "istek-siniri": "Gerade sind zu viele Anfragen offen. Versuch es später noch einmal.",
+   "birlesemez": "In diesem Browser gibt es bereits eine eigene Gruppe oder private Notizen, daher lässt er sich nicht verknüpfen. Du kannst ihn als neue Person hinzufügen.",
+   "cok-deneme": "Zu viele Versuche. Bitte versuch es in einer Stunde noch einmal.",
+   "grup-dolu": "Diese Gruppe ist voll (höchstens 50 Personen).",
+   "grup-siniri": "Du kannst in höchstens 20 Gruppen sein.",
+   "yetki-yok": "Das kann nur die Person tun, die die Gruppe erstellt hat.",
+   "zaten-acik": "Auf diesem Gerät sind bereits Daten geöffnet. Lade die Seite neu.",
+   "tarih-gecersiz": "Dieses Datum kann nicht ausgewählt werden.",
+   "kurtarma-gerekli": "Hol dir deinen persönlichen Code, bevor du dich abmeldest.",
+   "baglanti-yok": "Keine Verbindung. Bitte prüfe dein Internet und versuch es noch einmal.",
+   "google-olmadi": "Die Anmeldung mit Google hat nicht geklappt. Versuchst du es noch einmal?",
+   "google-dolu": "Dieses Google-Konto ist mit anderen Daten verknüpft. Um zu diesen Daten zu wechseln, melde dich hier ab und tippe auf „Mit Google fortfahren“."
+  },
+  "acilmadi": "Deine Daten konnten gerade nicht geladen werden. Prüfe dein Internet und versuch es noch einmal.",
+  "tekrarDene": "Noch einmal versuchen",
+  "katildin": "Du bist „{grup}“ beigetreten",
+  "davetGrubu": "Du wurdest zu „{grup}“ eingeladen",
+  "davetGeldi": "Gib deinen Namen ein; du trittst bei, sobald die Person, die die Gruppe erstellt hat, zustimmt. Wenn du schon einmal dabei warst, nutze denselben Namen.",
+  "istekGitti": "Deine Anfrage wurde an die Person gesendet, die die Gruppe erstellt hat",
+  "istekSatir": {
+   "one": "{n} Beitrittsanfrage wartet auf deine Antwort",
+   "other": "{n} Beitrittsanfragen warten auf deine Antwort"
+  },
+  "bekliyorSatir": "Zustimmung zum Beitritt zu „{grup}“ steht noch aus",
+  "bekliyorBaslik": "Wartet auf Zustimmung",
+  "bekliyorAciklama": "Deine Beitrittsanfrage für „{grup}“ wurde an die Person gesendet, die sie erstellt hat. Sobald du zugelassen wirst, öffnet sich die Gruppe hier; bis dahin kannst du deine Gebete weiter markieren.",
+  "istekGeri": "Anfrage zurückziehen",
+  "istekBaslik": "{ad} möchte beitreten",
+  "istekKabul": "Neue Person, hinzufügen",
+  "istekZaten": "Schon in der Gruppe",
+  "istekRed": "Ablehnen",
+  "istekRedSoru": "Anfrage von {ad} ablehnen?",
+  "istekRedOldu": "Anfrage abgelehnt",
+  "istekEklendi": "{ad} wurde zur Gruppe hinzugefügt",
+  "benzerVar": "„{ad}“ ist bereits in der Gruppe. Vielleicht nutzt dieselbe Person einen anderen Browser.",
+  "hangisi": "Um welches Mitglied handelt es sich? Der neue Browser wird mit dessen Daten verknüpft, damit keine zweite Person entsteht.",
+  "hedefBekliyor": "Die Verknüpfung erfolgt, sobald {ad} auf einem bereits genutzten Gerät zustimmt.",
+  "hedefRed": "Die ausgewählte Person hat „Das bin ich nicht“ gewählt.",
+  "benimSoru": "Gehört dieser Browser dir?",
+  "benimAciklama": "Wer ihn nutzt, kann deine Daten und privaten Notizen sehen und Gebete in deinem Namen markieren.",
+  "sahipSatir": "Ein neuer Browser möchte sich mit deinen Daten verknüpfen",
+  "sahipBaslik": "Bist du das?",
+  "sahipAciklama": "Ein neues Handy oder ein neuer Browser möchte mit dem Namen „{ad}“ in „{grup}“ eintreten. Wenn du das nicht warst, wähle „Das bin ich nicht“; wenn du zustimmst, sind dort deine Daten und privaten Notizen sichtbar.",
+  "sahipEvet": "Ja, das bin ich",
+  "sahipHayir": "Das bin ich nicht",
+  "sahipRed": "Alles klar, nicht verknüpft",
+  "baglandi": "Der neue Browser ist mit deinen Daten verknüpft",
+  "kisiselKodBurada": "Das ist dein persönlicher Code. Gib hier den 8-stelligen Einladungscode ein.",
+  "bugun": "Heute",
+  "dun": "Gestern",
+  "oncekiGun": "Vorheriger Tag",
+  "sonrakiGun": "Nächster Tag",
+  "bugunDon": "Zurück zu heute",
+  "vakitSayisiOku": {
+   "one": "{n} von fünf Gebeten markiert",
+   "other": "{n} von fünf Gebeten markiert"
+  },
+  "gununVakitleri": "Gebete des Tages",
+  "kaza": "Qada",
+  "kazaIsaretle": "{vakit}: als Qada markieren",
+  "kazaKaldir": "{vakit}: Qada-Markierung entfernen",
+  "vakitIsaretle": "{vakit}: als pünktlich markieren",
+  "vakitKaldir": "{vakit}: Markierung entfernen",
+  "isaretlendi": "{vakit} markiert",
+  "kazaIsaretlendi": "{vakit} als Qada markiert",
+  "isaretKalkti": "{vakit}: Markierung entfernt",
+  "besTamam": "Alle fünf Gebete geschafft. Möge Allah sie annehmen.",
+  "kaydedilemedi": "Konnte nicht gespeichert werden. Bitte versuch es gleich noch einmal.",
+  "serim": "Meine Serie",
+  "seriVar": {
+   "one": "{n} Tag in Folge",
+   "other": "{n} Tage in Folge"
+  },
+  "buHafta": "Diese Woche",
+  "enUzunSeri": "Längste Serie",
+  "grupBugun": "Die Gruppe heute",
+  "grupOGun": "Die Gruppe an dem Tag",
+  "birlikte": {
+   "one": "{n} Gebet zusammen.",
+   "other": "{n} Gebete zusammen."
+  },
+  "birlikteBos": "Du kannst heute den Anfang machen und ein Gebet markieren.",
+  "sen": "du",
+  "yalnizsin": "Du bist bisher allein in der Gruppe. Teile den Einladungslink, dann erscheinen alle hier.",
+  "grupYok": "Du bist noch in keiner Gruppe. Erstelle eine oder tritt mit einem Einladungscode bei.",
+  "davetEt": "Einladen",
+  "grubaGit": "Zur Gruppe",
+  "not": "Tagesnotiz",
+  "notAciklama": "Die Gruppe kann sie nicht sehen.",
+  "notOrnek": "Eine kurze Notiz…",
+  "kaydedildi": "Gespeichert",
+  "takvim": "Kalender",
+  "kiminTakvimi": "Wessen Kalender",
+  "ben": "Ich",
+  "oncekiAy": "Vorheriger Monat",
+  "sonrakiAy": "Nächster Monat",
+  "ay": "Monat",
+  "yil": "Jahr",
+  "gunOku": {
+   "one": "{tarih}: {n} Gebet",
+   "other": "{tarih}: {n} Gebete"
+  },
+  "gunOkuKaza": "{tarih}: {n} Gebete, davon {k} Qada",
+  "gunGelecek": "{tarih}: noch nicht erreicht",
+  "aySonucu": "{ay} · Gebete: {toplam} · volle Tage: {tam}",
+  "saltOkunur": "Kalender von {ad}. Nur zum Ansehen.",
+  "gunSecIpucu": "Tippe auf einen Tag, um ihn zu markieren oder zu korrigieren.",
+  "gunuAc": "Tag öffnen",
+  "gunSecIpucuDiger": "Tippe auf einen Tag für Details.",
+  "aciklamaVakit": "Jeder Abschnitt ist ein Gebet",
+  "aciklamaKaza": "Qada",
+  "aciklamaTam": "Alle fünf pünktlich",
+  "kapat": "Schließen",
+  "ozet": "Übersicht",
+  "aralik": "Zeitraum",
+  "aralikHafta": "Diese Woche",
+  "aralikAy": "Dieser Monat",
+  "aralikAySec": "Monat wählen",
+  "aralikTumu": "Alle",
+  "aralikBos": "In diesem Zeitraum gibt es noch keine eingetragenen Tage.",
+  "gunSayisi": {
+   "one": "{n} Tag",
+   "other": "{n} Tage"
+  },
+  "vaktinde": "Pünktlich",
+  "kazaEdilen": "Qada",
+  "tamGun": "Volle Tage",
+  "basari": "Pünktlich gebetet",
+  "seri": "Serie",
+  "haftalik": "Wochenvergleich",
+  "haftalikAciklama": "Höchstens 35 Gebete pro Woche. Die Wochen zählen ab dem Startdatum der Gruppe.",
+  "haftaNo": "Woche {n}",
+  "haftaDevam": "läuft",
+  "cubukOku": "{ad}, {hafta}: {n} von 35 Gebeten",
+  "tabloGor": "Als Tabelle ansehen",
+  "hafta": "Woche",
+  "grup": "Gruppe",
+  "davet": "Einladen",
+  "davetAciklama": "Damit lädst du andere in diese Gruppe ein. Wer sich mit Google anmeldet, tritt sofort bei. Wer nur einen Namen eingibt, tritt bei, sobald die Person, die die Gruppe erstellt hat, zustimmt.",
+  "linkKopyala": "Link kopieren",
+  "koduKopyala": "Code kopieren",
+  "paylas": "Teilen",
+  "kopyalandi": "Kopiert",
+  "kopyalanamadi": "Konnte nicht kopiert werden. Du kannst den Code auch abtippen: {kod}",
+  "paylasMetni": "Tritt „{grup}“ bei, damit wir unsere Gebete gemeinsam im Blick behalten.",
+  "uyeler": "Mitglieder",
+  "uyeSayisi": {
+   "one": "{n} Person",
+   "other": "{n} Personen"
+  },
+  "gruplarim": "Meine Gruppen",
+  "seciliGrup": "Geöffnete Gruppe",
+  "yeniGrup": "Neue Gruppe erstellen",
+  "kodlaKatil": "Mit Code beitreten",
+  "olustur": "Erstellen",
+  "vazgec": "Abbrechen",
+  "grupsuz": "Noch keine Gruppe",
+  "kaydet": "Speichern",
+  "cikisYap": "Abmelden",
+  "cikisSoru": "Abmelden?",
+  "cikisAciklama": "Deine Daten werden nicht gelöscht. Um wieder reinzukommen, brauchst du deinen persönlichen Code; wenn du ihn nicht zur Hand hast, brich ab und hol dir einen neuen.",
+  "cikisKodSoru": "Hol dir zuerst deinen persönlichen Code",
+  "cikisKodAciklama": "Es gibt kein Passwort, daher ist dieser Code nach dem Abmelden der einzige Weg zurück zu deinen Daten. Speichere den Code und tippe dann noch einmal auf „Abmelden“.",
+  "rengin": "Deine Farbe",
+  "renkler": [
+   "Blau",
+   "Orange",
+   "Türkis",
+   "Gelb",
+   "Rosa",
+   "Grün",
+   "Lila",
+   "Rot"
+  ],
+  "adKaydedildi": "Dein Name wurde aktualisiert",
+  "gorunum": "Darstellung",
+  "tema": {
+   "sistem": "System",
+   "acik": "Hell",
+   "koyu": "Dunkel"
+  },
+  "grupAyar": "Gruppeneinstellungen",
+  "baslangic": "Startdatum",
+  "baslangicKurucu": "Dieses Datum kann nur die Person ändern, die die Gruppe erstellt hat.",
+  "baslangicAciklama": "Übersicht und Wochen zählen ab diesem Tag.",
+  "ayril": "Gruppe verlassen",
+  "ayrilSoru": "Möchtest du „{grup}“ verlassen?",
+  "ayrilAciklama": "Deine Markierungen bleiben erhalten. Mit dem Einladungscode kannst du wieder beitreten.",
+  "ayrildin": "Du hast die Gruppe verlassen",
+  "evetAyril": "Ja, verlassen",
+  "ornekBilgi": "Du bist in der Beispielgruppe. Die Personen und Markierungen hier sind erfunden.",
+  "ornekKapat": "Beispiel schließen und neu starten",
+  "ornekKapatSoru": "Beispiel schließen?",
+  "ornekKapatAciklama": "Die Beispieldaten auf diesem Gerät werden gelöscht und du kehrst zur Startseite zurück.",
+  "evetKapat": "Ja, schließen",
+  "katilinca": "Gruppenmitglieder sehen alle deine Gebetsdaten, auch die von vergangenen Tagen.",
+  "kodHatirlat": "Wenn du das Handy wechselst oder deine Browserdaten gelöscht werden, bringt dein persönlicher Code deine Daten zurück.",
+  "kodSonra": "Ausblenden",
+  "cihazNotu": "Nur Personen in deinen Gruppen sehen deine Gebete.",
+  "cikar": "Entfernen",
+  "cikarOku": "{ad} aus der Gruppe entfernen",
+  "cikarSoru": "{ad} aus der Gruppe entfernen?",
+  "cikarAciklama": "Der Einladungslink bleibt gleich. Ab jetzt müssen alle, die über den Link kommen, auf deine Zustimmung warten, auch wenn sie sich mit Google anmelden.",
+  "evetCikar": "Ja, entfernen",
+  "cikarildi": "{ad} wurde aus der Gruppe entfernt",
+  "telefon": "Dein persönlicher Code",
+  "telefonAciklama": "Jede Person hat einen eigenen persönlichen Code. Wenn du das Handy wechselst oder ein anderes Gerät nutzen möchtest, gib diesen Code auf der Startseite ein, um zu deinen Daten zurückzukehren. Er ist nicht dafür gedacht, jemanden in die Gruppe einzuladen – sende dafür den Einladungslink auf der Seite Gruppe. Wer den Code kennt, kann sich als du anmelden, gib ihn also nicht weiter.",
+  "telefonVar": "Du hast bereits einen Code geholt. Wenn du einen neuen holst, funktioniert der alte nicht mehr.",
+  "kodAl": "Persönlichen Code holen",
+  "koduAl": "Code holen",
+  "kodYenile": "Neuen Code holen",
+  "kodYenileSoru": "Neuen persönlichen Code holen?",
+  "kodSakla": "Dieser Code wird nicht noch einmal angezeigt. Kopiere ihn jetzt und bewahre ihn sicher auf.",
+  "hesapSil": "Meine Daten komplett löschen",
+  "hesapSilSoru": "Alle deine Daten löschen?",
+  "hesapSilAciklama": "Dein Name, deine Gebete und Notizen werden dauerhaft vom Server gelöscht. Das lässt sich nicht rückgängig machen.",
+  "evetSil": "Ja, löschen",
+  "kazaHarf": "Q",
+  "gunBirim": {
+   "one": "Tag",
+   "other": "Tage"
+  },
+  "ornekGrup": "Beispielfamilie",
+  "dil": "Sprache",
+  "gizlilikAd": "Datenschutz",
+  "googleDevam": "Mit Google fortfahren",
+  "googleIpucu": "Die Gruppe kann deine E-Mail-Adresse nicht sehen. Du kannst deinen Namen später ändern.",
+  "googlesiz": "Ohne Google fortfahren",
+  "googlesizDavet": "Nur mit meinem Namen beitreten",
+  "yaDa": "oder",
+  "googleHesap": "Dein Google-Konto",
+  "googleBagla": "Sobald dein Google-Konto verknüpft ist, tippe auf einem anderen Handy oder in einem anderen Browser einfach auf „Mit Google fortfahren“. Dann öffnen sich deine eigenen Daten.",
+  "googleBaglaDugme": "Mein Google-Konto verknüpfen",
+  "googleBagli": "Verknüpft. Tippe auf einem anderen Handy oder in einem anderen Browser auf „Mit Google fortfahren“. Dann öffnen sich deine eigenen Daten.",
+  "googleBaglandi": "Dein Google-Konto ist verknüpft",
+  "googleHatirlat": "Verknüpfe dein Google-Konto, damit du deine Daten nicht verlierst, wenn du das Handy oder den Browser wechselst.",
+  "davetGeldiGoogle": "Wähle dein Google-Konto, um der Gruppe beizutreten.",
+  "cikisGoogle": "Deine Daten werden nicht gelöscht. Tippe auf „Mit Google fortfahren“, um wieder reinzukommen."
+ },
+ "sayfa": {
+  "title": "Gebetstracker für Familie und Freundeskreis",
+  "desc": "Familie und Freundeskreis per Link einladen und die fünf täglichen Gebete zusammen markieren. Qada-Erfassung, Monatskalender und Übersicht. Kostenlos, ohne App oder Passwort.",
+  "js": "Damit diese Seite funktioniert, muss JavaScript in deinem Browser aktiviert sein.",
+  "don": "Zurück zu NamazTogether",
+  "ac": "NamazTogether öffnen",
+  "diger": "Weitere Ratgeber",
+  "iletisim": "Kontakt"
+ },
+ "kart": {
+  "tag": "Gebete gemeinsam verfolgen",
+  "open": "Gruppe starten"
+ },
+ "gizlilik": {
+  "h1": "Datenschutz",
+  "desc": "Was NamazTogether speichert, wer es sehen kann und wie du es löschst.",
+  "tarih": "Zuletzt aktualisiert: 15. Dezember 2026",
+  "bolum": [
+   {
+    "h": "Was wird gespeichert?",
+    "b": [
+     {
+      "ul": [
+       "Der Name, den du eingibst, und die Farbe, die du wählst",
+       "Die Gruppen, die du erstellst oder denen du beitrittst",
+       "Deine Gebetsmarkierungen (pünktlich oder Qada) und deine Tagesnotizen",
+       "Eine zufällige Nummer für dein Gerät, damit es wiedererkannt wird",
+       "Der Name, die E-Mail-Adresse und die Adresse des Profilbilds, die Google übermittelt (nur wenn du dich mit Google anmeldest)"
+      ]
+     },
+     "Es werden keine Telefonnummer, kein Passwort und kein Standort abgefragt. Die Anmeldung mit Google ist freiwillig. Du kannst auch beitreten, indem du einen Namen eingibst. Diese Seite bekommt dein Google-Passwort nie zu sehen. Die Seite hat keine Werbung und kein Besuchstracking. Du musst nicht deinen echten Namen verwenden."
+    ]
+   },
+   {
+    "h": "Wer kann es sehen?",
+    "b": [
+     "Dein Name, deine Farbe und alle deine Gebetsmarkierungen sind nur für Personen in derselben Gruppe sichtbar. Wer später beitritt, kann auch deine vergangenen Tage sehen. Wenn du um Beitritt zu einer Gruppe bittest, sieht die Person, die sie erstellt hat, deinen eingegebenen Namen vor der Zustimmung. Wer sich mit Google anmeldet, kann der Gruppe ohne gesonderte Zustimmung der Person beitreten, die sie erstellt hat.",
+     "Gruppenmitglieder können weder deine Notizen noch die E-Mail-Adresse deines Google-Kontos sehen. AnberTech, das die Seite betreibt, verwaltet die Datenbank und hat daher technisch Zugriff auf Daten, Notizen und die E-Mail-Adressen der Personen, die sich mit Google anmelden. Die Informationen werden nicht verkauft und nicht für Werbung genutzt.",
+     "Gebetsdaten sind religiöse Informationen. Tritt nur Gruppen mit Personen bei, mit denen du sie teilen möchtest."
+    ]
+   },
+   {
+    "h": "Wo wird es gespeichert?",
+    "b": [
+     "Die Daten liegen auf einem Server in Frankfurt, der von dem Dienst Supabase betrieben wird, mit einer Kopie in deinem eigenen Browser. Die Seite wird über GitHub Pages bereitgestellt. Wie bei jeder Website verarbeiten diese beiden Dienste Verbindungsdaten (wie deine IP-Adresse) nach ihren eigenen Richtlinien."
+    ]
+   },
+   {
+    "h": "Wie lösche ich meine Daten?",
+    "b": [
+     "Wenn du <strong>Profil → Meine Daten komplett löschen</strong> wählst, werden dein Name, deine Gebete, deine Notizen und deine Gruppenmitgliedschaften sofort vom Server gelöscht. Wenn du dich mit Google angemeldet hast, wird auch deine E-Mail-Adresse sofort vom Server gelöscht. Wenn niemand mehr in der Gruppe ist, wird auch die Gruppe gelöscht.",
+     "<strong>Abmelden</strong> löscht deine Daten nicht. Mit deinem Google-Konto oder deinem persönlichen Code kannst du zurückkehren.",
+     "Gelöschte Daten lassen sich nicht wiederherstellen. Wenn du dein Handy verloren hast, dein Google-Konto nicht verknüpft ist und du auch deinen persönlichen Code nicht mehr hast, schreib an die Adresse unten."
+    ]
+   }
+  ]
+ },
+ "rehber": [
+  {
+   "slug": "gebetstracker-fuer-familien",
+   "ad": "Familien-Gebetstracker",
+   "title": "Familien-Gebetstracker: Fünf Gebete gemeinsam markieren",
+   "desc": "Erstelle eine Gebetsgruppe für Familie oder Freundeskreis, teile einen Link und markiere die fünf täglichen Gebete zusammen. Kostenlos, ohne App und Passwort.",
+   "lead": "Alle markieren die eigenen Gebete auf dem eigenen Handy, und die Gruppe sieht den Tag gemeinsam.",
+   "bolum": [
+    {
+     "h": "Wie fange ich an?",
+     "b": [
+      {
+       "ol": [
+        "Gib deinen Namen und einen Gruppennamen ein und erstelle die Gruppe.",
+        "Sende den Einladungslink oder den 8-stelligen Einladungscode von der Seite Gruppe.",
+        "Wer den Link öffnet, meldet sich mit Google an und tritt sofort bei. Wer das lieber nicht möchte, gibt den eigenen Namen ein und tritt bei, sobald du zustimmst."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Was sieht die Gruppe?",
+     "b": [
+      "Die Seite Heute zeigt alle fünf Gebete von allen nebeneinander: pünktlich, Qada oder noch nicht markiert. Darunter siehst du, wie viele Gebete die Gruppe an diesem Tag gebetet hat.",
+      "Nur Personen in derselben Gruppe sehen einander. Wer später beitritt, kann auch vergangene Tage sehen. Die Tagesnotiz wird der Gruppe niemals gezeigt."
+     ]
+    },
+    {
+     "h": "Gut zu wissen",
+     "b": [
+      "Eine Gruppe kann bis zu 50 Personen haben. Du kannst gleichzeitig in mehreren Gruppen sein, zum Beispiel einer für die Familie und einer für den Freundeskreis.",
+      "Es werden weder Telefonnummer noch Passwort abgefragt. Wenn du das Handy wechselst, kommst du mit deinem Google-Konto wieder zu deinen Daten. Wenn du Google nicht nutzt, nimm dafür deinen persönlichen Code von der Seite Profil."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "qada-gebete-verfolgen",
+   "ad": "Qada-Gebete verfolgen",
+   "title": "Qada-Gebetstracker: Nachgeholte Gebete im Blick",
+   "desc": "Markiere nachgeholte Gebete Tag für Tag, sieh sie in einer eigenen Farbe im Kalender und behalte deine Qada-Zahl im Blick. Kostenlos, ohne App und Passwort.",
+   "lead": "Pünktliche Gebete und später nachgeholte Gebete werden getrennt markiert.",
+   "bolum": [
+    {
+     "h": "Wie markiere ich ein Qada-Gebet?",
+     "b": [
+      {
+       "ol": [
+        "Tippe auf der Seite Heute neben dem Gebet auf die Schaltfläche <strong>Qada</strong>.",
+        "Für einen vergangenen Tag gehe zum vorherigen Tag oder wähle den Tag im Kalender.",
+        "Wenn du es aus Versehen markiert hast, tippe noch einmal auf dieselbe Schaltfläche, um die Markierung zu entfernen."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Wie wird es in der Übersicht gezählt?",
+     "b": [
+      "Auf der Seite Übersicht werden pünktliche Gebete und Qada getrennt aufgeführt. Qada zählt nicht zum Anteil der pünktlich gebeteten Gebete.",
+      "Wenn alle fünf Gebete markiert sind, zählt der Tag als voller Tag und deine Serie läuft weiter – auch wenn einige davon Qada sind."
+     ]
+    },
+    {
+     "h": "Für verpasste Gebete aus vergangenen Jahren",
+     "b": [
+      "Diese Seite hält Gebete Tag für Tag fest. Sie hat keinen Zähler, der die Anzahl der über Jahre verpassten Gebete berechnet oder nachgeholte Gebete von einer laufend aktualisierten Gesamtzahl abzieht."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "monatlicher-gebetsplan",
+   "ad": "Monatlicher Gebetsplan",
+   "title": "Monatlicher Gebetsplan: Kalender und Übersicht",
+   "desc": "Ein Monatsplan für die fünf täglichen Gebete: ein fünfteiliger Ring für jeden Tag, Wochenvergleich und Monatsübersicht. Kostenlos direkt im Browser.",
+   "lead": "Statt eines Plans auf Papier ein Monatskalender, der sich beim Markieren von selbst füllt.",
+   "bolum": [
+    {
+     "h": "Wie lese ich den Kalender?",
+     "b": [
+      "Jeder Tag ist ein Ring mit fünf Abschnitten, einer für jedes Gebet. Ein Tag mit allen fünf pünktlichen Gebeten wirkt ausgefüllt, und Qada hat eine eigene Farbe.",
+      "Tippe auf einen Tag, um seine Gebete zu öffnen und Vergessenes nachzutragen oder zu korrigieren. Du kannst dir auch die Kalender anderer Gruppenmitglieder ansehen, sie aber nicht ändern."
+     ]
+    },
+    {
+     "h": "Was steht in der Übersicht?",
+     "b": [
+      {
+       "ul": [
+        "Diese Woche, dieser Monat, ein gewählter Monat oder der gesamte Zeitraum",
+        "Gesamtzahlen für pünktliche Gebete, Qada und volle Tage",
+        "Anteil pünktlich gebeteter Gebete und Serie",
+        "Ein Wochenvergleich mit der Gruppe"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Ab wann wird gezählt?",
+     "b": [
+      "Übersicht und Wochen zählen ab dem Startdatum der Gruppe. Die Person, die die Gruppe erstellt hat, kann es in den Gruppeneinstellungen ändern."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,473 @@
+{
+ "ui": {
+  "altBaslik": "Håll koll på bönerna tillsammans",
+  "ezanAnlam": "Kom till bönen",
+  "icerigeGec": "Hoppa till innehållet",
+  "vakit": {
+   "sabah": "Fajr",
+   "ogle": "Dhuhr",
+   "ikindi": "Asr",
+   "aksam": "Maghrib",
+   "yatsi": "Isha"
+  },
+  "vakitKisa": {
+   "sabah": "F",
+   "ogle": "D",
+   "ikindi": "A",
+   "aksam": "M",
+   "yatsi": "I"
+  },
+  "durum": {
+   "v": "Bett i tid",
+   "k": "Bett i efterhand (qada)",
+   "bos": "Inte markerad än"
+  },
+  "durumKisa": {
+   "v": "i tid",
+   "k": "qada",
+   "bos": "inte markerad"
+  },
+  "sekme": {
+   "bugun": "I dag",
+   "takvim": "Kalender",
+   "ozet": "Översikt",
+   "grup": "Grupp",
+   "profil": "Profil"
+  },
+  "sekmeler": "Flikar",
+  "karsilamaAciklama": "Håll koll på de fem dagliga bönerna med familj och vänner. Inget lösenord.",
+  "adin": "Ditt namn",
+  "grupKur": "Ny grupp",
+  "kodumVar": "Jag har en kod",
+  "kodun": "Din kod",
+  "kodIpucu": {
+   "bos": "Inbjudningskod (8 tecken): den får du av den som bjuder in dig till en grupp. Personlig kod (16 tecken): den hämtar du under Profil och använder här för att öppna din historik.",
+   "davet": "En inbjudningskod har 8 tecken. Skriv också ditt namn, så skickas din förfrågan till den som skapade gruppen.",
+   "eksik": "En personlig kod har 16 tecken. Fortsätt skriva.",
+   "kisisel": "Det här är din personliga kod. Du behöver inte skriva ditt namn för att få tillbaka din historik."
+  },
+  "kodEksik": "Koden är inte komplett. En inbjudningskod har 8 tecken, en personlig kod har 16.",
+  "baskaKod": "Ange en annan kod",
+  "davetleDevam": "Fortsätt med inbjudan",
+  "istekGonder": "Skicka förfrågan",
+  "devamEt": "Fortsätt",
+  "grupAdi": "Gruppnamn",
+  "davetKodu": "Inbjudningskod",
+  "davetKoduAlan": "Inbjudningskod (8 tecken)",
+  "basla": "Skapa gruppen och börja",
+  "katil": "Gå med i gruppen",
+  "ornekGez": "Prova en exempelgrupp",
+  "ornekAciklama": "Prova allt i en grupp med påhittade personer.",
+  "adGerekli": "Skriv ditt namn först.",
+  "grupAdiGerekli": "Ge gruppen ett namn.",
+  "kodGerekli": "Ange koden.",
+  "misafir": "Gäst",
+  "tekrarHosgeldin": "Välkommen tillbaka! Du har loggat ut på den här mobilen. Ange din personliga kod för att fortsätta där du slutade.",
+  "hataKodu": {
+   "kod-bulunamadi": "Vi hittade ingen grupp med den koden. Kolla att den stämmer.",
+   "kurtarma-bulunamadi": "Vi hittade inte den här personliga koden. Om du har hämtat en ny kod fungerar inte den gamla längre.",
+   "kod-gerekli": "Ange koden.",
+   "istek-yok": "Den här förfrågan gäller inte längre.",
+   "istek-siniri": "För många förfrågningar väntar på svar just nu. Försök igen senare.",
+   "birlesemez": "Det finns redan en separat grupp eller en privat anteckning i den här webbläsaren, så den går inte att koppla. Du kan lägga till personen som ny i gruppen.",
+   "cok-deneme": "För många försök. Försök igen om en timme.",
+   "grup-dolu": "Gruppen är full (högst 50 personer).",
+   "grup-siniri": "Du kan vara med i högst 20 grupper.",
+   "yetki-yok": "Bara den som skapade gruppen kan göra det här.",
+   "zaten-acik": "En historik är redan öppen på den här enheten. Ladda om sidan.",
+   "tarih-gecersiz": "Det går inte att välja det här datumet.",
+   "kurtarma-gerekli": "Hämta din personliga kod innan du loggar ut.",
+   "baglanti-yok": "Det gick inte att ansluta. Kolla din internetanslutning och försök igen.",
+   "google-olmadi": "Det gick inte att logga in med Google. Kan du försöka igen?",
+   "google-dolu": "Det här Google-kontot är kopplat till en annan historik. För att byta till den historiken, logga ut här och tryck på ”Fortsätt med Google”."
+  },
+  "acilmadi": "Det gick inte att hämta din historik just nu. Kolla din internetanslutning och försök igen.",
+  "tekrarDene": "Försök igen",
+  "katildin": "Du gick med i ”{grup}”",
+  "davetGrubu": "Du är inbjuden till ”{grup}”",
+  "davetGeldi": "Skriv ditt namn. Du kommer med när den som skapade gruppen godkänner din förfrågan. Om du varit med förut, använd samma namn.",
+  "istekGitti": "Din förfrågan skickades till den som skapade gruppen",
+  "istekSatir": {
+   "one": "{n} förfrågan om att gå med väntar på ditt svar",
+   "other": "{n} förfrågningar om att gå med väntar på ditt svar"
+  },
+  "bekliyorSatir": "Väntar på godkännande för att gå med i ”{grup}”",
+  "bekliyorBaslik": "Väntar på godkännande",
+  "bekliyorAciklama": "Din förfrågan om att gå med i ”{grup}” skickades till den som skapade gruppen. När förfrågan godkänns öppnas gruppen här. Under tiden kan du fortsätta markera dina böner.",
+  "istekGeri": "Ta tillbaka förfrågan",
+  "istekBaslik": "{ad} vill gå med",
+  "istekKabul": "Lägg till som ny",
+  "istekZaten": "Redan med i gruppen",
+  "istekRed": "Neka",
+  "istekRedSoru": "Vill du neka förfrågan från {ad}?",
+  "istekRedOldu": "Förfrågan nekades",
+  "istekEklendi": "{ad} lades till i gruppen",
+  "benzerVar": "”{ad}” är redan med i gruppen. Det kan vara samma person som använder en annan webbläsare.",
+  "hangisi": "Vem i gruppen är det? Den nya webbläsaren kopplas till personens historik, så ingen ny person läggs till.",
+  "hedefBekliyor": "Kopplingen blir klar när {ad} godkänner den från en enhet som redan används.",
+  "hedefRed": "Personen du valde svarade ”Det är inte jag”.",
+  "benimSoru": "Är det här din webbläsare?",
+  "benimAciklama": "Den som använder webbläsaren kan se din historik och dina privata anteckningar och markera böner i ditt namn.",
+  "sahipSatir": "En ny webbläsare vill kopplas till din historik",
+  "sahipBaslik": "Är det du?",
+  "sahipAciklama": "Någon försöker öppna ”{grup}” som ”{ad}” från en ny mobil eller webbläsare. Om det inte var du, välj ”Det är inte jag”. Om du godkänner blir din historik och dina privata anteckningar synliga där.",
+  "sahipEvet": "Ja, det är jag",
+  "sahipHayir": "Det är inte jag",
+  "sahipRed": "Okej, den kopplades inte",
+  "baglandi": "Den nya webbläsaren är kopplad till din historik",
+  "kisiselKodBurada": "Det här är din personliga kod. Här ska du ange inbjudningskoden på 8 tecken.",
+  "bugun": "I dag",
+  "dun": "I går",
+  "oncekiGun": "Föregående dag",
+  "sonrakiGun": "Nästa dag",
+  "bugunDon": "Tillbaka till i dag",
+  "vakitSayisiOku": {
+   "one": "{n} av fem böner markerad",
+   "other": "{n} av fem böner markerade"
+  },
+  "gununVakitleri": "Dagens böner",
+  "kaza": "Qada",
+  "kazaIsaretle": "{vakit}: markera som qada",
+  "kazaKaldir": "{vakit}: ta bort qada-markeringen",
+  "vakitIsaretle": "{vakit}: markera som i tid",
+  "vakitKaldir": "{vakit}: ta bort markeringen",
+  "isaretlendi": "{vakit}: markerad",
+  "kazaIsaretlendi": "{vakit}: markerad som qada",
+  "isaretKalkti": "{vakit}: markeringen borttagen",
+  "besTamam": "Alla fem böner är avklarade. Må Allah ta emot dem.",
+  "kaydedilemedi": "Det gick inte att spara. Försök igen om en liten stund.",
+  "serim": "Min svit",
+  "seriVar": {
+   "one": "{n} dag i rad",
+   "other": "{n} dagar i rad"
+  },
+  "buHafta": "Den här veckan",
+  "enUzunSeri": "Längsta svit",
+  "grupBugun": "Gruppen i dag",
+  "grupOGun": "Gruppen den dagen",
+  "birlikte": {
+   "one": "{n} bön tillsammans.",
+   "other": "{n} böner tillsammans."
+  },
+  "birlikteBos": "Du kan bli först med att markera en bön i dag.",
+  "sen": "du",
+  "yalnizsin": "Än så länge är bara du med i gruppen. Dela inbjudningslänken så dyker de andra upp här.",
+  "grupYok": "Du är inte med i någon grupp än. Skapa en eller gå med med en inbjudningskod.",
+  "davetEt": "Bjud in",
+  "grubaGit": "Gå till Grupp",
+  "not": "Dagens anteckning",
+  "notAciklama": "Gruppen kan inte se den.",
+  "notOrnek": "En kort anteckning…",
+  "kaydedildi": "Sparat",
+  "takvim": "Kalender",
+  "kiminTakvimi": "Vems kalender?",
+  "ben": "Jag",
+  "oncekiAy": "Föregående månad",
+  "sonrakiAy": "Nästa månad",
+  "ay": "Månad",
+  "yil": "År",
+  "gunOku": {
+   "one": "{tarih}: {n} bön",
+   "other": "{tarih}: {n} böner"
+  },
+  "gunOkuKaza": "{tarih}: böner {n}, varav qada {k}",
+  "gunGelecek": "{tarih}: dagen har inte kommit än",
+  "aySonucu": "{ay} · böner: {toplam} · dagar med alla fem: {tam}",
+  "saltOkunur": "Kalender för {ad}. Du kan bara titta.",
+  "gunSecIpucu": "Tryck på en dag för att markera eller rätta.",
+  "gunuAc": "Öppna dagen",
+  "gunSecIpucuDiger": "Tryck på en dag för att se mer.",
+  "aciklamaVakit": "Varje del är en bön",
+  "aciklamaKaza": "Qada",
+  "aciklamaTam": "Alla fem i tid",
+  "kapat": "Stäng",
+  "ozet": "Översikt",
+  "aralik": "Period",
+  "aralikHafta": "Den här veckan",
+  "aralikAy": "Den här månaden",
+  "aralikAySec": "Välj månad",
+  "aralikTumu": "Hela perioden",
+  "aralikBos": "Inga dagar har registrerats under den här perioden än.",
+  "gunSayisi": {
+   "one": "{n} dag",
+   "other": "{n} dagar"
+  },
+  "vaktinde": "I tid",
+  "kazaEdilen": "Qada",
+  "tamGun": "Dagar med alla fem",
+  "basari": "Bett i tid",
+  "seri": "Svit",
+  "haftalik": "Jämförelse vecka för vecka",
+  "haftalikAciklama": "Högst 35 böner i veckan. Veckorna räknas från gruppens startdatum.",
+  "haftaNo": "Vecka {n}",
+  "haftaDevam": "pågår",
+  "cubukOku": "{ad}, {hafta}: {n} av 35 böner",
+  "tabloGor": "Visa som tabell",
+  "hafta": "Vecka",
+  "grup": "Grupp",
+  "davet": "Bjud in",
+  "davetAciklama": "Här kan du bjuda in andra till gruppen. Den som loggar in med Google kommer med direkt. Den som bara skriver sitt namn kommer med när den som skapade gruppen godkänner förfrågan.",
+  "linkKopyala": "Kopiera länken",
+  "koduKopyala": "Kopiera koden",
+  "paylas": "Dela",
+  "kopyalandi": "Kopierat",
+  "kopyalanamadi": "Det gick inte att kopiera. Du kan skriva in koden för hand: {kod}",
+  "paylasMetni": "Gå med i ”{grup}” så håller vi koll på våra böner tillsammans.",
+  "uyeler": "Medlemmar",
+  "uyeSayisi": {
+   "one": "{n} person",
+   "other": "{n} personer"
+  },
+  "gruplarim": "Mina grupper",
+  "seciliGrup": "Öppen grupp",
+  "yeniGrup": "Skapa en ny grupp",
+  "kodlaKatil": "Gå med via kod",
+  "olustur": "Skapa",
+  "vazgec": "Avbryt",
+  "grupsuz": "Ingen grupp än",
+  "kaydet": "Spara",
+  "cikisYap": "Logga ut",
+  "cikisSoru": "Logga ut?",
+  "cikisAciklama": "Din historik raderas inte. Du behöver din personliga kod för att komma tillbaka. Om du inte har koden till hands, avbryt och hämta en ny.",
+  "cikisKodSoru": "Hämta din personliga kod först",
+  "cikisKodAciklama": "Det finns inget lösenord, så när du har loggat ut är koden enda sättet att komma tillbaka till din historik. Spara koden och tryck sedan på ”Logga ut” igen.",
+  "rengin": "Din färg",
+  "renkler": [
+   "Blå",
+   "Orange",
+   "Turkos",
+   "Gul",
+   "Rosa",
+   "Grön",
+   "Lila",
+   "Röd"
+  ],
+  "adKaydedildi": "Ditt namn har uppdaterats",
+  "gorunum": "Utseende",
+  "tema": {
+   "sistem": "Följ systemet",
+   "acik": "Ljust",
+   "koyu": "Mörkt"
+  },
+  "grupAyar": "Gruppinställningar",
+  "baslangic": "Startdatum",
+  "baslangicKurucu": "Bara den som skapade gruppen kan ändra datumet.",
+  "baslangicAciklama": "Både översikten och veckorna räknas från det här datumet.",
+  "ayril": "Lämna gruppen",
+  "ayrilSoru": "Vill du lämna ”{grup}”?",
+  "ayrilAciklama": "Du behåller dina markeringar. Du kan gå med igen med inbjudningskoden.",
+  "ayrildin": "Du lämnade gruppen",
+  "evetAyril": "Ja, lämna",
+  "ornekBilgi": "Du är i exempelgruppen. Personerna och markeringarna här är påhittade.",
+  "ornekKapat": "Stäng exemplet och börja om",
+  "ornekKapatSoru": "Stäng exemplet?",
+  "ornekKapatAciklama": "Exempeluppgifterna på den här enheten raderas och du kommer tillbaka till välkomstsidan.",
+  "evetKapat": "Ja, stäng",
+  "katilinca": "Medlemmarna i gruppen kan se hela din bönehistorik, även tidigare dagar.",
+  "kodHatirlat": "Om du byter mobil eller om webbläsarens data rensas kan du få tillbaka din historik med din personliga kod.",
+  "kodSonra": "Dölj",
+  "cihazNotu": "Bara de som är med i dina grupper kan se dina böner.",
+  "cikar": "Ta bort",
+  "cikarOku": "Ta bort {ad} från gruppen",
+  "cikarSoru": "Vill du ta bort {ad} från gruppen?",
+  "cikarAciklama": "Inbjudningslänken ändras inte. Från och med nu måste alla som går med via länken vänta på ditt godkännande, även om de loggar in med Google.",
+  "evetCikar": "Ja, ta bort",
+  "cikarildi": "{ad} togs bort från gruppen",
+  "telefon": "Din personliga kod",
+  "telefonAciklama": "Alla har en egen personlig kod. Om du byter mobil eller vill använda en annan enhet anger du koden på välkomstsidan för att komma tillbaka till din historik. Koden är inte till för att bjuda in andra till gruppen. Skicka i stället inbjudningslänken som finns under Grupp. Den som kan koden kan logga in som du, så dela den inte.",
+  "telefonVar": "Du har redan hämtat en kod. Om du hämtar en ny slutar den gamla att fungera.",
+  "kodAl": "Hämta min personliga kod",
+  "koduAl": "Hämta koden",
+  "kodYenile": "Hämta en ny kod",
+  "kodYenileSoru": "Hämta en ny personlig kod?",
+  "kodSakla": "Koden visas inte igen. Kopiera den nu och spara den på ett säkert ställe.",
+  "hesapSil": "Radera min historik helt",
+  "hesapSilSoru": "Vill du radera hela din historik?",
+  "hesapSilAciklama": "Ditt namn, dina böner och dina anteckningar raderas från servern för gott. Det går inte att ångra.",
+  "evetSil": "Ja, radera",
+  "kazaHarf": "Q",
+  "gunBirim": {
+   "one": "dag",
+   "other": "dagar"
+  },
+  "ornekGrup": "Exempelfamiljen",
+  "dil": "Språk",
+  "gizlilikAd": "Integritet",
+  "googleDevam": "Fortsätt med Google",
+  "googleIpucu": "Gruppen kan inte se din e-postadress. Du kan ändra ditt namn senare.",
+  "googlesiz": "Fortsätt utan Google",
+  "googlesizDavet": "Ange bara mitt namn för att gå med",
+  "yaDa": "eller",
+  "googleHesap": "Ditt Google-konto",
+  "googleBagla": "När kontot är kopplat behöver du bara trycka på ”Fortsätt med Google” på en annan mobil eller i en annan webbläsare, så öppnas din egen historik.",
+  "googleBaglaDugme": "Koppla mitt Google-konto",
+  "googleBagli": "Kontot är kopplat. Tryck på ”Fortsätt med Google” på en annan mobil eller i en annan webbläsare, så öppnas din egen historik.",
+  "googleBaglandi": "Ditt Google-konto är kopplat",
+  "googleHatirlat": "Koppla ditt Google-konto så att du inte förlorar din historik om du byter mobil eller webbläsare.",
+  "davetGeldiGoogle": "Välj ditt Google-konto för att gå med i gruppen.",
+  "cikisGoogle": "Din historik raderas inte. Tryck på ”Fortsätt med Google” för att komma tillbaka."
+ },
+ "sayfa": {
+  "title": "Böneschema för familj och vänner",
+  "desc": "Bjud in familj och vänner med en länk och markera de fem dagliga bönerna tillsammans. Följ qada och se månadskalender och översikt. Gratis, utan app eller lösenord.",
+  "js": "JavaScript måste vara aktiverat i webbläsaren för att sidan ska fungera.",
+  "don": "Tillbaka till NamazTogether",
+  "ac": "Öppna NamazTogether",
+  "diger": "Andra guider",
+  "iletisim": "Kontakt"
+ },
+ "kart": {
+  "tag": "Håll koll på bönerna tillsammans",
+  "open": "Skapa en grupp"
+ },
+ "gizlilik": {
+  "h1": "Integritet",
+  "desc": "Vad NamazTogether sparar, vem som kan se det och hur du raderar det.",
+  "tarih": "Senast uppdaterad: 15 december 2026",
+  "bolum": [
+   {
+    "h": "Vad sparas?",
+    "b": [
+     {
+      "ul": [
+       "Namnet du anger och färgen du väljer",
+       "Grupperna du skapar eller går med i",
+       "Dina bönemarkeringar (i tid eller qada) och dina dagliga anteckningar",
+       "Ett slumpmässigt nummer som din enhet får för att den ska kunna kännas igen",
+       "Namnet, e-postadressen och adressen till profilbilden som Google skickar (bara om du loggar in med Google)"
+      ]
+     },
+     "Vi frågar inte efter telefonnummer, lösenord eller plats. Det är frivilligt att logga in med Google. Du kan också gå med genom att ange ett namn. Den här sidan får aldrig tillgång till ditt Google-lösenord. Sidan har ingen reklam och spårar inte besökare. Du behöver inte använda ditt riktiga namn."
+    ]
+   },
+   {
+    "h": "Vem kan se uppgifterna?",
+    "b": [
+     "Ditt namn, din färg och alla dina bönemarkeringar syns bara för personer som är med i samma grupp som du. Den som går med senare kan också se dina tidigare dagar. Om du ber att få gå med i en grupp ser den som skapade gruppen vilket namn du angav innan förfrågan godkänns. Den som loggar in med Google kan gå med i gruppen utan ett separat godkännande från den som skapade gruppen.",
+     "Gruppmedlemmarna kan inte se dina anteckningar eller e-postadressen till ditt Google-konto. AnberTech, som driver sidan, sköter databasen och kan därför rent tekniskt komma åt historiken, anteckningarna och e-postadresserna till dem som loggar in med Google. Uppgifterna säljs inte och används inte till reklam.",
+     "Din bönehistorik är uppgifter om din religion. Gå bara med i grupper där du vill dela den med de andra."
+    ]
+   },
+   {
+    "h": "Var sparas uppgifterna?",
+    "b": [
+     "Historiken sparas på en server i Frankfurt som drivs av en tjänst som heter Supabase. En kopia sparas i din egen webbläsare. Sidan ligger på GitHub Pages. Precis som på andra webbplatser hanterar de här två tjänsterna anslutningsuppgifter, som din IP-adress, enligt sina egna policyer."
+    ]
+   },
+   {
+    "h": "Hur raderar jag uppgifterna?",
+    "b": [
+     "När du väljer <strong>Profil → Radera min historik helt</strong> raderas ditt namn, dina böner, dina anteckningar och dina gruppmedlemskap direkt från servern. Om du har loggat in med Google raderas också din e-postadress direkt från servern. Om ingen annan är kvar i gruppen raderas också gruppen.",
+     "<strong>Logga ut</strong> raderar inte din historik. Du kan komma tillbaka med ditt Google-konto eller din personliga kod.",
+     "En raderad historik går inte att få tillbaka. Om du har tappat bort mobilen, inte har kopplat ditt Google-konto och inte heller har din personliga kod, skriv till adressen nedan."
+    ]
+   }
+  ]
+ },
+ "rehber": [
+  {
+   "slug": "be-tillsammans",
+   "ad": "Böneschema för familjen",
+   "title": "Böneschema för familjen: Markera de fem bönerna ihop",
+   "desc": "Skapa en bönegrupp med familj eller vänner, skicka en länk och markera de fem dagliga bönerna tillsammans. Gratis, utan app eller lösenord.",
+   "lead": "Var och en markerar sina egna böner på sin mobil, och alla i gruppen kan se hur det gått under dagen.",
+   "bolum": [
+    {
+     "h": "Hur kommer jag igång?",
+     "b": [
+      {
+       "ol": [
+        "Skriv ditt namn och ett gruppnamn och skapa gruppen.",
+        "Skicka inbjudningslänken eller inbjudningskoden på 8 tecken som finns under Grupp.",
+        "Den som öppnar länken kan logga in med Google och komma med direkt. Den som hellre vill gå med utan Google skriver sitt namn och kommer med när du godkänner förfrågan."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Vad kan gruppen se?",
+     "b": [
+      "Under I dag visas allas fem böner sida vid sida: i tid, qada eller inte markerad än. Nedanför ser du hur många böner gruppen har bett den dagen.",
+      "Bara de som är med i samma grupp kan se varandra. Den som går med senare kan också se tidigare dagar. Dagens anteckning visas aldrig för gruppen."
+     ]
+    },
+    {
+     "h": "Bra att veta",
+     "b": [
+      "En grupp kan ha upp till 50 personer. Du kan vara med i flera grupper samtidigt, till exempel en för familjen och en för vännerna.",
+      "Vi frågar inte efter telefonnummer eller lösenord. Om du byter mobil kan du komma tillbaka till din historik med ditt Google-konto. Om du inte använder Google använder du i stället din personliga kod som du hämtar under Profil."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "markera-qada",
+   "ad": "Håll koll på qada-böner",
+   "title": "Qada: Håll koll på böner du bett i efterhand",
+   "desc": "Markera böner du har bett i efterhand dag för dag. De visas i en egen färg i kalendern, så du kan följa hur många qada-böner du bett. Gratis, utan app eller lösenord.",
+   "lead": "Böner du bett i tid och böner du bett i efterhand markeras på olika sätt.",
+   "bolum": [
+    {
+     "h": "Hur markerar jag en qada-bön?",
+     "b": [
+      {
+       "ol": [
+        "Under I dag trycker du på knappen <strong>Qada</strong> bredvid bönen.",
+        "Om det gäller en tidigare dag, gå tillbaka en dag eller välj datumet i Kalender.",
+        "Om du markerade av misstag kan du trycka på samma knapp igen för att ta bort markeringen."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Hur räknas qada i Översikt?",
+     "b": [
+      "Under Översikt visas böner som betts i tid och qada var för sig. Qada räknas inte som böner i tid när andelen räknas ut.",
+      "Om alla fem bönerna är markerade räknas dagen som en dag med alla fem och din svit fortsätter, även om några är qada."
+     ]
+    },
+    {
+     "h": "Om du har missade böner från tidigare år",
+     "b": [
+      "På den här sidan markerar du böner dag för dag. Det finns ingen räknare som räknar ut hur många böner du missat under flera år eller som drar av från en löpande totalsumma."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "kalender-och-oversikt",
+   "ad": "Böneschema för månaden",
+   "title": "Böneschema för månaden: Kalender och översikt",
+   "desc": "Månadsschema för de fem dagliga bönerna: en ring med fem delar för varje dag, jämförelse vecka för vecka och en månadsöversikt. Gratis direkt i webbläsaren.",
+   "lead": "I stället för ett schema på papper får du en månadskalender som fylls på när du markerar dina böner.",
+   "bolum": [
+    {
+     "h": "Hur läser jag Kalender?",
+     "b": [
+      "Varje dag visas som en ring med fem delar, en för varje bön. Om alla fem bönerna har betts i tid ser ringen fylld ut. Qada visas i en egen färg.",
+      "Tryck på en dag för att se bönerna och lägga till eller rätta markeringar. Du kan också titta i andra gruppmedlemmars kalendrar, men du kan inte ändra dem."
+     ]
+    },
+    {
+     "h": "Vad visas under Översikt?",
+     "b": [
+      {
+       "ul": [
+        "Den här veckan, den här månaden, en månad du väljer eller hela perioden",
+        "Antal böner i tid, antal qada-böner och antal dagar med alla fem",
+        "Andelen böner i tid och din svit",
+        "En jämförelse med gruppen vecka för vecka"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Från vilket datum räknas bönerna?",
+     "b": [
+      "Både översikten och veckorna räknas från gruppens startdatum. Den som skapade gruppen kan ändra datumet under Gruppinställningar."
+     ]
+    }
+   ]
+  }
+ ]
+}

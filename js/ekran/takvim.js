@@ -130,7 +130,7 @@ export function takvimEkrani(kok, ctx) {
           }, icerik);
           return h('li', null, h('span', { class: 'ayrinti-vakit', text: ad }),
             dugme('v', [ikon('tik', 18), t('vaktinde')], d === 'v' ? t('vakitKaldir', { vakit: ad }) : t('vakitIsaretle', { vakit: ad })),
-            dugme('k', [h('span', { class: 'kaza-harf', 'aria-hidden': 'true', text: 'K' }), t('kaza')], d === 'k' ? t('kazaKaldir', { vakit: ad }) : t('kazaIsaretle', { vakit: ad })));
+            dugme('k', [h('span', { class: 'kaza-harf', 'aria-hidden': 'true', text: t('kazaHarf') }), t('kaza')], d === 'k' ? t('kazaKaldir', { vakit: ad }) : t('kazaIsaretle', { vakit: ad })));
         })) : h('ul', { class: 'ayrinti-liste' }, VAKITLER.map((v) => h('li', null,
           boncuk(kayit?.[v], ''), h('span', { class: 'ayrinti-vakit', text: t(`vakit.${v}`) }), h('span', { class: 'ayrinti-durum', text: t(`durum.${kayit?.[v] || 'bos'}`) })))),
         benMi && h('button', { type: 'button', class: 'hap acik gunu-ac', text: t('gunuAc'), onClick: () => ctx.gunSec(tk.gun) }),

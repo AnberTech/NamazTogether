@@ -1,15 +1,59 @@
 # NamazTogether
 
-> Free web page for tracking the five daily prayers (namaz) together with family and friends. The interface is in Turkish. Made by AnberTech.
+> Invite family and friends with one link and mark the five daily prayers together. Qada tracking, monthly calendar and summary. Free; no app or password. Made by AnberTech.
 
-- Page: https://anbertech.github.io/NamazTogether/
-- How it works: write your name, set up a group and share one invite link or an 8-character code. Others join by writing their name.
-- Each person marks their own prayers as prayed or made up later (kaza), for today or an earlier day.
+- Page: https://anbertech.github.io/NamazTogether/ (Turkish), https://anbertech.github.io/NamazTogether/en/ (English)
+- How it works: set up a group and share one invite link or an 8-character code. Others join with Google or by entering a name that the group's creator approves.
+- Each person marks their own prayers as prayed on time or made up later (qada, Turkish: kaza), for today or an earlier day.
 - The group sees a shared day view, a monthly calendar and a summary.
 - Only people in the same group see each other's marks. Personal notes are not shown to the group.
-- No app, account, password or payment. A recovery code moves a person's record to another phone.
-- Guides (Turkish): https://anbertech.github.io/NamazTogether/aile-namaz-takibi/, https://anbertech.github.io/NamazTogether/kaza-namazi-takibi/, https://anbertech.github.io/NamazTogether/namaz-takip-cizelgesi/
-- Privacy (Turkish): https://anbertech.github.io/NamazTogether/gizlilik/
+- Free web page: no app, password or payment.
+
+## Languages
+
+- Türkçe: https://anbertech.github.io/NamazTogether/
+- English: https://anbertech.github.io/NamazTogether/en/
+- العربية: https://anbertech.github.io/NamazTogether/ar/
+- Čeština: https://anbertech.github.io/NamazTogether/cs/
+- Dansk: https://anbertech.github.io/NamazTogether/da/
+- Deutsch: https://anbertech.github.io/NamazTogether/de/
+- Ελληνικά: https://anbertech.github.io/NamazTogether/el/
+- Español: https://anbertech.github.io/NamazTogether/es/
+- Español (México): https://anbertech.github.io/NamazTogether/es-mx/
+- فارسی: https://anbertech.github.io/NamazTogether/fa/
+- Suomi: https://anbertech.github.io/NamazTogether/fi/
+- Français: https://anbertech.github.io/NamazTogether/fr/
+- עברית: https://anbertech.github.io/NamazTogether/he/
+- हिन्दी: https://anbertech.github.io/NamazTogether/hi/
+- Magyar: https://anbertech.github.io/NamazTogether/hu/
+- Bahasa Indonesia: https://anbertech.github.io/NamazTogether/id/
+- Italiano: https://anbertech.github.io/NamazTogether/it/
+- 日本語: https://anbertech.github.io/NamazTogether/ja/
+- 한국어: https://anbertech.github.io/NamazTogether/ko/
+- Bahasa Melayu: https://anbertech.github.io/NamazTogether/ms/
+- Norsk bokmål: https://anbertech.github.io/NamazTogether/nb/
+- Nederlands: https://anbertech.github.io/NamazTogether/nl/
+- Polski: https://anbertech.github.io/NamazTogether/pl/
+- Português (Brasil): https://anbertech.github.io/NamazTogether/pt-br/
+- Português (Portugal): https://anbertech.github.io/NamazTogether/pt-pt/
+- Română: https://anbertech.github.io/NamazTogether/ro/
+- Русский: https://anbertech.github.io/NamazTogether/ru/
+- Svenska: https://anbertech.github.io/NamazTogether/sv/
+- ไทย: https://anbertech.github.io/NamazTogether/th/
+- Українська: https://anbertech.github.io/NamazTogether/uk/
+- Tiếng Việt: https://anbertech.github.io/NamazTogether/vi/
+- 简体中文: https://anbertech.github.io/NamazTogether/zh-hans/
+- 繁體中文: https://anbertech.github.io/NamazTogether/zh-hant/
+
+## Guides and privacy
+
+- Family prayer tracker: https://anbertech.github.io/NamazTogether/en/family-prayer-tracker/
+- Qada prayer tracker: https://anbertech.github.io/NamazTogether/en/qada-prayer-tracker/
+- Monthly prayer chart: https://anbertech.github.io/NamazTogether/en/monthly-prayer-chart/
+- Ailece namaz takibi: https://anbertech.github.io/NamazTogether/aile-namaz-takibi/
+- Kaza namazı takibi: https://anbertech.github.io/NamazTogether/kaza-namazi-takibi/
+- Aylık namaz çizelgesi: https://anbertech.github.io/NamazTogether/namaz-takip-cizelgesi/
+- Privacy: https://anbertech.github.io/NamazTogether/en/privacy/
 
 ## Türkçe
 

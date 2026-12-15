@@ -1,286 +1,59 @@
-// metin.js: arayüzdeki bütün metinler tek yerde. İleride İngilizce için
-// aynı anahtarlarla ikinci bir sözlük eklenip `dil` değiştirilir.
+// metin.js: arayüz metinleri ve dile bağlı biçimler. Metinlerin kaynağı _src/dil/<dil>.json;
+// _src/derle.py bunlardan js/diller/<dil>.js dosyalarını ve dil sayfalarını üretir.
+import { DILLER } from './diller/liste.js';
 
-const tr = {
+const istenen = document.documentElement.lang;
+export const DIL = DILLER.some(([k]) => k === istenen) ? istenen : 'tr';
+export const SAGDAN = document.documentElement.dir === 'rtl';
+const metinler = (await import(`./diller/${DIL.toLowerCase()}.js`)).default;
+
+// Takvim her dilde miladi, rakamlar 0-9: hesap ve ekran aynı günü göstersin.
+const YEREL = `${DIL}-u-ca-gregory-nu-latn`;
+const tarihci = (secenek) => new Intl.DateTimeFormat(YEREL, { timeZone: 'UTC', ...secenek });
+const utc = (gun) => { const [y, a, g] = gun.split('-').map(Number); return new Date(Date.UTC(y, a - 1, g)); };
+const uzun = tarihci({ day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' });
+const yilsiz = tarihci({ day: 'numeric', month: 'long', weekday: 'long' });
+const kisa = tarihci({ day: 'numeric', month: 'short' });
+const yuzdeci = new Intl.NumberFormat(YEREL, { style: 'percent', maximumFractionDigits: 0 });
+const cogul = new Intl.PluralRules(DIL);
+
+export const tarihUzun = (gun, yil = true) => (yil ? uzun : yilsiz).format(utc(gun));
+export const tarihKisa = (gun) => kisa.format(utc(gun));
+/** oran: 0-1 */
+export const yuzde = (oran) => yuzdeci.format(oran);
+export const buyukHarf = (harf) => harf.toLocaleUpperCase(DIL);
+
+// Ay ve gün adları tarayıcıdan gelir (1 Ocak 2024 pazartesidir).
+const ayAdi = tarihci({ month: 'long' });
+const gunAdlari = (weekday) => Array.from({ length: 7 }, (_, i) => tarihci({ weekday }).format(new Date(Date.UTC(2024, 0, 1 + i))));
+const sozluk = {
   uygulama: 'NamazTogether',
-  altBaslik: 'Birlikte Namaz Takibi',
   ezan: 'حَيَّ عَلَى الصَّلَاة',
-  ezanAnlam: 'Haydi namaza',
-  icerigeGec: 'İçeriğe geç',
-
-  vakit: { sabah: 'Sabah', ogle: 'Öğle', ikindi: 'İkindi', aksam: 'Akşam', yatsi: 'Yatsı' },
-  vakitKisa: { sabah: 'S', ogle: 'Ö', ikindi: 'İ', aksam: 'A', yatsi: 'Y' },
-  durum: { v: 'Vaktinde kılındı', k: 'Kaza edildi', bos: 'Henüz işaretlenmedi' },
-  durumKisa: { v: 'vaktinde', k: 'kaza', bos: 'işaretlenmedi' },
-
-  aylar: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
-  aylarKisa: ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'],
-  gunler: ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'],
-  gunlerKisa: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'],
-
-  sekme: { bugun: 'Bugün', takvim: 'Takvim', ozet: 'Özet', grup: 'Grup', profil: 'Profil' },
-  sekmeler: 'Bölümler',
-
-  // Karşılama
-  hosgeldin: 'Hoş geldin',
-  karsilamaAciklama: 'Ailen ve arkadaşlarınla beş vakti birlikte takip et. Şifre yok.',
-  adin: 'Adın',
-  googleDevam: 'Google ile devam et',
-  googleIpucu: 'Gruptakiler e-postanı görmez. Adını sonra değiştirebilirsin.',
-  googlesiz: 'Google olmadan devam et',
-  googlesizDavet: 'Google olmadan, adımla gir',
-  yaDa: 'ya da',
-  googleHesap: 'Google hesabın',
-  googleBagla: 'Bağlarsan başka bir telefon ya da tarayıcıda “Google ile devam et” demen yeter; kendi kaydın açılır.',
-  googleBaglaDugme: 'Google hesabımı bağla',
-  googleBagli: 'Bağlı. Başka bir telefon ya da tarayıcıda “Google ile devam et” de, kendi kaydın açılır.',
-  googleBaglandi: 'Google hesabın bağlandı',
-  googleHatirlat: 'Telefonun ya da tarayıcın değişirse kaydın kaybolmasın: Google hesabını bağla.',
-  grupKur: 'Grup kur',
-  kodumVar: 'Kodum var',
-  kodun: 'Kodun',
-  kodIpucu: {
-    bos: 'Davet kodu (8 hane): seni gruba çağıran gönderir. Kişisel kod (16 hane): kendi Profil ekranından alırsın, kayıtlarını burada açar.',
-    davet: 'Davet kodu 8 hanelidir. Adını da yaz, isteğin grubu kurana gitsin.',
-    eksik: 'Kişisel kod 16 hanelidir. Yazmaya devam et.',
-    kisisel: 'Bu senin kişisel kodun. Ad yazmana gerek yok, kayıtların geri gelecek.',
-  },
-  kodEksik: 'Kod tamam değil. Davet kodu 8, kişisel kod 16 hanelidir.',
-  baskaKod: 'Başka bir kod yaz',
-  davetleDevam: 'Davetle devam et',
-  istekGonder: 'Katılma isteği gönder',
-  devamEt: 'Devam et',
-  grupAdi: 'Grubun adı',
-  davetKodu: 'Davet kodu',
-  davetKoduAlan: '8 haneli davet kodu',
-  basla: 'Grubu kur ve başla',
-  katil: 'Gruba katıl',
-  ornekGez: 'Örnek grupla gez',
-  ornekAciklama: 'Uydurma kişilerle dolu bir grupta her şeyi deneyebilirsin.',
-  adGerekli: 'Önce adını yazar mısın?',
-  grupAdiGerekli: 'Gruba bir ad verir misin?',
-  kodGerekli: 'Kodu yazar mısın?',
-  misafir: 'Misafir',
-  tekrarHosgeldin: 'Tekrar hoş geldin! Bu telefondan çıkış yapmıştın. Kişisel kodunu yaz, kaldığın yerden devam et.',
-  hataKodu: {
-    'google-olmadi': 'Google ile giriş tamamlanamadı. Tekrar dener misin?',
-    'google-dolu': 'Bu Google hesabı başka bir kayda bağlı. O kayda geçmek için buradan çıkıp “Google ile devam et” de.',
-    'kod-bulunamadi': 'Bu kodla bir grup bulunamadı. Kodu kontrol eder misin?',
-    'kurtarma-bulunamadi': 'Bu kişisel kod bulunamadı. Yeni bir kod aldıysan eskisi geçersizdir.',
-    'kod-gerekli': 'Kodu yazar mısın?',
-    'istek-yok': 'Bu istek artık geçerli değil.',
-    'istek-siniri': 'Şu an çok fazla bekleyen istek var. Sonra tekrar dene.',
-    birlesemez: 'Bu tarayıcıda ayrı bir grup ya da özel not var, bağlanamıyor. Yeni kişi olarak ekleyebilirsin.',
-    'cok-deneme': 'Çok fazla deneme oldu. Bir saat sonra tekrar dener misin?',
-    'grup-dolu': 'Bu grup dolu (en fazla 50 kişi).',
-    'grup-siniri': 'En fazla 20 grupta olabilirsin.',
-    'yetki-yok': 'Bunu yalnız grubu kuran yapabilir.',
-    'zaten-acik': 'Bu cihazda zaten bir kayıt açık. Sayfayı yenile.',
-    'tarih-gecersiz': 'Bu tarih seçilemiyor.',
-    'kurtarma-gerekli': 'Çıkmadan önce kişisel kodunu almalısın.',
-    'baglanti-yok': 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dener misin?',
-  },
-  acilmadi: 'Kayıtların şu an getirilemedi. İnternetini kontrol edip tekrar dene.',
-  tekrarDene: 'Tekrar dene',
-  katildin: '“{grup}” grubuna katıldın',
-  davetGrubu: '“{grup}” grubuna davet edildin',
-  davetGeldiGoogle: 'Google hesabını seç, gruba gir.',
-  davetGeldi: 'Adını yaz; grubu kuran onaylayınca katılırsın. Daha önce katıldıysan aynı adı yaz.',
-
-  // Katılma istekleri
-  istekGitti: 'İsteğin grubu kurana gitti',
-  istekSatir: 'Cevabını bekleyen {n} katılma isteği var',
-  bekliyorSatir: '“{grup}” için onay bekleniyor',
-  bekliyorBaslik: 'Onay bekleniyor',
-  bekliyorAciklama: '“{grup}” grubuna katılma isteğin grubu kurana gitti. Onaylayınca grup burada açılır; o zamana kadar vakitlerini işaretleyebilirsin.',
-  istekGeri: 'İsteği geri al',
-  istekBaslik: '{ad} katılmak istiyor',
-  istekKabul: 'Yeni kişi, ekle',
-  istekZaten: 'Zaten grupta',
-  istekRed: 'Reddet',
-  istekRedSoru: '{ad} adlı kişinin isteği reddedilsin mi?',
-  istekRedOldu: 'İstek reddedildi',
-  istekEklendi: '{ad} gruba eklendi',
-  benzerVar: 'Grupta zaten “{ad}” var. Aynı kişi başka bir tarayıcıdan girmiş olabilir.',
-  hangisi: 'Gruptakilerden hangisi? Yeni tarayıcı onun kaydına bağlanır, ikinci kişi açılmaz.',
-  hedefBekliyor: '{ad} daha önce girdiği yerden onaylayınca bağlanacak.',
-  hedefRed: 'Seçtiğin kişi “Ben değilim” dedi.',
-  benimSoru: 'Bu tarayıcı senin mi?',
-  benimAciklama: 'Onu kullanan, kayıtlarını ve özel notlarını görür, senin yerine işaretler.',
-  sahipSatir: 'Yeni bir tarayıcı senin kaydına bağlanmak istiyor',
-  sahipBaslik: 'Bu sen misin?',
-  sahipAciklama: 'Yeni bir telefon ya da tarayıcı “{ad}” adıyla “{grup}” grubuna girmek istiyor. Onu sen açmadıysan “Ben değilim” de; onaylarsan kayıtlarını ve özel notlarını görür.',
-  sahipEvet: 'Evet, benim',
-  sahipHayir: 'Ben değilim',
-  sahipRed: 'Tamam, bağlanmadı',
-  baglandi: 'Yeni tarayıcı kaydına bağlandı',
-  kisiselKodBurada: 'Bu senin kişisel kodun. Buraya 8 haneli davet kodunu yaz.',
-
-  // Bugün
-  bugun: 'Bugün',
-  dun: 'Dün',
-  oncekiGun: 'Önceki gün',
-  sonrakiGun: 'Sonraki gün',
-  bugunDon: 'Bugüne dön',
-  vakitSayisi: '{n} / 5',
-  vakitSayisiOku: 'Beş vakitten {n} tanesi işaretli',
-  gununVakitleri: 'Günün vakitleri',
-  kaza: 'Kaza',
-  kazaIsaretle: '{vakit}: kaza olarak işaretle',
-  kazaKaldir: '{vakit}: kaza işaretini kaldır',
-  vakitIsaretle: '{vakit}: vaktinde kıldım olarak işaretle',
-  vakitKaldir: '{vakit}: işareti kaldır',
-  isaretlendi: '{vakit} işaretlendi',
-  kazaIsaretlendi: '{vakit} kaza olarak işaretlendi',
-  isaretKalkti: '{vakit} işareti kaldırıldı',
-  besTamam: 'Beş vakit tamam. Allah kabul etsin.',
-  kaydedilemedi: 'Kaydedilemedi. Biraz sonra tekrar dener misin?',
-  serim: 'Serim',
-  seriGun: '{n} gün',
-  seriYok: 'Seri bugün başlayabilir',
-  seriVar: '{n} günlük seri',
-  buHafta: 'Bu hafta',
-  enUzunSeri: 'En uzun seri',
-  grupBugun: 'Grupta bugün',
-  grupOGun: 'Grupta o gün',
-  birlikte: 'Birlikte {n} vakit kılındı.',
-  birlikteBos: 'Günün ilk işaretini sen koyabilirsin.',
-  sen: 'sen',
-  yalnizsin: 'Grupta şimdilik yalnızsın. Davet linkini paylaşınca burada herkes görünür.',
-  grupYok: 'Henüz bir grupta değilsin. Grup kurabilir ya da davet koduyla katılabilirsin.',
-  davetEt: 'Davet et',
-  grubaGit: 'Grup bölümüne git',
-  not: 'Günün notu',
-  notAciklama: 'Gruptakiler görmez.',
-  notOrnek: 'Kısa bir not…',
-  notEkle: 'Not ekle',
-  kaydedildi: 'Kaydedildi',
-
-  // Takvim
-  takvim: 'Takvim',
-  kiminTakvimi: 'Kimin takvimi',
-  ben: 'Ben',
-  oncekiAy: 'Önceki ay',
-  sonrakiAy: 'Sonraki ay',
-  ay: 'Ay',
-  yil: 'Yıl',
-  gunOku: '{tarih}: {n} vakit',
-  gunOkuKaza: '{tarih}: {n} vakit, {k} tanesi kaza',
-  gunGelecek: '{tarih}: henüz gelmedi',
-  aySonucu: '{ay}: {toplam} vakit, {tam} tam gün',
-  saltOkunur: '{ad} adlı üyenin takvimi. Yalnız bakılabilir.',
-  gunSecIpucu: 'İşaretlemek ya da düzeltmek için bir güne dokun.',
-  gunuAc: 'Günü aç',
-  gunSecIpucuDiger: 'Ayrıntı için bir güne dokun.',
-  aciklamaVakit: 'Her dilim bir vakit',
-  aciklamaKaza: 'Kaza',
-  aciklamaTam: 'Beşi de vaktinde',
-  kapat: 'Kapat',
-
-  // Özet
-  ozet: 'Özet',
-  aralik: 'Tarih aralığı',
-  aralikHafta: 'Bu hafta',
-  aralikAy: 'Bu ay',
-  aralikAySec: 'Ay seç',
-  aralikTumu: 'Tümü',
-  aralikBos: 'Bu aralıkta henüz kayıt günü yok.',
-  gunSayisi: '{n} gün',
-  vaktinde: 'Vaktinde',
-  kazaEdilen: 'Kaza',
-  tamGun: 'Tam gün',
-  basari: 'Vaktinde kılma oranı',
-  seri: 'Seri',
-  haftalik: 'Haftalık karşılaştırma',
-  haftalikAciklama: 'Her hafta en fazla 35 vakit. Haftalar grubun başlangıç gününden sayılır.',
-  haftaNo: '{n}. hafta',
-  haftaDevam: 'sürüyor',
-  cubukOku: '{ad}, {hafta}: 35 vakitten {n}',
-  tabloGor: 'Tablo olarak gör',
-  hafta: 'Hafta',
-
-  // Grup
-  grup: 'Grup',
-  davet: 'Davet',
-  davetAciklama: 'Başkalarını bu gruba çağırmak için. Google ile giren hemen katılır; adını yazarak giren, grubu kuran onaylayınca katılır.',
-  linkKopyala: 'Linki kopyala',
-  koduKopyala: 'Kodu kopyala',
-  paylas: 'Paylaş',
-  kopyalandi: 'Kopyalandı',
-  kopyalanamadi: 'Kopyalanamadı. Kodu elle yazabilirsin: {kod}',
-  paylasMetni: '{grup} grubuna katıl, namazları birlikte takip edelim.',
-  uyeler: 'Üyeler',
-  uyeSayisi: '{n} kişi',
-  gruplarim: 'Gruplarım',
-  seciliGrup: 'Açık olan grup',
-  yeniGrup: 'Yeni grup kur',
-  kodlaKatil: 'Kodla katıl',
-  olustur: 'Oluştur',
-  vazgec: 'Vazgeç',
-  grupsuz: 'Henüz grubun yok',
-  kaydet: 'Kaydet',
-  cikisYap: 'Çıkış yap',
-  cikisSoru: 'Çıkış yapılsın mı?',
-  cikisAciklama: 'Kayıtların silinmez. Geri girmek için kişisel kodun gerekir; kodun yanında değilse vazgeçip yeni bir kod al.',
-  cikisGoogle: 'Kayıtların silinmez. “Google ile devam et” diyerek geri girersin.',
-  cikisKodSoru: 'Önce kişisel kodunu al',
-  cikisKodAciklama: 'Şifre olmadığı için çıktıktan sonra kayıtlarına yalnız bu kodla dönebilirsin. Kodu kaydettikten sonra tekrar “Çıkış yap”a dokun.',
-  rengin: 'Rengin',
-  renkler: ['Mavi', 'Turuncu', 'Turkuaz', 'Sarı', 'Pembe', 'Yeşil', 'Mor', 'Kırmızı'],
-  adKaydedildi: 'Adın güncellendi',
-  gorunum: 'Görünüm',
-  tema: { sistem: 'Sistem', acik: 'Açık', koyu: 'Koyu' },
-  grupAyar: 'Grup ayarları',
-  baslangic: 'Başlangıç tarihi',
-  baslangicKurucu: 'Bu tarihi yalnız grubu kuran değiştirebilir.',
-  baslangicAciklama: 'Özet ve haftalar bu günden itibaren sayılır.',
-  ayril: 'Gruptan ayrıl',
-  ayrilSoru: '“{grup}” grubundan ayrılmak istiyor musun?',
-  ayrilAciklama: 'İşaretlerin sende kalır. Davet koduyla yeniden katılabilirsin.',
-  ayrildin: 'Gruptan ayrıldın',
-  evetAyril: 'Evet, ayrıl',
-  ornekBilgi: 'Şu an örnek gruptasın. Buradaki kişiler ve işaretler uydurmadır.',
-  ornekKapat: 'Örneği kapat ve baştan başla',
-  ornekKapatSoru: 'Örnek kapatılsın mı?',
-  ornekKapatAciklama: 'Bu cihazdaki örnek veriler silinir ve karşılama ekranına dönersin.',
-  evetKapat: 'Evet, kapat',
-  katilinca: 'Gruptakiler vakit kayıtlarının hepsini görür, eski günler dahil.',
-  kodHatirlat: 'Telefonun değişir ya da tarayıcı verilerin silinirse kayıtlarına kişisel kodunla dönersin.',
-  kodSonra: 'Gizle',
-  cihazNotu: 'Vakitlerini yalnız gruplarındaki kişiler görür.',
-  cikar: 'Çıkar',
-  cikarOku: '{ad} adlı üyeyi gruptan çıkar',
-  cikarSoru: '{ad} gruptan çıkarılsın mı?',
-  cikarAciklama: 'Davet linki aynı kalır. Bundan sonra linkle gelen herkes, Google ile girse de, senin onayını bekler.',
-  evetCikar: 'Evet, çıkar',
-  cikarildi: '{ad} gruptan çıkarıldı',
-  telefon: 'Kişisel kodun',
-  telefonAciklama: 'Herkesin kendi kişisel kodu vardır. Telefonun değişirse ya da başka bir cihazda kullanmak istersen girişte bu kodu yazar, kendi kayıtlarına dönersin. Gruba birini çağırmak için değildir; onun için Grup ekranındaki davet linkini gönder. Kodu bilen senin yerine girebilir, kimseyle paylaşma.',
-  telefonVar: 'Daha önce bir kod aldın. Yenisini alırsan eskisi geçersiz olur.',
-  kodAl: 'Kişisel kodumu al',
-  koduAl: 'Kodu al',
-  kodYenile: 'Yeni kod al',
-  kodYenileSoru: 'Yeni kişisel kod alınsın mı?',
-  kodSakla: 'Bu kod bir daha gösterilmez. Şimdi kopyalayıp güvenli bir yere kaydet.',
-  hesapSil: 'Kaydımı tamamen sil',
-  hesapSilSoru: 'Bütün kaydın silinsin mi?',
-  hesapSilAciklama: 'Adın, vakitlerin ve notların sunucudan kalıcı olarak silinir. Geri alınamaz.',
-  evetSil: 'Evet, sil',
+  aylar: Array.from({ length: 12 }, (_, i) => ayAdi.format(new Date(Date.UTC(2024, i, 1)))),
+  gunler: gunAdlari('long'),
+  gunlerKisa: gunAdlari('short').map((g) => (g.length > 5 && /^\p{Script=Latin}/u.test(g) ? g.slice(0, 3) : g)), // pt-PT: segunda → seg
+  ...metinler,
 };
 
-const sozlukler = { tr };
-let dil = 'tr';
-
-export function dilAyarla(yeni) {
-  if (sozlukler[yeni]) dil = yeni;
-}
-
-/** t('vakit.sabah') ya da t('isaretlendi', { vakit: 'Öğle' }) */
+/** t('vakit.sabah'), t('isaretlendi', { vakit: 'Öğle' }) ya da sayıya göre değişen metin: t('uyeSayisi', { n: 3 }) */
 export function t(anahtar, degerler) {
-  let m = anahtar.split('.').reduce((o, k) => (o == null ? o : o[k]), sozlukler[dil]);
+  let m = anahtar.split('.').reduce((o, k) => (o == null ? o : o[k]), sozluk);
   if (m == null) return anahtar;
+  if (degerler && typeof m === 'object' && 'other' in m) m = m[cogul.select(Number(degerler.n) || 0)] ?? m.other;
   if (degerler && typeof m === 'string') {
     m = m.replace(/\{(\w+)\}/g, (_, k) => (k in degerler ? String(degerler[k]) : `{${k}}`));
   }
   return m;
+}
+
+/** Seçilen dili hatırlar ve aynı yeri (davet, açık ekran) o dilin sayfasında açar. */
+export function dilSec(kod) {
+  try {
+    const ayar = JSON.parse(localStorage.getItem('nt.ayar') || '{}');
+    localStorage.setItem('nt.ayar', JSON.stringify({ ...ayar, dil: kod }));
+  } catch { /* hatırlanmasa da sayfa açılır */ }
+  const adres = new URL(kod === 'tr' ? '../' : `../${kod.toLowerCase()}/`, import.meta.url);
+  adres.search = location.search;
+  adres.hash = location.hash;
+  location.assign(adres);
 }

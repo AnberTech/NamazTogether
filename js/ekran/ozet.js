@@ -1,12 +1,7 @@
 // Özet: kişi kartları ve haftalık karşılaştırma. Sıralama yok; üyeler katılma sırasıyla, ben başta.
-import { t } from '../metin.js';
+import { buyukHarf, t, tarihKisa, yuzde as yuzdeYaz } from '../metin.js';
 import { h, rozet, temizle, doldur } from '../dom.js';
 import { HAFTA_EN_FAZLA, gunAyir, ozet, aralik, haftalikTablo, suAnkiSeri, enUzunSeri, buHafta } from '../hesap.js';
-
-function kisaTarih(gun) {
-  const a = gunAyir(gun);
-  return `${a.gun} ${t('aylarKisa')[a.ay - 1]}`;
-}
 
 export function ozetEkrani(kok, ctx) {
   const { durum } = ctx;
@@ -38,18 +33,18 @@ export function ozetEkrani(kok, ctx) {
       aySecim = h('div', { class: 'ay-secimler orta' }, aySec, yilSec);
     }
 
-    const aralikYazi = bos ? t('aralikBos') : `${kisaTarih(bas)} – ${kisaTarih(son)} ${gunAyir(son).yil} · ${t('gunSayisi', { n: ozet({}, bas, son).gecenGun })}`;
+    const aralikYazi = bos ? t('aralikBos') : `${tarihKisa(bas)} – ${tarihKisa(son)} ${gunAyir(son).yil} · ${t('gunSayisi', { n: ozet({}, bas, son).gecenGun })}`;
 
     // kişi kartları
     const kartlar = h('div', { class: 'kisi-kartlar' }, uyeler.map((u) => {
       const k = ctx.kayitlar(u.id);
       const o = ozet(k, bas, son);
       const yuzde = Math.round(o.oran * 100);
-      const olcu = (ad, deger) => h('div', { class: 'olcu' }, h('dd', { class: 'olcu-deger', text: String(deger) }), h('dt', { class: 'olcu-ad', text: ad }));
+      const olcu = (ad, deger) => h('div', { class: 'olcu' }, h('dd', { class: 'olcu-deger', dir: 'ltr', text: String(deger) }), h('dt', { class: 'olcu-ad', text: ad }));
       return h('article', { class: 'kart kisi-kart', style: { '--kisi': `var(--kisi-${u.renk ?? 0})` } },
         h('div', { class: 'kisi-ust' }, rozet(u), h('h2', { class: 'kisi-ad' }, u.ad, u.id === durum.ben.id && h('span', { class: 'etiket', text: t('sen') })),
-          h('span', { class: 'kisi-yuzde' }, h('strong', { text: `%${yuzde}` }))),
-        h('div', { class: 'oran', role: 'img', 'aria-label': `${t('basari')}: %${yuzde}` }, h('span', { class: 'oran-dolu', style: { width: `${yuzde}%` } })),
+          h('span', { class: 'kisi-yuzde' }, h('strong', { text: yuzdeYaz(yuzde / 100) }))),
+        h('div', { class: 'oran', role: 'img', 'aria-label': `${t('basari')}: ${yuzdeYaz(yuzde / 100)}` }, h('span', { class: 'oran-dolu', style: { width: `${yuzde}%` } })),
         h('p', { class: 'oran-ad', text: t('basari') }),
         h('dl', { class: 'olculer' },
           olcu(t('vaktinde'), o.vaktinde), olcu(t('kazaEdilen'), o.kaza), olcu(t('tamGun'), o.tamGun),
@@ -63,9 +58,9 @@ export function ozetEkrani(kok, ctx) {
     const haftalar = (tablolar[0] || []).filter((hf) => !bos && hf.son >= bas && hf.bas <= son);
     const etiketGoster = uyeler.length <= 5;
     const okuma = h('p', { class: 'grafik-okuma', role: 'status' });
-    const haftaAdi = (hf) => `${t('haftaNo', { n: hf.no })} (${kisaTarih(hf.bas)} – ${kisaTarih(hf.tamSon)})`;
+    const haftaAdi = (hf) => `${t('haftaNo', { n: hf.no })} (${tarihKisa(hf.bas)} – ${tarihKisa(hf.tamSon)})`;
     const oku = (u, hf, n) => {
-      temizle(okuma).append(rozet(u, 'kucuk'), h('span', { text: `${u.ad} · ${haftaAdi(hf)} · ` }), h('strong', { text: `${n} / ${HAFTA_EN_FAZLA}` }));
+      temizle(okuma).append(rozet(u, 'kucuk'), h('span', { text: `${u.ad} · ${haftaAdi(hf)} · ` }), h('strong', { dir: 'ltr', text: `${n} / ${HAFTA_EN_FAZLA}` }));
     };
 
     const grafik = h('div', { class: 'grafik-kaydir', tabindex: haftalar.length > 3 ? '0' : null, role: 'group', 'aria-label': t('haftalik') },
@@ -89,11 +84,11 @@ export function ozetEkrani(kok, ctx) {
               onFocus: () => oku(u, hf, n),
             },
               h('span', { class: 'cubuk-dolu' }, etiketGoster && h('span', { class: 'cubuk-deger', 'aria-hidden': 'true', text: String(n) })),
-              h('span', { class: 'cubuk-harf', 'aria-hidden': 'true', text: ([...u.ad.trim()][0] || '?').toLocaleUpperCase('tr') }),
+              h('span', { class: 'cubuk-harf', 'aria-hidden': 'true', text: buyukHarf([...u.ad.trim()][0] || '?') }),
             );
             return dugme;
           })),
-          h('p', { class: 'grafik-etiket' }, h('strong', { text: t('haftaNo', { n: hf.no }) }), h('span', { text: hf.son < hf.tamSon ? t('haftaDevam') : `${kisaTarih(hf.bas)}–${kisaTarih(hf.tamSon)}` })),
+          h('p', { class: 'grafik-etiket' }, h('strong', { text: t('haftaNo', { n: hf.no }) }), h('span', { text: hf.son < hf.tamSon ? t('haftaDevam') : `${tarihKisa(hf.bas)}–${tarihKisa(hf.tamSon)}` })),
         );
       })),
     );
@@ -105,7 +100,7 @@ export function ozetEkrani(kok, ctx) {
       h('div', { class: 'tablo-kaydir' }, h('table', { class: 'tablo' },
         h('thead', null, h('tr', null, h('th', { scope: 'col', text: t('hafta') }), uyeler.map((u) => h('th', { scope: 'col', text: u.ad })))),
         h('tbody', null, haftalar.map((hf) => h('tr', null,
-          h('th', { scope: 'row', text: `${hf.no}. (${kisaTarih(hf.bas)})` }),
+          h('th', { scope: 'row', text: `${hf.no}. (${tarihKisa(hf.bas)})` }),
           uyeler.map((u, i) => h('td', { text: String(tablolar[i][hf.no - 1]?.toplam ?? 0) }))))),
       )),
     );

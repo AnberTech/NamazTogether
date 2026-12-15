@@ -1,14 +1,13 @@
 // Bugün: seçili günün beş vakti, kendi serim, grubun o günkü durumu, günün notu.
 // İşaretleme sırasında odak ve animasyon bozulmasın diye bu ekran yerinde güncellenir.
-import { t } from '../metin.js';
+import { SAGDAN, t, tarihUzun } from '../metin.js';
 import { googleDugmesi, h, ikon, boncuk, rozet, temizle } from '../dom.js';
-import { VAKITLER, HAFTA_EN_FAZLA, gunEkle, gunAyir, haftaGunu, gunToplami, suAnkiSeri, enUzunSeri, buHafta } from '../hesap.js';
+import { VAKITLER, HAFTA_EN_FAZLA, gunEkle, haftaGunu, gunToplami, suAnkiSeri, enUzunSeri, buHafta } from '../hesap.js';
 import { yayCiz } from './yay.js';
 import { bekleyenler, istekSatiri } from './istek.js';
 
 export function tarihYaz(gun, { yil = true } = {}) {
-  const a = gunAyir(gun);
-  return `${a.gun} ${t('aylar')[a.ay - 1]}${yil ? ` ${a.yil}` : ''}, ${t('gunler')[haftaGunu(gun)]}`;
+  return tarihUzun(gun, yil);
 }
 
 export function bugunEkrani(kok, ctx) {
@@ -22,7 +21,7 @@ export function bugunEkrani(kok, ctx) {
   const baslik = h('h1', { class: 'gun-baslik' });
   const altTarih = h('p', { class: 'gun-tarih' });
   const yay = yayCiz();
-  const sayi = h('p', { class: 'gun-sayi' });
+  const sayi = h('p', { class: 'gun-sayi', dir: 'ltr' });
   const altSatir = h('div', { class: 'gun-alt' });
   const ust = h('header', { class: 'gun-ust' },
     h('div', { class: 'gun-gezinme' }, onceki, h('div', { class: 'gun-orta', 'aria-live': 'polite' }, baslik, altTarih), sonraki),
@@ -34,7 +33,7 @@ export function bugunEkrani(kok, ctx) {
   const satirlar = VAKITLER.map((vakit) => {
     const ad = t(`vakit.${vakit}`);
     const durumMetni = h('span', { class: 'vakit-durum' });
-    const isaret = h('span', { class: 'vakit-isaret', 'aria-hidden': 'true' }, ikon('tik', 26), h('span', { class: 'vakit-k', text: 'K' }));
+    const isaret = h('span', { class: 'vakit-isaret', 'aria-hidden': 'true' }, ikon('tik', 26), h('span', { class: 'vakit-k', text: t('kazaHarf') }));
     const anaDugme = h('button', {
       type: 'button', class: 'vakit-ana', 'data-odak': `ana-${vakit}`,
       onClick: () => ctx.isaretle(durum.seciliGun, vakit, satir.dataset.durum === 'v' ? null : 'v'),
@@ -42,7 +41,7 @@ export function bugunEkrani(kok, ctx) {
     const kazaDugme = h('button', {
       type: 'button', class: 'vakit-kaza', 'data-odak': `kaza-${vakit}`,
       onClick: () => ctx.isaretle(durum.seciliGun, vakit, satir.dataset.durum === 'k' ? null : 'k'),
-    }, h('span', { class: 'kaza-harf', 'aria-hidden': 'true', text: 'K' }), h('span', { class: 'kaza-yazi', text: t('kaza') }));
+    }, h('span', { class: 'kaza-harf', 'aria-hidden': 'true', text: t('kazaHarf') }), h('span', { class: 'kaza-yazi', text: t('kaza') }));
     const satir = h('li', { class: 'vakit', 'data-durum': 'bos' }, anaDugme, kazaDugme);
     satir.addEventListener('animationend', () => satir.classList.remove('yeni'));
     return { vakit, ad, satir, anaDugme, kazaDugme, durumMetni };
@@ -107,12 +106,12 @@ export function bugunEkrani(kok, ctx) {
     if (!dokunma) return;
     const dx = e.changedTouches[0].clientX - dokunma.x;
     const dy = Math.abs(e.changedTouches[0].clientY - dokunma.y);
-    if (Math.abs(dx) > 70 && dy < 40 && Date.now() - dokunma.an < 600) ctx.gunSec(gunEkle(durum.seciliGun, dx > 0 ? -1 : 1));
+    if (Math.abs(dx) > 70 && dy < 40 && Date.now() - dokunma.an < 600) ctx.gunSec(gunEkle(durum.seciliGun, (dx > 0) !== SAGDAN ? -1 : 1));
     dokunma = null;
   }, { passive: true });
 
   function istatistik(ad, deger, birim) {
-    return h('div', { class: 'olcu' }, h('span', { class: 'olcu-deger' }, deger, birim && h('small', { text: ` ${birim}` })), h('span', { class: 'olcu-ad', text: ad }));
+    return h('div', { class: 'olcu' }, h('span', { class: 'olcu-deger', dir: birim?.startsWith('/') ? 'ltr' : null }, deger, birim && h('small', { text: ` ${birim}` })), h('span', { class: 'olcu-ad', text: ad }));
   }
 
   function grupCiz(gun) {
@@ -161,9 +160,10 @@ export function bugunEkrani(kok, ctx) {
     // başlık
     baslik.textContent = bugunMu ? t('bugun') : gun === gunEkle(durum.bugun, -1) ? t('dun') : t('gunler')[haftaGunu(gun)];
     altTarih.textContent = tarihYaz(gun);
-    temizle(onceki).append(ikon('sol', 22), bugunMu ? h('span', { text: t('dun') }) : '');
+    const yazili = bugunMu && t('dun').length <= 5; // uzunsa tarihin üstüne biner, yalnız ok kalır
+    temizle(onceki).append(ikon('sol', 22), yazili ? h('span', { text: t('dun') }) : '');
     onceki.setAttribute('aria-label', bugunMu ? t('dun') : t('oncekiGun'));
-    onceki.classList.toggle('yazili', bugunMu);
+    onceki.classList.toggle('yazili', yazili);
     sonraki.disabled = bugunMu;
     sonraki.classList.toggle('gizli', bugunMu);
 
@@ -207,10 +207,11 @@ export function bugunEkrani(kok, ctx) {
     }
 
     // serim
+    const enUzun = enUzunSeri(benim, durum.bugun);
     temizle(seriKutu).append(
-      istatistik(t('serim'), String(seri), t('seriGun', { n: '' }).trim()),
+      istatistik(t('serim'), String(seri), t('gunBirim', { n: seri })),
       istatistik(t('buHafta'), String(buHafta(benim, durum.bugun)), `/ ${HAFTA_EN_FAZLA}`),
-      istatistik(t('enUzunSeri'), String(enUzunSeri(benim, durum.bugun)), t('seriGun', { n: '' }).trim()),
+      istatistik(t('enUzunSeri'), String(enUzun), t('gunBirim', { n: enUzun })),
     );
 
     const satir = istekSatiri(ctx);

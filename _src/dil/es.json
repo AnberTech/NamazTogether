@@ -1,0 +1,473 @@
+{
+ "ui": {
+  "altBaslik": "Llevad juntos el registro de los rezos",
+  "ezanAnlam": "Venid a rezar",
+  "icerigeGec": "Saltar al contenido",
+  "vakit": {
+   "sabah": "Fajr",
+   "ogle": "Dhuhr",
+   "ikindi": "Asr",
+   "aksam": "Maghrib",
+   "yatsi": "Isha"
+  },
+  "vakitKisa": {
+   "sabah": "F",
+   "ogle": "D",
+   "ikindi": "A",
+   "aksam": "M",
+   "yatsi": "I"
+  },
+  "durum": {
+   "v": "Rezado a tiempo",
+   "k": "Recuperado (qada)",
+   "bos": "Aún sin marcar"
+  },
+  "durumKisa": {
+   "v": "a tiempo",
+   "k": "qada",
+   "bos": "sin marcar"
+  },
+  "sekme": {
+   "bugun": "Hoy",
+   "takvim": "Calendario",
+   "ozet": "Resumen",
+   "grup": "Grupo",
+   "profil": "Perfil"
+  },
+  "sekmeler": "Secciones",
+  "karsilamaAciklama": "Lleva el registro de los cinco rezos diarios con tu familia y tus amistades. Sin contraseña.",
+  "adin": "Tu nombre",
+  "grupKur": "Nuevo grupo",
+  "kodumVar": "Tengo un código",
+  "kodun": "Tu código",
+  "kodIpucu": {
+   "bos": "Código de invitación (8 caracteres): te lo envía quien te invita a un grupo. Código personal (16 caracteres): lo consigues en tu pantalla Perfil y te permite recuperar aquí tus registros.",
+   "davet": "El código de invitación tiene 8 caracteres. Escribe también tu nombre y la solicitud le llegará a quien creó el grupo.",
+   "eksik": "El código personal tiene 16 caracteres. Sigue escribiendo.",
+   "kisisel": "Este es tu código personal. No hace falta que escribas tu nombre: recuperarás tus registros."
+  },
+  "kodEksik": "El código está incompleto. El código de invitación tiene 8 caracteres y el código personal tiene 16.",
+  "baskaKod": "Introducir otro código",
+  "davetleDevam": "Seguir con la invitación",
+  "istekGonder": "Solicitar unirme",
+  "devamEt": "Continuar",
+  "grupAdi": "Nombre del grupo",
+  "davetKodu": "Código de invitación",
+  "davetKoduAlan": "Código de invitación de 8 caracteres",
+  "basla": "Crear el grupo y empezar",
+  "katil": "Unirme al grupo",
+  "ornekGez": "Explorar un grupo de ejemplo",
+  "ornekAciklama": "Pruébalo todo en un grupo con personas ficticias.",
+  "adGerekli": "Escribe primero tu nombre.",
+  "grupAdiGerekli": "Ponle un nombre al grupo.",
+  "kodGerekli": "Introduce el código.",
+  "misafir": "Visita",
+  "tekrarHosgeldin": "¡Hola de nuevo! Cerraste sesión en este móvil. Introduce tu código personal para seguir donde lo dejaste.",
+  "hataKodu": {
+   "kod-bulunamadi": "No hay ningún grupo con ese código. Comprueba que lo has escrito bien.",
+   "kurtarma-bulunamadi": "No se ha encontrado ese código personal. Si has pedido uno nuevo, el anterior ya no funciona.",
+   "kod-gerekli": "Introduce el código.",
+   "istek-yok": "Esta solicitud ya no es válida.",
+   "istek-siniri": "Ahora mismo hay demasiadas solicitudes pendientes. Vuelve a intentarlo más tarde.",
+   "birlesemez": "Este navegador ya tiene otro grupo o una nota privada, así que no se puede vincular. Puedes añadirlo como una persona nueva.",
+   "cok-deneme": "Demasiados intentos. Vuelve a intentarlo dentro de una hora.",
+   "grup-dolu": "Este grupo está lleno (máximo 50 personas).",
+   "grup-siniri": "Puedes estar en un máximo de 20 grupos.",
+   "yetki-yok": "Solo puede hacerlo quien creó el grupo.",
+   "zaten-acik": "Ya hay un registro abierto en este dispositivo. Recarga la página.",
+   "tarih-gecersiz": "No se puede elegir esta fecha.",
+   "kurtarma-gerekli": "Consigue tu código personal antes de cerrar sesión.",
+   "baglanti-yok": "No se ha podido conectar. Comprueba tu conexión a internet y vuelve a intentarlo.",
+   "google-olmadi": "No se ha podido iniciar sesión con Google. ¿Puedes volver a intentarlo?",
+   "google-dolu": "Esta cuenta de Google está vinculada a otro registro. Para pasar a ese registro, cierra sesión aquí y toca «Continuar con Google»."
+  },
+  "acilmadi": "No se han podido cargar tus registros. Comprueba tu conexión a internet y vuelve a intentarlo.",
+  "tekrarDene": "Reintentar",
+  "katildin": "Ya formas parte de «{grup}»",
+  "davetGrubu": "Te han invitado a «{grup}»",
+  "davetGeldi": "Escribe tu nombre. Podrás unirte cuando quien creó el grupo apruebe tu solicitud. Si ya te uniste antes, usa el mismo nombre.",
+  "istekGitti": "Hemos enviado tu solicitud a quien creó el grupo",
+  "istekSatir": {
+   "one": "{n} solicitud para unirse está pendiente de tu respuesta",
+   "other": "{n} solicitudes para unirse están pendientes de tu respuesta"
+  },
+  "bekliyorSatir": "Pendiente de aprobación para unirte a «{grup}»",
+  "bekliyorBaslik": "Pendiente de aprobación",
+  "bekliyorAciklama": "Hemos enviado tu solicitud para unirte a «{grup}» a quien creó el grupo. Cuando se apruebe, se abrirá el grupo aquí. Mientras tanto, puedes seguir marcando tus rezos.",
+  "istekGeri": "Retirar solicitud",
+  "istekBaslik": "{ad} quiere unirse",
+  "istekKabul": "Añadir como persona nueva",
+  "istekZaten": "Ya está en el grupo",
+  "istekRed": "Rechazar",
+  "istekRedSoru": "¿Rechazar la solicitud de {ad}?",
+  "istekRedOldu": "Solicitud rechazada",
+  "istekEklendi": "{ad} ya forma parte del grupo",
+  "benzerVar": "«{ad}» ya está en el grupo. Puede que sea la misma persona desde otro navegador.",
+  "hangisi": "¿De quién se trata? El nuevo navegador se vinculará a su registro sin añadir a otra persona al grupo.",
+  "hedefBekliyor": "El navegador se vinculará cuando {ad} lo apruebe desde un dispositivo que ya use.",
+  "hedefRed": "La persona que elegiste ha respondido «No soy yo».",
+  "benimSoru": "¿Es tuyo este navegador?",
+  "benimAciklama": "Quien lo use podrá ver tus registros y tus notas privadas, y marcar rezos en tu nombre.",
+  "sahipSatir": "Un navegador nuevo quiere vincularse a tu registro",
+  "sahipBaslik": "¿Eres tú?",
+  "sahipAciklama": "Alguien quiere entrar en «{grup}» con el nombre «{ad}» desde otro móvil o navegador. Si no has sido tú, elige «No soy yo». Si lo apruebas, desde ahí podrán ver tus registros y tus notas privadas.",
+  "sahipEvet": "Sí, soy yo",
+  "sahipHayir": "No soy yo",
+  "sahipRed": "De acuerdo, no se ha vinculado",
+  "baglandi": "El nuevo navegador ya está vinculado a tu registro",
+  "kisiselKodBurada": "Este es tu código personal. Aquí tienes que introducir el código de invitación de 8 caracteres.",
+  "bugun": "Hoy",
+  "dun": "Ayer",
+  "oncekiGun": "Día anterior",
+  "sonrakiGun": "Día siguiente",
+  "bugunDon": "Volver a hoy",
+  "vakitSayisiOku": {
+   "one": "{n} rezo marcado de cinco",
+   "other": "{n} rezos marcados de cinco"
+  },
+  "gununVakitleri": "Rezos del día",
+  "kaza": "Qada",
+  "kazaIsaretle": "{vakit}: marcar como qada",
+  "kazaKaldir": "{vakit}: quitar la marca de qada",
+  "vakitIsaretle": "{vakit}: marcar como rezado a tiempo",
+  "vakitKaldir": "{vakit}: quitar la marca",
+  "isaretlendi": "{vakit}: marca guardada",
+  "kazaIsaretlendi": "{vakit}: marca de qada guardada",
+  "isaretKalkti": "{vakit}: marca quitada",
+  "besTamam": "Ya has hecho los cinco rezos. Que Allah te los acepte.",
+  "kaydedilemedi": "No se ha podido guardar. Vuelve a intentarlo en un momento.",
+  "serim": "Mi racha",
+  "seriVar": {
+   "one": "Racha de {n} día",
+   "other": "Racha de {n} días"
+  },
+  "buHafta": "Esta semana",
+  "enUzunSeri": "Racha más larga",
+  "grupBugun": "El grupo hoy",
+  "grupOGun": "El grupo ese día",
+  "birlikte": {
+   "one": "{n} rezo en grupo.",
+   "other": "{n} rezos en grupo."
+  },
+  "birlikteBos": "Puedes marcar el primer rezo del grupo hoy.",
+  "sen": "tú",
+  "yalnizsin": "De momento no hay nadie más en el grupo. Comparte el enlace de invitación y verás aquí a quienes se unan.",
+  "grupYok": "Aún no estás en ningún grupo. Crea uno o únete con un código de invitación.",
+  "davetEt": "Invitar",
+  "grubaGit": "Ir a Grupo",
+  "not": "Nota del día",
+  "notAciklama": "El grupo no puede verla.",
+  "notOrnek": "Una nota breve…",
+  "kaydedildi": "Guardado",
+  "takvim": "Calendario",
+  "kiminTakvimi": "¿De quién es el calendario?",
+  "ben": "Yo",
+  "oncekiAy": "Mes anterior",
+  "sonrakiAy": "Mes siguiente",
+  "ay": "Mes",
+  "yil": "Año",
+  "gunOku": {
+   "one": "{tarih}: {n} rezo",
+   "other": "{tarih}: {n} rezos"
+  },
+  "gunOkuKaza": "{tarih}: {n} en total, {k} de qada",
+  "gunGelecek": "{tarih}: aún no ha llegado",
+  "aySonucu": "{ay} · rezos: {toplam} · días completos: {tam}",
+  "saltOkunur": "Calendario de {ad}. Solo puedes consultarlo.",
+  "gunSecIpucu": "Toca un día para marcar o corregir los rezos.",
+  "gunuAc": "Abrir el día",
+  "gunSecIpucuDiger": "Toca un día para ver los detalles.",
+  "aciklamaVakit": "Cada segmento es un rezo",
+  "aciklamaKaza": "Qada",
+  "aciklamaTam": "Los cinco a tiempo",
+  "kapat": "Cerrar",
+  "ozet": "Resumen",
+  "aralik": "Periodo",
+  "aralikHafta": "Esta semana",
+  "aralikAy": "Este mes",
+  "aralikAySec": "Elegir mes",
+  "aralikTumu": "Todo",
+  "aralikBos": "Aún no hay días registrados en este periodo.",
+  "gunSayisi": {
+   "one": "{n} día",
+   "other": "{n} días"
+  },
+  "vaktinde": "A tiempo",
+  "kazaEdilen": "Qada",
+  "tamGun": "Días completos",
+  "basari": "Rezado a tiempo",
+  "seri": "Racha",
+  "haftalik": "Comparativa semanal",
+  "haftalikAciklama": "Como máximo, 35 rezos por semana. Las semanas se cuentan desde la fecha de inicio del grupo.",
+  "haftaNo": "Semana {n}",
+  "haftaDevam": "en curso",
+  "cubukOku": "{ad}, {hafta}: {n} de 35 rezos",
+  "tabloGor": "Ver en tabla",
+  "hafta": "Semana",
+  "grup": "Grupo",
+  "davet": "Invitar",
+  "davetAciklama": "Usa esta invitación para que más gente se una al grupo. Quien inicie sesión con Google se unirá al momento. Quien solo escriba su nombre se unirá cuando quien creó el grupo apruebe su solicitud.",
+  "linkKopyala": "Copiar enlace",
+  "koduKopyala": "Copiar código",
+  "paylas": "Compartir",
+  "kopyalandi": "Copiado",
+  "kopyalanamadi": "No se ha podido copiar. Puedes escribir el código a mano: {kod}",
+  "paylasMetni": "Únete a «{grup}» y llevemos en grupo el registro de nuestros rezos.",
+  "uyeler": "Personas del grupo",
+  "uyeSayisi": {
+   "one": "{n} persona",
+   "other": "{n} personas"
+  },
+  "gruplarim": "Mis grupos",
+  "seciliGrup": "Grupo abierto",
+  "yeniGrup": "Crear un grupo",
+  "kodlaKatil": "Unirme con un código",
+  "olustur": "Crear",
+  "vazgec": "Cancelar",
+  "grupsuz": "Aún sin grupo",
+  "kaydet": "Guardar",
+  "cikisYap": "Cerrar sesión",
+  "cikisSoru": "¿Cerrar sesión?",
+  "cikisAciklama": "Tus registros no se borran. Necesitarás tu código personal para volver a entrar. Si no lo tienes a mano, cancela y consigue uno nuevo.",
+  "cikisKodSoru": "Consigue primero tu código personal",
+  "cikisKodAciklama": "Como no hay contraseña, una vez que cierres sesión solo podrás recuperar tus registros con este código. Guarda el código y vuelve a tocar «Cerrar sesión».",
+  "rengin": "Tu color",
+  "renkler": [
+   "Azul",
+   "Naranja",
+   "Turquesa",
+   "Amarillo",
+   "Rosa",
+   "Verde",
+   "Morado",
+   "Rojo"
+  ],
+  "adKaydedildi": "Se ha actualizado tu nombre",
+  "gorunum": "Apariencia",
+  "tema": {
+   "sistem": "Sistema",
+   "acik": "Claro",
+   "koyu": "Oscuro"
+  },
+  "grupAyar": "Ajustes del grupo",
+  "baslangic": "Fecha de inicio",
+  "baslangicKurucu": "Solo quien creó el grupo puede cambiar esta fecha.",
+  "baslangicAciklama": "El resumen y las semanas se calculan a partir de este día.",
+  "ayril": "Salir del grupo",
+  "ayrilSoru": "¿Quieres salir de «{grup}»?",
+  "ayrilAciklama": "Conservarás tus marcas. Puedes volver a unirte con el código de invitación.",
+  "ayrildin": "Has salido del grupo",
+  "evetAyril": "Sí, salir",
+  "ornekBilgi": "Estás en el grupo de ejemplo. Las personas y sus marcas son ficticias.",
+  "ornekKapat": "Cerrar el ejemplo y empezar de nuevo",
+  "ornekKapatSoru": "¿Cerrar el ejemplo?",
+  "ornekKapatAciklama": "Se borrarán los datos del ejemplo en este dispositivo y volverás a la pantalla de bienvenida.",
+  "evetKapat": "Sí, cerrar",
+  "katilinca": "Las personas del grupo pueden ver todo tu registro de rezos, también el de días anteriores.",
+  "kodHatirlat": "Si cambias de móvil o se borran los datos de tu navegador, puedes recuperar tus registros con tu código personal.",
+  "kodSonra": "Ocultar",
+  "cihazNotu": "Solo las personas de tus grupos pueden ver tus rezos.",
+  "cikar": "Quitar",
+  "cikarOku": "Quitar a {ad} del grupo",
+  "cikarSoru": "¿Quitar a {ad} del grupo?",
+  "cikarAciklama": "El enlace de invitación no cambia. A partir de ahora, cualquiera que acceda a través del enlace tendrá que esperar tu aprobación, aunque inicie sesión con Google.",
+  "evetCikar": "Sí, quitar",
+  "cikarildi": "{ad} ya no está en el grupo",
+  "telefon": "Tu código personal",
+  "telefonAciklama": "Cada persona tiene su propio código personal. Si cambias de móvil o quieres usar otro dispositivo, introduce este código en la pantalla de bienvenida para recuperar tus registros. Este código no sirve para invitar a nadie al grupo. Para eso, envía el enlace de invitación de la pantalla Grupo. Cualquiera que sepa tu código puede entrar como si fueras tú, así que no lo compartas.",
+  "telefonVar": "Ya tienes un código. Si consigues uno nuevo, el anterior dejará de funcionar.",
+  "kodAl": "Obtener mi código personal",
+  "koduAl": "Obtener el código",
+  "kodYenile": "Obtener otro código",
+  "kodYenileSoru": "¿Obtener un nuevo código personal?",
+  "kodSakla": "Este código no volverá a mostrarse. Cópialo ahora y guárdalo en un sitio seguro.",
+  "hesapSil": "Borrar todo mi registro",
+  "hesapSilSoru": "¿Borrar todo tu registro?",
+  "hesapSilAciklama": "Tu nombre, tus rezos y tus notas se borrarán del servidor para siempre. No se puede deshacer.",
+  "evetSil": "Sí, borrar",
+  "kazaHarf": "Q",
+  "gunBirim": {
+   "one": "día",
+   "other": "días"
+  },
+  "ornekGrup": "Familia de ejemplo",
+  "dil": "Idioma",
+  "gizlilikAd": "Privacidad",
+  "googleDevam": "Continuar con Google",
+  "googleIpucu": "El grupo no puede ver tu correo electrónico. Puedes cambiar tu nombre más adelante.",
+  "googlesiz": "Continuar sin Google",
+  "googlesizDavet": "Unirme solo con mi nombre",
+  "yaDa": "o",
+  "googleHesap": "Tu cuenta de Google",
+  "googleBagla": "Una vez vinculada tu cuenta, basta con tocar «Continuar con Google» en otro móvil o navegador para que se abra tu propio registro.",
+  "googleBaglaDugme": "Vincular mi cuenta de Google",
+  "googleBagli": "Cuenta vinculada. Toca «Continuar con Google» en otro móvil o navegador y se abrirá tu propio registro.",
+  "googleBaglandi": "Tu cuenta de Google ya está vinculada",
+  "googleHatirlat": "Vincula tu cuenta de Google para no perder tu registro si cambias de móvil o de navegador.",
+  "davetGeldiGoogle": "Elige tu cuenta de Google para unirte al grupo.",
+  "cikisGoogle": "Tus registros no se borran. Toca «Continuar con Google» para volver a entrar."
+ },
+ "sayfa": {
+  "title": "Registro de rezos en familia y con amistades",
+  "desc": "Invita a tu familia y amistades con un enlace y marcad los cinco rezos diarios. Registro de qada, calendario mensual y resumen. Gratis, sin app ni contraseña.",
+  "js": "Para que esta página funcione, activa JavaScript en tu navegador.",
+  "don": "Volver a NamazTogether",
+  "ac": "Abrir NamazTogether",
+  "diger": "Otras guías",
+  "iletisim": "Contacto"
+ },
+ "kart": {
+  "tag": "Marcamos los rezos en grupo",
+  "open": "Crea tu grupo"
+ },
+ "gizlilik": {
+  "h1": "Privacidad",
+  "desc": "Qué datos guarda NamazTogether, quién puede verlos y cómo borrarlos.",
+  "tarih": "Última actualización: 15 de diciembre de 2026",
+  "bolum": [
+   {
+    "h": "¿Qué datos se guardan?",
+    "b": [
+     {
+      "ul": [
+       "El nombre que escribes y el color que eliges",
+       "Los grupos que creas o a los que te unes",
+       "Las marcas de tus rezos (a tiempo o qada) y tus notas del día",
+       "Un número aleatorio que se asigna a tu dispositivo para reconocerlo",
+       "El nombre, la dirección de correo electrónico y la URL de la foto de perfil que envía Google, solo si inicias sesión con Google"
+      ]
+     },
+     "No te pedimos el teléfono, una contraseña ni tu ubicación. Iniciar sesión con Google es opcional. También puedes unirte escribiendo un nombre. Esta página nunca ve tu contraseña de Google. La página no tiene anuncios ni hace seguimiento de las visitas. No hace falta que uses tu nombre real."
+    ]
+   },
+   {
+    "h": "¿Quién puede ver estos datos?",
+    "b": [
+     "Solo quien comparte grupo contigo puede ver tu nombre, tu color y todas las marcas de tus rezos. Quien se una más tarde también podrá ver tus días anteriores. Si pides unirte a un grupo, quien lo creó verá el nombre que has escrito antes de aprobar tu solicitud. Quien inicie sesión con Google puede unirse al grupo sin que quien lo creó tenga que dar su aprobación por separado.",
+     "Las personas del grupo no pueden ver tus notas ni tu correo electrónico de Google. AnberTech, que está a cargo de la página, gestiona la base de datos y, por tanto, técnicamente puede acceder a los registros, a las notas y a las direcciones de correo electrónico de quienes inician sesión con Google. Los datos no se venden ni se usan para publicidad.",
+     "El registro de rezos contiene información religiosa. Únete solo a grupos con personas con las que quieras compartirla."
+    ]
+   },
+   {
+    "h": "¿Dónde se guardan los datos?",
+    "b": [
+     "Los registros se guardan en un servidor en Frankfurt que gestiona un servicio llamado Supabase, y queda una copia en tu navegador. La página se aloja en GitHub Pages. Como en cualquier web, estos dos servicios tratan datos de conexión (como tu dirección IP) según sus propias políticas."
+    ]
+   },
+   {
+    "h": "¿Cómo borro mis datos?",
+    "b": [
+     "Si eliges <strong>Perfil → Borrar todo mi registro</strong>, se borran del servidor al instante tu nombre, tus rezos, tus notas y tus vínculos con los grupos a los que perteneces. Si has iniciado sesión con Google, también se borra al instante del servidor tu dirección de correo electrónico. Si no queda nadie más en el grupo, también se borra el grupo.",
+     "<strong>Cerrar sesión</strong> no borra tus registros. Puedes volver a entrar con tu cuenta de Google o tu código personal.",
+     "Los registros borrados no se pueden recuperar. Si has perdido el móvil, no tienes vinculada tu cuenta de Google y tampoco tienes tu código personal, escribe a la dirección que aparece abajo."
+    ]
+   }
+  ]
+ },
+ "rehber": [
+  {
+   "slug": "registro-rezos-en-familia",
+   "ad": "Registro de rezos en familia",
+   "title": "Registro de rezos en familia: marcad los cinco rezos",
+   "desc": "Crea un grupo con tu familia o tus amistades, comparte un enlace y marcad los cinco rezos diarios. Gratis, sin app ni contraseña.",
+   "lead": "Cada persona marca sus rezos en su móvil y el grupo puede ver cómo va el día.",
+   "bolum": [
+    {
+     "h": "¿Cómo empiezo?",
+     "b": [
+      {
+       "ol": [
+        "Escribe tu nombre y el nombre del grupo, y crea el grupo.",
+        "Desde la pantalla Grupo, envía el enlace de invitación o el código de invitación de 8 caracteres.",
+        "Quien abra el enlace inicia sesión con Google y se une al momento. Si prefiere no hacerlo, escribe su nombre y se une cuando apruebes su solicitud."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "¿Qué ve el grupo?",
+     "b": [
+      "En la pantalla Hoy se ven, en paralelo, los cinco rezos de cada persona: a tiempo, qada o aún sin marcar. Debajo puedes ver cuántos rezos ha hecho el grupo ese día.",
+      "Solo podéis ver los rezos de quienes estáis en el mismo grupo. Quien se una más tarde también podrá ver los días anteriores. La nota del día nunca se muestra al grupo."
+     ]
+    },
+    {
+     "h": "Conviene saberlo",
+     "b": [
+      "En un grupo puede haber hasta 50 personas. Puedes estar en varios grupos a la vez, por ejemplo, uno para tu familia y otro para tus amistades.",
+      "No te pedimos el teléfono ni una contraseña. Si cambias de móvil, puedes volver a tu registro con tu cuenta de Google o, si no usas Google, con el código personal de la pantalla Perfil."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "registro-rezos-qada",
+   "ad": "Registro de rezos qada",
+   "title": "Registro de qada: consulta qué rezos has recuperado",
+   "desc": "Marca día a día los rezos recuperados, velos en otro color en el calendario y consulta tu total de qada. Gratis, sin app ni contraseña.",
+   "lead": "Los rezos hechos a tiempo y los que recuperas después se marcan por separado.",
+   "bolum": [
+    {
+     "h": "¿Cómo marco un rezo como qada?",
+     "b": [
+      {
+       "ol": [
+        "En la pantalla Hoy, toca el botón <strong>Qada</strong> que hay al lado del rezo.",
+        "Para marcar un día pasado, retrocede al día anterior o elige el día en Calendario.",
+        "Si lo has marcado por error, vuelve a tocar el mismo botón para quitar la marca."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "¿Cómo se cuenta en el Resumen?",
+     "b": [
+      "La pantalla Resumen muestra por separado los rezos a tiempo y los de qada. Los de qada no cuentan para el porcentaje de rezos a tiempo.",
+      "Si marcas los cinco rezos, el día cuenta como completo y tu racha continúa, aunque alguno sea qada."
+     ]
+    },
+    {
+     "h": "Si tienes rezos pendientes de años anteriores",
+     "b": [
+      "Esta página registra los rezos día a día. No tiene un contador para calcular cuántos rezos te quedaron pendientes a lo largo de los años ni para ir restándolos de un total."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "calendario-mensual-de-rezos",
+   "ad": "Calendario mensual de rezos",
+   "title": "Registro mensual de rezos: calendario y resumen",
+   "desc": "Calendario mensual para los cinco rezos diarios: un anillo de cinco segmentos por día, una comparativa semanal y un resumen mensual. Gratis, desde tu navegador.",
+   "lead": "En vez de una tabla en papel, tienes un calendario mensual que se va llenando a medida que marcas tus rezos.",
+   "bolum": [
+    {
+     "h": "¿Cómo leo el Calendario?",
+     "b": [
+      "Cada día se muestra como un anillo con cinco segmentos, uno por rezo. Si los cinco se hacen a tiempo, el anillo se ve lleno. El qada tiene su propio color.",
+      "Toca un día para ver sus rezos, añadir las marcas que faltan o corregirlas. También puedes consultar los calendarios de otras personas del grupo, pero no puedes cambiarlos."
+     ]
+    },
+    {
+     "h": "¿Qué hay en el Resumen?",
+     "b": [
+      {
+       "ul": [
+        "Esta semana, este mes, el mes que elijas o todo el historial",
+        "Totales de rezos a tiempo, rezos de qada y días completos",
+        "Porcentaje de rezos a tiempo y racha",
+        "Una comparativa semanal con el grupo"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "¿Desde cuándo se cuenta?",
+     "b": [
+      "El resumen y las semanas se calculan a partir de la fecha de inicio del grupo. Quien creó el grupo puede cambiarla en los ajustes del grupo."
+     ]
+    }
+   ]
+  }
+ ]
+}

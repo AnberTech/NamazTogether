@@ -3,6 +3,7 @@
 // katılma yalnız aynı tarayıcıda bilinen gruplarda (örnek grup, daha önce kurulmuş grup) çalışır.
 
 import { VAKITLER, gunStr, gunEkle, gecerliGun } from '../hesap.js';
+import { t } from '../metin.js';
 
 const ANAHTAR = 'nt.veri.v1';
 const KOD_HARFLERI = 'ABCDEFGHJKMNPRSTUVYZ23456789';
@@ -182,7 +183,7 @@ function ornekKur() {
     for (const k of ORNEK_KISILER) depo.kisiler[k.id] = { id: k.id, ad: k.ad, renk: k.renk };
     g = depo.gruplar[id] = {
       id,
-      ad: 'Örnek Aile',
+      ad: t('ornekGrup'),
       kod: ORNEK_KOD,
       baslangic: gunEkle(gunStr(), -37),
       uyeler: ORNEK_KISILER.map((k) => k.id),

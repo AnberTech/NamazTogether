@@ -1,0 +1,473 @@
+{
+ "ui": {
+  "altBaslik": "Közös imanapló",
+  "ezanAnlam": "Gyertek az imára!",
+  "icerigeGec": "Ugrás a tartalomra",
+  "vakit": {
+   "sabah": "Hajnali ima",
+   "ogle": "Déli ima",
+   "ikindi": "Délutáni ima",
+   "aksam": "Naplementei ima",
+   "yatsi": "Éjszakai ima"
+  },
+  "vakitKisa": {
+   "sabah": "H",
+   "ogle": "D",
+   "ikindi": "Du",
+   "aksam": "N",
+   "yatsi": "É"
+  },
+  "durum": {
+   "v": "Időben elvégezve",
+   "k": "Később elvégezve (pótlás)",
+   "bos": "Még nincs jelölve"
+  },
+  "durumKisa": {
+   "v": "időben",
+   "k": "pótlás",
+   "bos": "nincs jelölve"
+  },
+  "sekme": {
+   "bugun": "Ma",
+   "takvim": "Naptár",
+   "ozet": "Összesítés",
+   "grup": "Csoport",
+   "profil": "Profil"
+  },
+  "sekmeler": "Menüpontok",
+  "karsilamaAciklama": "Kövesd a napi öt imát a családoddal és a barátaiddal. Nem kell jelszó.",
+  "adin": "Neved",
+  "grupKur": "Új csoport",
+  "kodumVar": "Van kódom",
+  "kodun": "Kódod",
+  "kodIpucu": {
+   "bos": "Meghívókód (8 karakter): attól kapod, aki meghív egy csoportba. Személyes kód (16 karakter): a saját Profil képernyődön kérheted, és itt megnyithatod vele a bejegyzéseidet.",
+   "davet": "A meghívókód 8 karakterből áll. Add meg a neved is, és a kérelmed eljut a csoport létrehozójához.",
+   "eksik": "A személyes kód 16 karakterből áll. Írd be a többit is.",
+   "kisisel": "Ez a személyes kódod. Nem kell nevet megadnod, a bejegyzéseid újra megjelennek."
+  },
+  "kodEksik": "A kód hiányos. A meghívókód 8, a személyes kód 16 karakterből áll.",
+  "baskaKod": "Másik kód megadása",
+  "davetleDevam": "Tovább a meghívóval",
+  "istekGonder": "Kérelem küldése",
+  "devamEt": "Tovább",
+  "grupAdi": "Csoport neve",
+  "davetKodu": "Meghívókód",
+  "davetKoduAlan": "8 karakteres meghívókód",
+  "basla": "Csoport létrehozása és indítás",
+  "katil": "Csatlakozás a csoporthoz",
+  "ornekGez": "Mintacsoport kipróbálása",
+  "ornekAciklama": "Egy kitalált tagokból álló csoportban mindent kipróbálhatsz.",
+  "adGerekli": "Kérlek, először add meg a neved.",
+  "grupAdiGerekli": "Kérlek, adj nevet a csoportnak.",
+  "kodGerekli": "Kérlek, írd be a kódot.",
+  "misafir": "Vendég",
+  "tekrarHosgeldin": "Jó, hogy visszatértél! Ezen a telefonon kijelentkeztél. Írd be a személyes kódod, és folytathatod, ahol abbahagytad.",
+  "hataKodu": {
+   "kod-bulunamadi": "Nem találtunk csoportot ezzel a kóddal. Kérlek, ellenőrizd a kódot.",
+   "kurtarma-bulunamadi": "Nem találtuk ezt a személyes kódot. Ha új kódot kértél, a régi már nem működik.",
+   "kod-gerekli": "Kérlek, írd be a kódot.",
+   "istek-yok": "Ez a kérelem már nem érvényes.",
+   "istek-siniri": "Most túl sok kérelem vár jóváhagyásra. Próbáld újra később.",
+   "birlesemez": "Ehhez a böngészőhöz már külön csoport vagy privát jegyzet tartozik, ezért nem kapcsolható a bejegyzésekhez. Új tagként felveheted a kérelmezőt.",
+   "cok-deneme": "Túl sok próbálkozás. Kérlek, próbáld újra egy óra múlva.",
+   "grup-dolu": "Ez a csoport megtelt (legfeljebb 50 tagja lehet).",
+   "grup-siniri": "Legfeljebb 20 csoportban lehetsz tag.",
+   "yetki-yok": "Ezt csak a csoport létrehozója teheti meg.",
+   "zaten-acik": "Ezen az eszközön már meg van nyitva egy imanapló. Frissítsd az oldalt.",
+   "tarih-gecersiz": "Ez a dátum nem választható ki.",
+   "kurtarma-gerekli": "Kijelentkezés előtt kérd le a személyes kódod.",
+   "baglanti-yok": "Nem sikerült csatlakozni. Ellenőrizd az internetkapcsolatod, és próbáld újra.",
+   "google-olmadi": "Nem sikerült bejelentkezni a Google-fiókkal. Kérlek, próbáld újra.",
+   "google-dolu": "Ez a Google-fiók más bejegyzésekhez van kapcsolva. Ha azokat szeretnéd megnyitni, itt jelentkezz ki, majd koppints a „Folytatás Google-fiókkal” gombra."
+  },
+  "acilmadi": "Most nem sikerült betölteni a bejegyzéseidet. Ellenőrizd az internetkapcsolatod, és próbáld újra.",
+  "tekrarDene": "Próbáld újra",
+  "katildin": "Csatlakoztál ehhez a csoporthoz: „{grup}”",
+  "davetGrubu": "Meghívtak ebbe a csoportba: „{grup}”",
+  "davetGeldi": "Add meg a neved. Akkor csatlakozol, ha a csoport létrehozója jóváhagyja a kérelmed. Ha korábban már csatlakoztál, ugyanazt a nevet add meg.",
+  "istekGitti": "A kérelmedet elküldtük a csoport létrehozójának",
+  "istekSatir": {
+   "one": "{n} csatlakozási kérelem vár a válaszodra",
+   "other": "{n} csatlakozási kérelem vár a válaszodra"
+  },
+  "bekliyorSatir": "Jóváhagyásra vár a csatlakozásod: „{grup}”",
+  "bekliyorBaslik": "Jóváhagyásra vár",
+  "bekliyorAciklama": "A csatlakozási kérelmedet elküldtük a csoport létrehozójának (csoport: „{grup}”). Ha jóváhagyja, a csoport itt nyílik meg. Addig is jelölheted az imáidat.",
+  "istekGeri": "Kérelem visszavonása",
+  "istekBaslik": "{ad} szeretne csatlakozni",
+  "istekKabul": "Felvétel új tagként",
+  "istekZaten": "Már tag",
+  "istekRed": "Elutasítás",
+  "istekRedSoru": "Elutasítod ezt a kérelmet? Kérelmező: {ad}",
+  "istekRedOldu": "Kérelem elutasítva",
+  "istekEklendi": "{ad} bekerült a csoportba",
+  "benzerVar": "„{ad}” néven már van tag a csoportban. Lehet, hogy ugyanaz a személy jelentkezik egy másik böngészőből.",
+  "hangisi": "Melyik tagról van szó? Az új böngészőt a meglévő bejegyzéseihez kapcsoljuk, így nem jön létre második tag.",
+  "hedefBekliyor": "Az összekapcsolás akkor történik meg, ha {ad} jóváhagyja egy olyan eszközön, amelyet már használ.",
+  "hedefRed": "A kiválasztott tag válasza: „Nem én vagyok”.",
+  "benimSoru": "A tiéd ez a böngésző?",
+  "benimAciklama": "Aki használja, láthatja a bejegyzéseidet és a privát jegyzeteidet, és a nevedben is jelölhet imákat.",
+  "sahipSatir": "Egy új böngésző szeretne hozzáférni a bejegyzéseidhez",
+  "sahipBaslik": "Te vagy az?",
+  "sahipAciklama": "Egy új telefonról vagy böngészőből „{ad}” néven próbálnak belépni ebbe a csoportba: „{grup}”. Ha nem te voltál, válaszd a „Nem én vagyok” gombot. Ha jóváhagyod, az új eszközön vagy böngészőben láthatók lesznek a bejegyzéseid és a privát jegyzeteid.",
+  "sahipEvet": "Igen, én vagyok",
+  "sahipHayir": "Nem én vagyok",
+  "sahipRed": "Rendben, nem kapcsoltuk össze",
+  "baglandi": "Az új böngészőt hozzákapcsoltuk a bejegyzéseidhez",
+  "kisiselKodBurada": "Ez a személyes kódod. Ide a 8 karakteres meghívókódot írd be.",
+  "bugun": "Ma",
+  "dun": "Tegnap",
+  "oncekiGun": "Előző nap",
+  "sonrakiGun": "Következő nap",
+  "bugunDon": "Vissza a mai naphoz",
+  "vakitSayisiOku": {
+   "one": "Az öt imából {n} megjelölve",
+   "other": "Az öt imából {n} megjelölve"
+  },
+  "gununVakitleri": "A nap imái",
+  "kaza": "Pótlás",
+  "kazaIsaretle": "{vakit}: jelölés pótoltként",
+  "kazaKaldir": "{vakit}: a pótlás jelölésének törlése",
+  "vakitIsaretle": "{vakit}: jelölés időben elvégzettként",
+  "vakitKaldir": "{vakit}: jelölés törlése",
+  "isaretlendi": "{vakit}: megjelölve",
+  "kazaIsaretlendi": "{vakit}: pótoltként megjelölve",
+  "isaretKalkti": "{vakit}: jelölés törölve",
+  "besTamam": "Mind az öt imát elvégezted. Allah fogadja el az imáidat!",
+  "kaydedilemedi": "Nem sikerült menteni. Kérlek, próbáld újra egy kis idő múlva.",
+  "serim": "Sorozatom",
+  "seriVar": {
+   "one": "{n} napos sorozat",
+   "other": "{n} napos sorozat"
+  },
+  "buHafta": "Ezen a héten",
+  "enUzunSeri": "Leghosszabb sorozat",
+  "grupBugun": "A csoport ma",
+  "grupOGun": "A csoport aznap",
+  "birlikte": {
+   "one": "Együtt {n} imát végeztetek el.",
+   "other": "Együtt {n} imát végeztetek el."
+  },
+  "birlikteBos": "Ma te jelölheted meg az első imát.",
+  "sen": "te",
+  "yalnizsin": "Egyelőre csak te vagy a csoportban. Oszd meg a meghívólinket, és itt megjelennek a többiek is.",
+  "grupYok": "Még nem vagy tagja csoportnak. Hozz létre egyet, vagy csatlakozz meghívókóddal.",
+  "davetEt": "Meghívás",
+  "grubaGit": "Tovább ide: Csoport",
+  "not": "Napi jegyzet",
+  "notAciklama": "A csoport nem látja.",
+  "notOrnek": "Egy rövid jegyzet…",
+  "kaydedildi": "Mentve",
+  "takvim": "Naptár",
+  "kiminTakvimi": "Kinek a naptára?",
+  "ben": "Én",
+  "oncekiAy": "Előző hónap",
+  "sonrakiAy": "Következő hónap",
+  "ay": "Hónap",
+  "yil": "Év",
+  "gunOku": {
+   "one": "{tarih}: {n} ima",
+   "other": "{tarih}: {n} ima"
+  },
+  "gunOkuKaza": "{tarih}: {n} ima, ebből {k} pótlás",
+  "gunGelecek": "{tarih}: még nem jött el",
+  "aySonucu": "{ay} · imák: {toplam} · teljes napok: {tam}",
+  "saltOkunur": "{ad} naptára. Csak megtekintésre.",
+  "gunSecIpucu": "Koppints egy napra, ha jelölni vagy javítani szeretnél.",
+  "gunuAc": "Nap megnyitása",
+  "gunSecIpucuDiger": "A részletekért koppints egy napra.",
+  "aciklamaVakit": "Minden szelet egy ima",
+  "aciklamaKaza": "Pótlás",
+  "aciklamaTam": "Mind az öt időben",
+  "kapat": "Bezárás",
+  "ozet": "Összesítés",
+  "aralik": "Időszak",
+  "aralikHafta": "Ez a hét",
+  "aralikAy": "Ez a hónap",
+  "aralikAySec": "Hónap kiválasztása",
+  "aralikTumu": "Mind",
+  "aralikBos": "Ebben az időszakban még nincs rögzített nap.",
+  "gunSayisi": {
+   "one": "{n} nap",
+   "other": "{n} nap"
+  },
+  "vaktinde": "Időben",
+  "kazaEdilen": "Pótlás",
+  "tamGun": "Teljes napok",
+  "basari": "Időben elvégezve",
+  "seri": "Sorozat",
+  "haftalik": "Heti összehasonlítás",
+  "haftalikAciklama": "Hetente legfeljebb 35 ima. A heteket a csoport kezdőnapjától számítjuk.",
+  "haftaNo": "{n}. hét",
+  "haftaDevam": "folyamatban",
+  "cubukOku": "{ad}, {hafta}: a 35 imából {n}",
+  "tabloGor": "Táblázatos nézet",
+  "hafta": "Hét",
+  "grup": "Csoport",
+  "davet": "Meghívás",
+  "davetAciklama": "Így hívhatsz meg másokat ebbe a csoportba. Aki Google-fiókkal jelentkezik be, azonnal csatlakozik. Aki csak a nevét adja meg, akkor csatlakozik, ha a csoport létrehozója jóváhagyja.",
+  "linkKopyala": "Link másolása",
+  "koduKopyala": "Kód másolása",
+  "paylas": "Megosztás",
+  "kopyalandi": "Másolva",
+  "kopyalanamadi": "Nem sikerült a másolás. Kézzel is beírhatod a kódot: {kod}",
+  "paylasMetni": "Csatlakozz a csoportunkhoz: „{grup}”, és kövessük együtt az imáinkat!",
+  "uyeler": "Tagok",
+  "uyeSayisi": {
+   "one": "{n} fő",
+   "other": "{n} fő"
+  },
+  "gruplarim": "Csoportjaim",
+  "seciliGrup": "Megnyitott csoport",
+  "yeniGrup": "Új csoport létrehozása",
+  "kodlaKatil": "Csatlakozás kóddal",
+  "olustur": "Létrehozás",
+  "vazgec": "Mégse",
+  "grupsuz": "Még nincs csoport",
+  "kaydet": "Mentés",
+  "cikisYap": "Kijelentkezés",
+  "cikisSoru": "Kijelentkezel?",
+  "cikisAciklama": "A bejegyzéseid nem törlődnek. A visszatéréshez kell majd a személyes kódod. Ha nincs kéznél, válaszd a „Mégse” gombot, és kérj új kódot.",
+  "cikisKodSoru": "Először kérd le a személyes kódod",
+  "cikisKodAciklama": "Nincs jelszó, így kijelentkezés után csak ezzel a kóddal férhetsz hozzá újra a bejegyzéseidhez. Mentsd el a kódot, aztán koppints újra a „Kijelentkezés” gombra.",
+  "rengin": "Színed",
+  "renkler": [
+   "Kék",
+   "Narancssárga",
+   "Türkiz",
+   "Sárga",
+   "Rózsaszín",
+   "Zöld",
+   "Lila",
+   "Piros"
+  ],
+  "adKaydedildi": "Az új nevedet elmentettük",
+  "gorunum": "Megjelenés",
+  "tema": {
+   "sistem": "Rendszer szerint",
+   "acik": "Világos",
+   "koyu": "Sötét"
+  },
+  "grupAyar": "Csoportbeállítások",
+  "baslangic": "Kezdőnap",
+  "baslangicKurucu": "Ezt a dátumot csak a csoport létrehozója módosíthatja.",
+  "baslangicAciklama": "Az összesítést és a heteket ettől a naptól számítjuk.",
+  "ayril": "Kilépés a csoportból",
+  "ayrilSoru": "Szeretnél kilépni ebből a csoportból: „{grup}”?",
+  "ayrilAciklama": "A jelöléseid megmaradnak. A meghívókóddal újra csatlakozhatsz.",
+  "ayrildin": "Kiléptél a csoportból",
+  "evetAyril": "Igen, kilépek",
+  "ornekBilgi": "A mintacsoportban vagy. Itt a tagok és a jelölések is kitaláltak.",
+  "ornekKapat": "Minta bezárása és újrakezdés",
+  "ornekKapatSoru": "Bezárod a mintát?",
+  "ornekKapatAciklama": "A minta adatai törlődnek erről az eszközről, és visszakerülsz a kezdőképernyőre.",
+  "evetKapat": "Igen, bezárom",
+  "katilinca": "A csoport tagjai az összes imajelölésedet látják, a korábbi napokat is.",
+  "kodHatirlat": "Ha telefont váltasz, vagy törlődnek a böngésződ adatai, a személyes kódoddal visszakapod a bejegyzéseidet.",
+  "kodSonra": "Elrejtés",
+  "cihazNotu": "Az imajelöléseidet csak a csoportjaid tagjai látják.",
+  "cikar": "Eltávolítás",
+  "cikarOku": "Eltávolítás a csoportból: {ad}",
+  "cikarSoru": "Eltávolítod a csoportból ezt a tagot: {ad}?",
+  "cikarAciklama": "A meghívólink nem változik. Mostantól mindenkinek, aki a linken keresztül érkezik, meg kell várnia a jóváhagyásodat, akkor is, ha Google-fiókkal jelentkezik be.",
+  "evetCikar": "Igen, eltávolítom",
+  "cikarildi": "{ad} már nem tagja a csoportnak",
+  "telefon": "Személyes kódod",
+  "telefonAciklama": "Mindenkinek saját személyes kódja van. Ha telefont váltasz, vagy másik eszközt szeretnél használni, írd be ezt a kódot a kezdőképernyőn, hogy újra elérd a bejegyzéseidet. Ez a kód nem meghívásra való. Ha meghívnál valakit, küldd el a Csoport képernyőn található meghívólinket. Aki ismeri a személyes kódod, beléphet a nevedben, ezért ne oszd meg.",
+  "telefonVar": "Már kértél kódot. Ha újat kérsz, a régi már nem fog működni.",
+  "kodAl": "Személyes kód kérése",
+  "koduAl": "Kód kérése",
+  "kodYenile": "Új kód kérése",
+  "kodYenileSoru": "Új személyes kódot kérsz?",
+  "kodSakla": "Ez a kód nem jelenik meg újra. Másold ki most, és tedd el biztos helyre.",
+  "hesapSil": "Adataim teljes törlése",
+  "hesapSilSoru": "Törlöd az összes adatodat?",
+  "hesapSilAciklama": "A neved, az imajelöléseid és a jegyzeteid végleg törlődnek a szerverről. Ezt nem lehet visszavonni.",
+  "evetSil": "Igen, törlöm",
+  "kazaHarf": "P",
+  "gunBirim": {
+   "one": "nap",
+   "other": "nap"
+  },
+  "ornekGrup": "Mintacsalád",
+  "dil": "Nyelv",
+  "gizlilikAd": "Adatvédelem",
+  "googleDevam": "Folytatás Google-fiókkal",
+  "googleIpucu": "A csoport nem látja az e-mail-címedet. A nevedet később is megváltoztathatod.",
+  "googlesiz": "Tovább Google nélkül",
+  "googlesizDavet": "Csatlakozás csak a nevemmel",
+  "yaDa": "vagy",
+  "googleHesap": "Google-fiókod",
+  "googleBagla": "Ha összekapcsoltad a Google-fiókodat, egy másik telefonon vagy böngészőben csak koppints a „Folytatás Google-fiókkal” gombra, és megnyílnak a saját bejegyzéseid.",
+  "googleBaglaDugme": "Google-fiókom összekapcsolása",
+  "googleBagli": "Összekapcsolva. Egy másik telefonon vagy böngészőben koppints a „Folytatás Google-fiókkal” gombra, és megnyílnak a saját bejegyzéseid.",
+  "googleBaglandi": "Összekapcsoltuk a Google-fiókodat",
+  "googleHatirlat": "Kapcsold össze a Google-fiókodat, hogy ne veszítsd el a bejegyzéseidet, ha telefont vagy böngészőt váltasz.",
+  "davetGeldiGoogle": "Válaszd ki a Google-fiókodat, hogy csatlakozz a csoporthoz.",
+  "cikisGoogle": "A bejegyzéseid nem törlődnek. A visszatéréshez koppints a „Folytatás Google-fiókkal” gombra."
+ },
+ "sayfa": {
+  "title": "Imanapló családoknak és barátoknak",
+  "desc": "Hívd meg a családod és a barátaid egy linkkel, és jelöljétek együtt a napi öt imát. Imapótlás követése, havi naptár és összesítés. Ingyenes, app és jelszó nélkül.",
+  "js": "Az oldal működéséhez engedélyezned kell a JavaScript futtatását a böngésződben.",
+  "don": "Vissza a NamazTogether oldalára",
+  "ac": "NamazTogether megnyitása",
+  "diger": "További útmutatók",
+  "iletisim": "Kapcsolat"
+ },
+ "kart": {
+  "tag": "Kövessétek együtt az imákat",
+  "open": "Indíts csoportot"
+ },
+ "gizlilik": {
+  "h1": "Adatvédelem",
+  "desc": "Mit tárol a NamazTogether, ki láthatja az adataidat, és hogyan törölheted őket?",
+  "tarih": "Utolsó frissítés: 2026. december 15.",
+  "bolum": [
+   {
+    "h": "Mit tárolunk?",
+    "b": [
+     {
+      "ul": [
+       "A nevet, amit megadsz, és a színt, amit választasz",
+       "A csoportokat, amelyeket létrehozol, vagy amelyekhez csatlakozol",
+       "Az imajelöléseidet (időben vagy pótlás) és a napi jegyzeteidet",
+       "Az eszközödhöz rendelt véletlenszerű számot, amelyről felismerjük az eszközt",
+       "Csak akkor, ha Google-fiókkal jelentkezel be: a Google-tól kapott nevet, e-mail-címet és a profilkép címét"
+      ]
+     },
+     "Nem kérünk telefonszámot, jelszót vagy helyadatokat. Nem kötelező Google-fiókkal bejelentkezned, név megadásával is csatlakozhatsz. Az oldal sosem látja a Google-fiókod jelszavát. Az oldalon nincs reklám, és nem követjük a látogatók tevékenységét. Nem kell a valódi nevedet használnod."
+    ]
+   },
+   {
+    "h": "Ki láthatja az adataidat?",
+    "b": [
+     "A nevedet, a színedet és az összes imajelölésedet csak azok látják, akik veled egy csoportban vannak. Aki később csatlakozik, a korábbi napjaidat is láthatja. Ha csatlakozási kérelmet küldesz, a csoport létrehozója már a jóváhagyás előtt látja a megadott nevedet. Aki Google-fiókkal jelentkezik be, a csoport létrehozójának külön jóváhagyása nélkül is csatlakozhat.",
+     "A csoport tagjai nem látják sem a jegyzeteidet, sem a Google-fiókod e-mail-címét. Az oldalt üzemeltető AnberTech kezeli az adatbázist, ezért technikailag hozzáférhet a bejegyzésekhez, a jegyzetekhez és a Google-fiókkal bejelentkezők e-mail-címeihez. Az adatokat nem adjuk el, és nem használjuk reklámozásra.",
+     "Az imabejegyzések a vallásodról árulnak el információt. Csak olyan csoportokhoz csatlakozz, amelyek tagjaival szívesen megosztod ezeket."
+    ]
+   },
+   {
+    "h": "Hol tároljuk az adatokat?",
+    "b": [
+     "A bejegyzéseket a Supabase nevű szolgáltatás egyik frankfurti szervere tárolja, és a saját böngésződben is van róluk másolat. Az oldalt a GitHub Pages szolgálja ki. Mint minden weboldalnál, a kapcsolat adatait (például az IP-címedet) ez a két szolgáltatás a saját szabályzata szerint kezeli."
+    ]
+   },
+   {
+    "h": "Hogyan törölheted az adataidat?",
+    "b": [
+     "Ha a <strong>Profil → Adataim teljes törlése</strong> lehetőséget választod, a neved, az imajelöléseid, a jegyzeteid és a csoporttagságaid azonnal törlődnek a szerverről. Ha Google-fiókkal jelentkeztél be, az e-mail-címed is azonnal törlődik a szerverről. Ha senki más nem marad a csoportban, a csoport is törlődik.",
+     "A <strong>Kijelentkezés</strong> nem törli a bejegyzéseidet. A Google-fiókoddal vagy a személyes kódoddal visszatérhetsz hozzájuk.",
+     "A törölt bejegyzéseket nem lehet visszaállítani. Ha elvesztetted a telefonod, nincs összekapcsolva a Google-fiókod, és a személyes kódod sincs meg, írj az alábbi címre."
+    ]
+   }
+  ]
+ },
+ "rehber": [
+  {
+   "slug": "kozos-csaladi-imanaplo",
+   "ad": "Családi imanapló",
+   "title": "Családi imanapló: jelöljétek együtt a napi öt imát",
+   "desc": "Hozz létre csoportot családtagokkal vagy barátokkal, küldj egy linket, és jelöljétek együtt a napi öt imát. Ingyenes, app és jelszó nélkül.",
+   "lead": "Mindenki a saját telefonján jelöli az imáit, és a csoport együtt látja, hogy álltok aznap.",
+   "bolum": [
+    {
+     "h": "Hogyan kezdj hozzá?",
+     "b": [
+      {
+       "ol": [
+        "Add meg a neved és a csoport nevét, majd hozd létre a csoportot.",
+        "Küldd el a meghívólinket vagy a 8 karakteres meghívókódot a Csoport képernyőről.",
+        "Aki megnyitja a linket és Google-fiókkal jelentkezik be, azonnal csatlakozik. Aki inkább csak a nevét adja meg, akkor csatlakozik, ha jóváhagyod."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Mit lát a csoport?",
+     "b": [
+      "A Ma képernyőn egymás mellett látszik mindenki öt imája: időben, pótlás vagy még nincs jelölve. Alatta láthatod, hány imát végeztek el aznap a csoport tagjai.",
+      "Csak az egy csoportban lévők látják egymás imajelöléseit. Aki később csatlakozik, a korábbi napokat is láthatja. A napi jegyzetet a csoport sosem látja."
+     ]
+    },
+    {
+     "h": "Jó tudni",
+     "b": [
+      "Egy csoportban legfeljebb 50 tag lehet. Egyszerre több csoportban is lehetsz tag, például az egyikben a családoddal, a másikban a barátaiddal.",
+      "Nem kérünk telefonszámot vagy jelszót. Ha telefont váltasz, a Google-fiókoddal újra elérheted a bejegyzéseidet. Ha nem használsz Google-fiókot, a Profil képernyőn kérhető személyes kódoddal térhetsz vissza."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "potolt-imak-kovetese",
+   "ad": "Imapótlás követése",
+   "title": "Imapótlás: így követheted a pótolt imákat",
+   "desc": "Jelöld naponta a pótolt imákat, nézd meg őket külön színnel a naptárban, és kövesd a számukat. Ingyenes, app és jelszó nélkül.",
+   "lead": "Az időben elvégzett és a később pótolt imákat külön jelölheted.",
+   "bolum": [
+    {
+     "h": "Hogyan jelölj egy pótolt imát?",
+     "b": [
+      {
+       "ol": [
+        "A Ma képernyőn koppints az ima melletti <strong>Pótlás</strong> gombra.",
+        "Ha korábbi napot szeretnél jelölni, lépj vissza az előző napra, vagy válaszd ki a napot a Naptár képernyőn.",
+        "Ha véletlenül jelölted meg, koppints újra ugyanarra a gombra a jelölés törléséhez."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Hogyan számít bele az összesítésbe?",
+     "b": [
+      "Az Összesítés képernyő külön mutatja az időben elvégzett és a pótolt imákat. A pótlás nem számít bele az időben elvégzett imák arányába.",
+      "Ha mind az öt imát megjelölted, a nap teljes napnak számít, és folytatódik a sorozatod akkor is, ha néhány imát később pótoltál."
+     ]
+    },
+    {
+     "h": "Korábbi évekből elmaradt imák",
+     "b": [
+      "Ezen az oldalon napról napra rögzítheted az imáidat. Nincs olyan számláló, amely kiszámolja, hány ima maradt el az évek során, vagy levonja a pótlásokat az elmaradások összesített számából."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "havi-imanaptar-es-osszesites",
+   "ad": "Havi imatáblázat",
+   "title": "Havi imatáblázat: naptár és összesítés",
+   "desc": "Havi táblázat a napi öt imához: öt részre osztott gyűrű minden naphoz, heti összehasonlítás és havi összesítés. Ingyenes, böngészőben működik.",
+   "lead": "Papírtáblázat helyett havi naptár, amely az imák jelölésével fokozatosan megtelik.",
+   "bolum": [
+    {
+     "h": "Hogyan olvasd a naptárt?",
+     "b": [
+      "Minden napot egy öt részre osztott gyűrű mutat. Minden szelet egy imának felel meg. Ha mind az öt imát időben elvégezted, a gyűrű teljesen kitöltött. A pótlásnak külön színe van.",
+      "Koppints egy napra, hogy megnyisd az aznapi imákat. Pótolhatod a hiányzó jelöléseket, vagy javíthatod a meglévőket. A többi csoporttag naptárát is megnézheted, de nem módosíthatod."
+     ]
+    },
+    {
+     "h": "Mi látható az Összesítés képernyőn?",
+     "b": [
+      {
+       "ul": [
+        "Időszakok: Ez a hét, Ez a hónap, Hónap kiválasztása vagy Mind",
+        "Az időben elvégzett imák, a pótlások és a teljes napok száma",
+        "Az időben elvégzett imák aránya és a sorozatod",
+        "Heti összehasonlítás a csoporttal"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Melyik naptól indul a számolás?",
+     "b": [
+      "Az összesítést és a heteket a csoport kezdőnapjától számítjuk. Ezt a csoport létrehozója módosíthatja a Csoportbeállítások alatt."
+     ]
+    }
+   ]
+  }
+ ]
+}

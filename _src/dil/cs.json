@@ -1,0 +1,481 @@
+{
+ "ui": {
+  "altBaslik": "Společný přehled modliteb",
+  "ezanAnlam": "Pojďte k modlitbě",
+  "icerigeGec": "Přejít na obsah",
+  "vakit": {
+   "sabah": "Fadžr",
+   "ogle": "Zuhr",
+   "ikindi": "Asr",
+   "aksam": "Maghrib",
+   "yatsi": "Išá"
+  },
+  "vakitKisa": {
+   "sabah": "F",
+   "ogle": "Z",
+   "ikindi": "A",
+   "aksam": "M",
+   "yatsi": "I"
+  },
+  "durum": {
+   "v": "Modlitba vykonaná včas",
+   "k": "Modlitba vykonaná dodatečně (qadá)",
+   "bos": "Zatím neoznačeno"
+  },
+  "durumKisa": {
+   "v": "včas",
+   "k": "qadá",
+   "bos": "neoznačeno"
+  },
+  "sekme": {
+   "bugun": "Dnes",
+   "takvim": "Kalendář",
+   "ozet": "Přehled",
+   "grup": "Skupina",
+   "profil": "Profil"
+  },
+  "sekmeler": "Sekce",
+  "karsilamaAciklama": "Zapisuj si pět denních modliteb společně s rodinou a přáteli. Bez hesla.",
+  "adin": "Tvé jméno",
+  "grupKur": "Nová skupina",
+  "kodumVar": "Mám kód",
+  "kodun": "Tvůj kód",
+  "kodIpucu": {
+   "bos": "Zvací kód (8 znaků) ti pošle člověk, který tě zve do skupiny. Osobní kód (16 znaků) získáš na kartě Profil a otevřeš si s ním tady své záznamy.",
+   "davet": "Zvací kód má 8 znaků. Přidej i své jméno a žádost pošleme osobě, která skupinu založila.",
+   "eksik": "Osobní kód má 16 znaků. Pokračuj v zadávání.",
+   "kisisel": "Tohle je tvůj osobní kód. Jméno zadávat nemusíš, tvé záznamy se znovu zobrazí."
+  },
+  "kodEksik": "Kód není úplný. Zvací kód má 8 znaků, osobní kód má 16.",
+  "baskaKod": "Zadat jiný kód",
+  "davetleDevam": "Pokračovat s pozvánkou",
+  "istekGonder": "Požádat o připojení",
+  "devamEt": "Pokračovat",
+  "grupAdi": "Název skupiny",
+  "davetKodu": "Zvací kód",
+  "davetKoduAlan": "Zvací kód o 8 znacích",
+  "basla": "Založit skupinu a začít",
+  "katil": "Připojit se ke skupině",
+  "ornekGez": "Prohlédnout si ukázkovou skupinu",
+  "ornekAciklama": "Vyzkoušej si všechno ve skupině s vymyšlenými lidmi.",
+  "adGerekli": "Nejdřív prosím zadej své jméno.",
+  "grupAdiGerekli": "Zadej prosím název skupiny.",
+  "kodGerekli": "Zadej prosím kód.",
+  "misafir": "Host",
+  "tekrarHosgeldin": "Vítej zpátky! Po odhlášení na tomto telefonu stačí zadat osobní kód a můžeš pokračovat ve svých záznamech.",
+  "hataKodu": {
+   "kod-bulunamadi": "Skupinu s tímto kódem se nepodařilo najít. Zkontroluj prosím kód.",
+   "kurtarma-bulunamadi": "Tento osobní kód se nepodařilo najít. Pokud už máš nový kód, starý přestal platit.",
+   "kod-gerekli": "Zadej prosím kód.",
+   "istek-yok": "Tato žádost už neplatí.",
+   "istek-siniri": "Teď čeká na vyřízení příliš mnoho žádostí. Zkus to později.",
+   "birlesemez": "V tomto prohlížeči už je samostatná skupina nebo soukromá poznámka, takže ho nelze propojit. Můžeš ho přidat jako novou osobu.",
+   "cok-deneme": "Příliš mnoho pokusů. Zkus to prosím znovu za hodinu.",
+   "grup-dolu": "Skupina je plná (nejvýše 50 lidí).",
+   "grup-siniri": "Můžeš být nejvýše ve 20 skupinách.",
+   "yetki-yok": "Tohle může udělat jen osoba, která skupinu založila.",
+   "zaten-acik": "Na tomto zařízení už je otevřený záznam. Obnov stránku.",
+   "tarih-gecersiz": "Toto datum nelze vybrat.",
+   "kurtarma-gerekli": "Před odhlášením si vyžádej osobní kód.",
+   "baglanti-yok": "Připojení se nezdařilo. Zkontroluj prosím připojení k internetu a zkus to znovu.",
+   "google-olmadi": "Přihlášení pomocí účtu Google se nezdařilo. Zkus to prosím znovu.",
+   "google-dolu": "Tento účet Google je propojený s jiným záznamem. Na druhý záznam přejdeš tak, že tady zvolíš „Odhlásit se“ a pak klepneš na „Pokračovat s účtem Google“."
+  },
+  "acilmadi": "Tvé záznamy se teď nepodařilo načíst. Zkontroluj připojení k internetu a zkus to znovu.",
+  "tekrarDene": "Zkusit znovu",
+  "katildin": "Teď jsi ve skupině „{grup}“",
+  "davetGrubu": "Máš pozvánku do skupiny „{grup}“",
+  "davetGeldi": "Zadej své jméno. Do skupiny se připojíš, jakmile žádost schválí osoba, která skupinu založila. Pokud se připojuješ znovu, použij stejné jméno.",
+  "istekGitti": "Tvou žádost jsme poslali osobě, která skupinu založila",
+  "istekSatir": {
+   "few": "Na tvou odpověď čekají {n} žádosti o připojení",
+   "one": "Na tvou odpověď čeká {n} žádost o připojení",
+   "other": "Na tvou odpověď čeká {n} žádostí o připojení"
+  },
+  "bekliyorSatir": "Čeká se na schválení vstupu do skupiny „{grup}“",
+  "bekliyorBaslik": "Čeká se na schválení",
+  "bekliyorAciklama": "Tvou žádost o připojení ke skupině „{grup}“ jsme poslali osobě, která skupinu založila. Po schválení se tady skupina otevře. Mezitím si můžeš dál označovat modlitby.",
+  "istekGeri": "Stáhnout žádost",
+  "istekBaslik": "{ad} se chce připojit",
+  "istekKabul": "Přidat novou osobu",
+  "istekZaten": "Už je ve skupině",
+  "istekRed": "Zamítnout",
+  "istekRedSoru": "Zamítnout žádost pod jménem „{ad}“?",
+  "istekRedOldu": "Žádost zamítnuta",
+  "istekEklendi": "{ad} je teď ve skupině",
+  "benzerVar": "Jméno „{ad}“ už ve skupině je. Možná jde o stejnou osobu, která používá jiný prohlížeč.",
+  "hangisi": "O koho ze skupiny jde? Nový prohlížeč propojíme se stávajícím záznamem, takže ve skupině nebude nikdo dvakrát.",
+  "hedefBekliyor": "K propojení dojde, jakmile ho {ad} schválí na zařízení, které už používá.",
+  "hedefRed": "Vybraná osoba zvolila „To nejsem já“.",
+  "benimSoru": "Je to tvůj prohlížeč?",
+  "benimAciklama": "Kdokoli ho používá, uvidí tvé záznamy i soukromé poznámky a může označovat modlitby tvým jménem.",
+  "sahipSatir": "Nový prohlížeč žádá o propojení s tvým záznamem",
+  "sahipBaslik": "Jsi to ty?",
+  "sahipAciklama": "Z nového telefonu nebo prohlížeče se někdo chce připojit ke skupině „{grup}“ pod jménem „{ad}“. Pokud to nejsi ty, zvol „To nejsem já“. Po schválení budou v novém telefonu nebo prohlížeči vidět tvé záznamy i soukromé poznámky.",
+  "sahipEvet": "Ano, jsem to já",
+  "sahipHayir": "To nejsem já",
+  "sahipRed": "Dobře, k propojení nedošlo",
+  "baglandi": "Nový prohlížeč je propojený s tvým záznamem",
+  "kisiselKodBurada": "Tohle je tvůj osobní kód. Sem zadej zvací kód o 8 znacích.",
+  "bugun": "Dnes",
+  "dun": "Včera",
+  "oncekiGun": "Předchozí den",
+  "sonrakiGun": "Další den",
+  "bugunDon": "Zpět na dnešek",
+  "vakitSayisiOku": {
+   "few": "Označeny {n} modlitby z pěti",
+   "one": "Označena {n} modlitba z pěti",
+   "other": "Označeno {n} modliteb z pěti"
+  },
+  "gununVakitleri": "Modlitby na tento den",
+  "kaza": "Qadá",
+  "kazaIsaretle": "{vakit} – označit jako qadá",
+  "kazaKaldir": "{vakit} – zrušit označení qadá",
+  "vakitIsaretle": "{vakit} – označit jako vykonanou včas",
+  "vakitKaldir": "{vakit} – zrušit označení",
+  "isaretlendi": "{vakit} – označeno",
+  "kazaIsaretlendi": "{vakit} – označeno jako qadá",
+  "isaretKalkti": "{vakit} – označení zrušeno",
+  "besTamam": "Všech pět modliteb máš splněno. Kéž je Alláh přijme.",
+  "kaydedilemedi": "Uložení se nezdařilo. Zkus to prosím za chvíli znovu.",
+  "serim": "Moje série",
+  "seriVar": {
+   "few": "{n} dny v řadě",
+   "one": "{n} den v řadě",
+   "other": "{n} dní v řadě"
+  },
+  "buHafta": "Tento týden",
+  "enUzunSeri": "Nejdelší série",
+  "grupBugun": "Skupina dnes",
+  "grupOGun": "Skupina v tento den",
+  "birlikte": {
+   "few": "Dohromady máte za sebou {n} modlitby.",
+   "one": "Dohromady máte za sebou {n} modlitbu.",
+   "other": "Dohromady máte za sebou {n} modliteb."
+  },
+  "birlikteBos": "Dnes můžeš ve skupině jako první označit modlitbu.",
+  "sen": "ty",
+  "yalnizsin": "Zatím tu kromě tebe nikdo není. Sdílej odkaz s pozvánkou a ostatní se tu objeví.",
+  "grupYok": "Zatím nejsi v žádné skupině. Založ si vlastní nebo se připoj pomocí zvacího kódu.",
+  "davetEt": "Pozvat",
+  "grubaGit": "Na kartu Skupina",
+  "not": "Poznámka ke dni",
+  "notAciklama": "Ostatní ve skupině ji neuvidí.",
+  "notOrnek": "Krátká poznámka…",
+  "kaydedildi": "Uloženo",
+  "takvim": "Kalendář",
+  "kiminTakvimi": "Čí kalendář",
+  "ben": "Já",
+  "oncekiAy": "Předchozí měsíc",
+  "sonrakiAy": "Další měsíc",
+  "ay": "Měsíc",
+  "yil": "Rok",
+  "gunOku": {
+   "few": "{tarih} – {n} modlitby",
+   "one": "{tarih} – {n} modlitba",
+   "other": "{tarih} – {n} modliteb"
+  },
+  "gunOkuKaza": "{tarih} – modlitby celkem {n}, z toho qadá {k}",
+  "gunGelecek": "{tarih} – tento den ještě nenastal",
+  "aySonucu": "{ay} · modlitby celkem {toplam} · splněné dny {tam}",
+  "saltOkunur": "{ad} – kalendář jen k prohlížení.",
+  "gunSecIpucu": "Klepni na den a označ modlitby nebo oprav jejich označení.",
+  "gunuAc": "Otevřít den",
+  "gunSecIpucuDiger": "Klepnutím na den zobrazíš podrobnosti.",
+  "aciklamaVakit": "Každá část je jedna modlitba",
+  "aciklamaKaza": "Qadá",
+  "aciklamaTam": "Všech pět včas",
+  "kapat": "Zavřít",
+  "ozet": "Přehled",
+  "aralik": "Období",
+  "aralikHafta": "Tento týden",
+  "aralikAy": "Tento měsíc",
+  "aralikAySec": "Vybrat měsíc",
+  "aralikTumu": "Celé období",
+  "aralikBos": "Za toto období zatím nejsou zaznamenané žádné dny.",
+  "gunSayisi": {
+   "few": "{n} dny",
+   "one": "{n} den",
+   "other": "{n} dní"
+  },
+  "vaktinde": "Včas",
+  "kazaEdilen": "Qadá",
+  "tamGun": "Splněné dny",
+  "basari": "Modlitby vykonané včas",
+  "seri": "Série",
+  "haftalik": "Týdenní srovnání",
+  "haftalikAciklama": "Nejvýše 35 modliteb za týden. Týdny se počítají od data začátku skupiny.",
+  "haftaNo": "Týden {n}",
+  "haftaDevam": "probíhá",
+  "cubukOku": "{ad}, {hafta} – {n} z 35 modliteb",
+  "tabloGor": "Zobrazit jako tabulku",
+  "hafta": "Týden",
+  "grup": "Skupina",
+  "davet": "Pozvat",
+  "davetAciklama": "Tady můžeš pozvat ostatní do skupiny. Kdo se přihlásí pomocí účtu Google, připojí se hned. Kdo jen zadá své jméno, připojí se, jakmile žádost schválí osoba, která skupinu založila.",
+  "linkKopyala": "Kopírovat odkaz",
+  "koduKopyala": "Kopírovat kód",
+  "paylas": "Sdílet",
+  "kopyalandi": "Zkopírováno",
+  "kopyalanamadi": "Kopírování se nezdařilo. Kód můžeš zadat ručně – {kod}",
+  "paylasMetni": "Přidej se ke skupině „{grup}“ a pojďme si společně zapisovat modlitby.",
+  "uyeler": "Členové",
+  "uyeSayisi": {
+   "few": "{n} lidé",
+   "one": "{n} člověk",
+   "other": "{n} lidí"
+  },
+  "gruplarim": "Moje skupiny",
+  "seciliGrup": "Právě otevřená skupina",
+  "yeniGrup": "Založit novou skupinu",
+  "kodlaKatil": "Připojit se pomocí kódu",
+  "olustur": "Vytvořit",
+  "vazgec": "Zrušit",
+  "grupsuz": "Zatím bez skupiny",
+  "kaydet": "Uložit",
+  "cikisYap": "Odhlásit se",
+  "cikisSoru": "Odhlásit se?",
+  "cikisAciklama": "Tvé záznamy zůstanou uložené. K návratu budeš potřebovat osobní kód. Pokud ho nemáš po ruce, zruš odhlášení a vyžádej si nový.",
+  "cikisKodSoru": "Nejdřív si vyžádej osobní kód",
+  "cikisKodAciklama": "Heslo tu není, takže po odhlášení se ke svým záznamům dostaneš jedině s tímto kódem. Ulož si ho a pak znovu klepni na „Odhlásit se“.",
+  "rengin": "Tvá barva",
+  "renkler": [
+   "Modrá",
+   "Oranžová",
+   "Tyrkysová",
+   "Žlutá",
+   "Růžová",
+   "Zelená",
+   "Fialová",
+   "Červená"
+  ],
+  "adKaydedildi": "Tvé jméno je aktualizované",
+  "gorunum": "Vzhled",
+  "tema": {
+   "sistem": "Podle systému",
+   "acik": "Světlý",
+   "koyu": "Tmavý"
+  },
+  "grupAyar": "Nastavení skupiny",
+  "baslangic": "Datum začátku",
+  "baslangicKurucu": "Toto datum může změnit jen osoba, která skupinu založila.",
+  "baslangicAciklama": "Od tohoto dne se počítají údaje v přehledu i jednotlivé týdny.",
+  "ayril": "Opustit skupinu",
+  "ayrilSoru": "Chceš opustit skupinu „{grup}“?",
+  "ayrilAciklama": "Označení tvých modliteb ti zůstanou. Pomocí zvacího kódu se můžeš znovu připojit.",
+  "ayrildin": "Už nejsi ve skupině",
+  "evetAyril": "Ano, odejít",
+  "ornekBilgi": "Jsi v ukázkové skupině. Lidé i označení modliteb jsou tu vymyšlení.",
+  "ornekKapat": "Zavřít ukázku a začít znovu",
+  "ornekKapatSoru": "Zavřít ukázku?",
+  "ornekKapatAciklama": "Ukázková data se z tohoto zařízení smažou a vrátíš se na úvodní obrazovku.",
+  "evetKapat": "Ano, zavřít",
+  "katilinca": "Všichni ve skupině uvidí všechny tvé záznamy o modlitbách, včetně těch z minulých dnů.",
+  "kodHatirlat": "Když změníš telefon nebo se smažou data prohlížeče, pomocí osobního kódu se ke svým záznamům vrátíš.",
+  "kodSonra": "Skrýt",
+  "cihazNotu": "Tvé modlitby vidí jen lidé ve tvých skupinách.",
+  "cikar": "Odebrat",
+  "cikarOku": "Odebrat ze skupiny osobu se jménem „{ad}“",
+  "cikarSoru": "Odebrat ze skupiny osobu se jménem „{ad}“?",
+  "cikarAciklama": "Odkaz s pozvánkou zůstane stejný. Odteď bude každý, kdo přijde přes odkaz, čekat na tvé schválení, i když se přihlásí pomocí účtu Google.",
+  "evetCikar": "Ano, odebrat",
+  "cikarildi": "{ad} už není ve skupině",
+  "telefon": "Tvůj osobní kód",
+  "telefonAciklama": "Každý má svůj vlastní osobní kód. Když změníš telefon nebo chceš použít jiné zařízení, zadej tento kód na úvodní obrazovce a vrátíš se ke svým záznamům. Kód neslouží k pozvání do skupiny. K tomu pošli odkaz s pozvánkou z karty Skupina. Kdokoli zná tvůj kód, může se přihlásit tvým jménem, proto ho nikomu nesděluj.",
+  "telefonVar": "Osobní kód už máš. Pokud si vyžádáš nový, starý přestane platit.",
+  "kodAl": "Získat osobní kód",
+  "koduAl": "Získat kód",
+  "kodYenile": "Získat nový kód",
+  "kodYenileSoru": "Získat nový osobní kód?",
+  "kodSakla": "Tento kód už se znovu nezobrazí. Zkopíruj si ho teď a ulož na bezpečné místo.",
+  "hesapSil": "Smazat celý můj záznam",
+  "hesapSilSoru": "Smazat celý tvůj záznam?",
+  "hesapSilAciklama": "Tvé jméno, modlitby i poznámky se ze serveru trvale smažou. Tento krok nelze vrátit zpět.",
+  "evetSil": "Ano, smazat",
+  "kazaHarf": "Q",
+  "gunBirim": {
+   "few": "dny",
+   "one": "den",
+   "other": "dní"
+  },
+  "ornekGrup": "Ukázková rodina",
+  "dil": "Jazyk",
+  "gizlilikAd": "Soukromí",
+  "googleDevam": "Pokračovat s účtem Google",
+  "googleIpucu": "Ostatní ve skupině tvůj e-mail neuvidí. Své jméno můžeš později změnit.",
+  "googlesiz": "Pokračovat bez Googlu",
+  "googlesizDavet": "Připojit se jen zadáním jména",
+  "yaDa": "nebo",
+  "googleHesap": "Tvůj účet Google",
+  "googleBagla": "Až účet propojíš, stačí na jiném telefonu nebo v jiném prohlížeči klepnout na „Pokračovat s účtem Google“ a otevře se tvůj záznam.",
+  "googleBaglaDugme": "Propojit můj účet Google",
+  "googleBagli": "Účet je propojený. Na jiném telefonu nebo v jiném prohlížeči klepni na „Pokračovat s účtem Google“ a otevře se tvůj záznam.",
+  "googleBaglandi": "Tvůj účet Google je propojený",
+  "googleHatirlat": "Propoj svůj účet Google, ať o svůj záznam nepřijdeš, když změníš telefon nebo prohlížeč.",
+  "davetGeldiGoogle": "Vyber svůj účet Google a připojíš se ke skupině.",
+  "cikisGoogle": "Tvé záznamy zůstanou uložené. Zpátky se dostaneš klepnutím na „Pokračovat s účtem Google“."
+ },
+ "sayfa": {
+  "title": "Přehled modliteb pro rodinu a přátele",
+  "desc": "Pozvi rodinu a přátele jedním odkazem a společně si označujte pět denních modliteb. Evidence qadá, měsíční kalendář a přehled. Zdarma, bez aplikace a hesla.",
+  "js": "Aby tato stránka fungovala, musíš mít v prohlížeči zapnutý JavaScript.",
+  "don": "Zpět na NamazTogether",
+  "ac": "Otevřít NamazTogether",
+  "diger": "Další návody",
+  "iletisim": "Kontakt"
+ },
+ "kart": {
+  "tag": "Zapisujte si modlitby společně",
+  "open": "Založ si skupinu"
+ },
+ "gizlilik": {
+  "h1": "Soukromí",
+  "desc": "Jaké údaje NamazTogether ukládá, kdo je může vidět a jak je smazat.",
+  "tarih": "Naposledy aktualizováno 15. prosince 2026",
+  "bolum": [
+   {
+    "h": "Co se ukládá?",
+    "b": [
+     {
+      "ul": [
+       "Jméno, které zadáš, a barva, kterou si vybereš",
+       "Skupiny, které založíš nebo ke kterým se připojíš",
+       "Označení tvých modliteb (včas nebo qadá) a poznámky k jednotlivým dnům",
+       "Náhodné číslo přidělené tvému zařízení, podle kterého ho lze rozpoznat",
+       "Jen pokud se přihlásíš pomocí účtu Google: jméno, e-mailová adresa a adresa profilové fotky, které Google pošle"
+      ]
+     },
+     "Telefonní číslo, heslo ani polohu po tobě nechceme. Přihlášení pomocí účtu Google je volitelné. Připojit se můžeš i zadáním jména. Tato stránka tvé heslo k účtu Google nikdy neuvidí. Na stránce nejsou reklamy a návštěvníky nesledujeme. Nemusíš používat své skutečné jméno."
+    ]
+   },
+   {
+    "h": "Kdo může tyto údaje vidět?",
+    "b": [
+     "Tvé jméno, barvu a všechna označení modliteb vidí jen lidé, kteří jsou s tebou ve stejné skupině. Kdo se připojí později, uvidí i tvé záznamy z minulých dnů. Když požádáš o připojení ke skupině, osoba, která skupinu založila, uvidí zadané jméno ještě před schválením žádosti. Kdo se přihlásí pomocí účtu Google, může se ke skupině připojit, aniž by jeho připojení musela zvlášť schválit osoba, která skupinu založila.",
+     "Ostatní ve skupině nevidí tvé poznámky ani e-mailovou adresu tvého účtu Google. AnberTech provozuje stránku a spravuje databázi, a proto má z technického hlediska přístup k záznamům, poznámkám a e-mailovým adresám lidí, kteří se přihlásí pomocí účtu Google. Údaje neprodáváme ani nepoužíváme k reklamě.",
+     "Záznamy o modlitbách jsou údaje o tvém náboženském životě. Připojuj se jen ke skupinám s lidmi, se kterými je chceš sdílet."
+    ]
+   },
+   {
+    "h": "Kde se údaje ukládají?",
+    "b": [
+     "Záznamy se ukládají na serveru služby Supabase ve Frankfurtu. Kopii máš i ve svém prohlížeči. Stránku poskytuje služba GitHub Pages. Stejně jako u jiných webových stránek zpracovávají obě služby údaje o připojení (například tvou IP adresu) podle vlastních pravidel."
+    ]
+   },
+   {
+    "h": "Jak své údaje smažu?",
+    "b": [
+     "Když zvolíš <strong>Profil → Smazat celý můj záznam</strong>, ze serveru se ihned smažou tvé jméno, modlitby, poznámky i členství ve skupinách a v případě přihlášení pomocí účtu Google také tvá e-mailová adresa. Pokud ve skupině nikdo další nezůstane, smaže se i skupina.",
+     "Volbou <strong>Odhlásit se</strong> své záznamy nesmažeš. Můžeš se k nim vrátit pomocí svého účtu Google nebo osobního kódu.",
+     "Smazané záznamy nelze obnovit. Pokud se ti ztratil telefon, účet Google nemáš propojený a nemáš ani osobní kód, napiš na níže uvedenou adresu."
+    ]
+   }
+  ]
+ },
+ "rehber": [
+  {
+   "slug": "rodinny-prehled-modliteb",
+   "ad": "Rodinný přehled modliteb",
+   "title": "Jak si v rodině společně zapisovat pět denních modliteb",
+   "desc": "Založ skupinu pro rodinu nebo přátele, pošli jeden odkaz a společně si zapisujte pět denních modliteb. Zdarma, bez aplikace a hesla.",
+   "lead": "Každý si na svém telefonu označuje vlastní modlitby a celá skupina vidí, jak den probíhá.",
+   "bolum": [
+    {
+     "h": "Jak začít?",
+     "b": [
+      {
+       "ol": [
+        "Zadej své jméno a název skupiny a založ skupinu.",
+        "Z karty Skupina pošli odkaz s pozvánkou nebo zvací kód o 8 znacích.",
+        "Kdo otevře odkaz a přihlásí se pomocí účtu Google, připojí se hned. Kdo se tak přihlásit nechce, zadá své jméno a připojí se, jakmile žádost schválíš."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Co vidí ostatní ve skupině?",
+     "b": [
+      "Na kartě Dnes vidíš vedle sebe všech pět modliteb každého ve skupině. U každé poznáš, jestli je označená jako včas, jako qadá, nebo zatím nemá označení. Pod nimi vidíš, kolik modliteb má skupina za daný den dohromady za sebou.",
+      "Navzájem se vidí jen lidé ze stejné skupiny. Kdo se připojí později, uvidí i předchozí dny. Poznámka ke dni se ostatním ve skupině nikdy nezobrazí."
+     ]
+    },
+    {
+     "h": "Co je dobré vědět",
+     "b": [
+      "Ve skupině může být až 50 lidí. Můžeš být v několika skupinách současně, třeba v jedné s rodinou a v druhé s přáteli.",
+      "Telefonní číslo ani heslo po tobě nechceme. Když změníš telefon, ke svému záznamu se vrátíš pomocí účtu Google. Pokud Google nepoužíváš, použij osobní kód z karty Profil."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "prehled-nahrazenych-modliteb",
+   "ad": "Přehled modliteb qadá",
+   "title": "Přehled modliteb qadá – které zmeškané modlitby už máš nahrazené?",
+   "desc": "Zapisuj si den po dni nahrazené modlitby, prohlížej si je v kalendáři v jiné barvě a sleduj celkový počet qadá. Zdarma, bez aplikace a hesla.",
+   "lead": "Zmeškané modlitby, které si později nahradíš (qadá), se označují zvlášť od modliteb vykonaných včas.",
+   "bolum": [
+    {
+     "h": "Jak označit modlitbu jako qadá?",
+     "b": [
+      {
+       "ol": [
+        "Na kartě Dnes klepni vedle modlitby na tlačítko <strong>Qadá</strong>.",
+        "Pokud jde o dřívější den, přejdi na předchozí den nebo vyber příslušný den na kartě Kalendář.",
+        "Pokud je označení omylem, dalším klepnutím na stejné tlačítko ho zrušíš."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Jak se qadá počítá v přehledu?",
+     "b": [
+      "Na kartě Přehled jsou modlitby vykonané včas a modlitby qadá uvedené zvlášť. Qadá se nezapočítává do podílu modliteb vykonaných včas.",
+      "Když máš označených všech pět modliteb, den se počítá jako splněný a tvá série pokračuje, i když jsou některé modlitby označené jako qadá."
+     ]
+    },
+    {
+     "h": "Zmeškané modlitby z minulých let",
+     "b": [
+      "Na této stránce si zapisuješ modlitby po jednotlivých dnech. Není tu počítadlo, které by vypočítalo počet zmeškaných modliteb za celé roky nebo je průběžně odečítalo z celkového počtu."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "mesicni-kalendar-modliteb",
+   "ad": "Měsíční přehled modliteb",
+   "title": "Měsíční přehled modliteb – Kalendář a Přehled",
+   "desc": "Měsíční přehled pěti denních modliteb. Každý den má kroužek s pěti částmi. Nechybí týdenní srovnání a měsíční souhrn. Zdarma, přímo v prohlížeči.",
+   "lead": "Místo papírové tabulky máš měsíční kalendář, který se postupně vyplňuje, jak si označuješ modlitby.",
+   "bolum": [
+    {
+     "h": "Jak se vyznat v kalendáři?",
+     "b": [
+      "Každý den představuje kroužek rozdělený na pět částí, po jedné pro každou modlitbu. Když je všech pět modliteb vykonaných včas, celý kroužek je vyplněný. Qadá má vlastní barvu.",
+      "Klepnutím na den otevřeš jeho modlitby a můžeš doplnit chybějící označení nebo opravit chybu. Můžeš si prohlížet i kalendáře ostatních ve skupině, ale nemůžeš je měnit."
+     ]
+    },
+    {
+     "h": "Co najdu na kartě Přehled?",
+     "b": [
+      {
+       "ul": [
+        "Údaje za tento týden, tento měsíc, vybraný měsíc nebo celé období",
+        "Celkový počet modliteb vykonaných včas, modliteb qadá a splněných dnů",
+        "Podíl modliteb vykonaných včas a délku série",
+        "Týdenní srovnání s ostatními ve skupině"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Od kdy se údaje počítají?",
+     "b": [
+      "Údaje v přehledu i jednotlivé týdny se počítají od data začátku skupiny. Osoba, která skupinu založila, může toto datum změnit v nastavení skupiny."
+     ]
+    }
+   ]
+  }
+ ]
+}

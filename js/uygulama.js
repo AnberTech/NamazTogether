@@ -4,7 +4,7 @@
 import { veri } from './veri/index.js';
 import { gunStr, gunAyir, gunToplami, gecerliGun } from './hesap.js';
 import { t } from './metin.js';
-import { h, ikon, temizle } from './dom.js';
+import { h, ikon, gorsel, temizle } from './dom.js';
 import { karsilamaEkrani } from './ekran/karsilama.js';
 import { bugunEkrani } from './ekran/bugun.js';
 import { takvimEkrani } from './ekran/takvim.js';
@@ -331,7 +331,7 @@ function kabukKur() {
     h('button', { type: 'button', class: 'atla', text: t('icerigeGec'), onClick: () => ana.focus() }),
     h('nav', { class: 'sekme', 'aria-label': t('sekmeler') },
       h('div', { class: 'sekme-marka', 'aria-hidden': 'true' },
-        h('img', { src: 'simge/simge.svg', alt: '', width: 40, height: 40 }),
+        h('img', { src: gorsel('simge.svg'), alt: '', width: 40, height: 40 }),
         h('div', null, h('strong', { text: t('uygulama') }), h('span', { text: t('altBaslik') })),
       ),
       sekmeler,

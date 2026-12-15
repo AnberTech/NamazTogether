@@ -1,0 +1,473 @@
+{
+ "ui": {
+  "altBaslik": "Seguimiento de oraciones en grupo",
+  "ezanAnlam": "Vengan a la oración",
+  "icerigeGec": "Ir al contenido",
+  "vakit": {
+   "sabah": "Fajr",
+   "ogle": "Dhuhr",
+   "ikindi": "Asr",
+   "aksam": "Maghrib",
+   "yatsi": "Isha"
+  },
+  "vakitKisa": {
+   "sabah": "F",
+   "ogle": "D",
+   "ikindi": "A",
+   "aksam": "M",
+   "yatsi": "I"
+  },
+  "durum": {
+   "v": "Hecha a tiempo",
+   "k": "Recuperada (qada)",
+   "bos": "Sin marcar todavía"
+  },
+  "durumKisa": {
+   "v": "a tiempo",
+   "k": "qada",
+   "bos": "sin marcar"
+  },
+  "sekme": {
+   "bugun": "Hoy",
+   "takvim": "Calendario",
+   "ozet": "Resumen",
+   "grup": "Grupo",
+   "profil": "Perfil"
+  },
+  "sekmeler": "Secciones",
+  "karsilamaAciklama": "Lleva el registro de las cinco oraciones diarias con tu familia y amistades. No necesitas contraseña.",
+  "adin": "Tu nombre",
+  "grupKur": "Nuevo grupo",
+  "kodumVar": "Tengo un código",
+  "kodun": "Tu código",
+  "kodIpucu": {
+   "bos": "Código de invitación (8 caracteres): te lo envía quien te invita a un grupo. Código personal (16 caracteres): lo obtienes en tu pantalla Perfil y abre tus registros aquí.",
+   "davet": "Un código de invitación tiene 8 caracteres. Escribe también tu nombre y tu solicitud llegará a quien creó el grupo.",
+   "eksik": "Un código personal tiene 16 caracteres. Sigue escribiendo.",
+   "kisisel": "Este es tu código personal. No hace falta escribir tu nombre; tus registros volverán."
+  },
+  "kodEksik": "El código está incompleto. Un código de invitación tiene 8 caracteres y un código personal tiene 16.",
+  "baskaKod": "Usar otro código",
+  "davetleDevam": "Seguir con la invitación",
+  "istekGonder": "Enviar solicitud para unirme",
+  "devamEt": "Continuar",
+  "grupAdi": "Nombre del grupo",
+  "davetKodu": "Código de invitación",
+  "davetKoduAlan": "Código de invitación de 8 caracteres",
+  "basla": "Crear el grupo y empezar",
+  "katil": "Unirme al grupo",
+  "ornekGez": "Explorar un grupo de ejemplo",
+  "ornekAciklama": "Prueba todo en un grupo con personas ficticias.",
+  "adGerekli": "Escribe tu nombre primero, por favor.",
+  "grupAdiGerekli": "Ponle un nombre al grupo, por favor.",
+  "kodGerekli": "Escribe el código, por favor.",
+  "misafir": "Visita",
+  "tekrarHosgeldin": "¡Qué gusto verte de nuevo! Cerraste sesión en este celular. Ingresa tu código personal para seguir donde te quedaste.",
+  "hataKodu": {
+   "kod-bulunamadi": "No se encontró ningún grupo con este código. Revísalo, por favor.",
+   "kurtarma-bulunamadi": "No se encontró este código personal. Si generaste uno nuevo, el anterior ya no sirve.",
+   "kod-gerekli": "Escribe el código, por favor.",
+   "istek-yok": "Esta solicitud ya no es válida.",
+   "istek-siniri": "Hay demasiadas solicitudes pendientes en este momento. Intenta más tarde.",
+   "birlesemez": "Este navegador ya tiene otro grupo o una nota privada, así que no se puede vincular. Puedes agregarlo como persona nueva.",
+   "cok-deneme": "Demasiados intentos. Vuelve a intentarlo en una hora, por favor.",
+   "grup-dolu": "Este grupo está lleno (máximo 50 personas).",
+   "grup-siniri": "Puedes estar en un máximo de 20 grupos.",
+   "yetki-yok": "Solo quien creó el grupo puede hacer esto.",
+   "zaten-acik": "Ya hay un registro abierto en este dispositivo. Recarga la página.",
+   "tarih-gecersiz": "No se puede elegir esta fecha.",
+   "kurtarma-gerekli": "Obtén tu código personal antes de cerrar sesión.",
+   "baglanti-yok": "No se pudo conectar. Revisa tu internet e intenta de nuevo.",
+   "google-olmadi": "No se pudo iniciar sesión con Google. ¿Puedes intentarlo de nuevo?",
+   "google-dolu": "Esta cuenta de Google está vinculada a otro registro. Para cambiar a ese registro, cierra sesión aquí y toca “Continuar con Google”."
+  },
+  "acilmadi": "No se pudieron cargar tus registros en este momento. Revisa tu internet e intenta de nuevo.",
+  "tekrarDene": "Intentar de nuevo",
+  "katildin": "Te uniste a “{grup}”",
+  "davetGrubu": "Te invitaron a “{grup}”",
+  "davetGeldi": "Escribe tu nombre; entrarás en cuanto quien creó el grupo apruebe tu solicitud. Si ya habías entrado antes, usa el mismo nombre.",
+  "istekGitti": "Tu solicitud se envió a quien creó el grupo",
+  "istekSatir": {
+   "one": "{n} solicitud para unirse espera tu respuesta",
+   "other": "{n} solicitudes para unirse esperan tu respuesta"
+  },
+  "bekliyorSatir": "Esperando aprobación para unirte a “{grup}”",
+  "bekliyorBaslik": "Esperando aprobación",
+  "bekliyorAciklama": "Tu solicitud para unirte a “{grup}” se envió a quien creó el grupo. En cuanto la apruebe, el grupo se abrirá aquí; mientras tanto puedes seguir marcando tus oraciones.",
+  "istekGeri": "Retirar solicitud",
+  "istekBaslik": "{ad} quiere unirse",
+  "istekKabul": "Persona nueva, agregar",
+  "istekZaten": "Ya está en el grupo",
+  "istekRed": "Rechazar",
+  "istekRedSoru": "¿Rechazar la solicitud de {ad}?",
+  "istekRedOldu": "Solicitud rechazada",
+  "istekEklendi": "Se agregó a {ad} al grupo",
+  "benzerVar": "“{ad}” ya está en el grupo. Puede ser la misma persona desde otro navegador.",
+  "hangisi": "¿Qué integrante es? El navegador nuevo se vinculará a su registro para no crear otra persona.",
+  "hedefBekliyor": "Se vinculará cuando {ad} apruebe desde un dispositivo que ya usa.",
+  "hedefRed": "La persona que elegiste dijo “No soy yo”.",
+  "benimSoru": "¿Este navegador es tuyo?",
+  "benimAciklama": "Quien lo use podrá ver tus registros y notas privadas, y marcar oraciones como si fueras tú.",
+  "sahipSatir": "Un navegador nuevo quiere vincularse a tu registro",
+  "sahipBaslik": "¿Eres tú?",
+  "sahipAciklama": "Un celular o navegador nuevo quiere entrar a “{grup}” con el nombre “{ad}”. Si no fuiste tú, elige “No soy yo”; si apruebas, podrá ver tus registros y notas privadas.",
+  "sahipEvet": "Sí, soy yo",
+  "sahipHayir": "No soy yo",
+  "sahipRed": "Listo, no se vinculó",
+  "baglandi": "El navegador nuevo quedó vinculado a tu registro",
+  "kisiselKodBurada": "Este es tu código personal. Aquí escribe el código de invitación de 8 caracteres.",
+  "bugun": "Hoy",
+  "dun": "Ayer",
+  "oncekiGun": "Día anterior",
+  "sonrakiGun": "Día siguiente",
+  "bugunDon": "Volver a hoy",
+  "vakitSayisiOku": {
+   "one": "{n} de cinco oraciones marcada",
+   "other": "{n} de cinco oraciones marcadas"
+  },
+  "gununVakitleri": "Oraciones del día",
+  "kaza": "Qada",
+  "kazaIsaretle": "{vakit}: marcar como qada",
+  "kazaKaldir": "{vakit}: quitar la marca de qada",
+  "vakitIsaretle": "{vakit}: marcar como hecha a tiempo",
+  "vakitKaldir": "{vakit}: quitar la marca",
+  "isaretlendi": "Se marcó {vakit}",
+  "kazaIsaretlendi": "Se marcó {vakit} como qada",
+  "isaretKalkti": "Se quitó la marca de {vakit}",
+  "besTamam": "Las cinco oraciones completas. Que Allah las acepte.",
+  "kaydedilemedi": "No se pudo guardar. Intenta de nuevo en un momento.",
+  "serim": "Mi racha",
+  "seriVar": {
+   "one": "Racha de {n} día",
+   "other": "Racha de {n} días"
+  },
+  "buHafta": "Esta semana",
+  "enUzunSeri": "Racha más larga",
+  "grupBugun": "El grupo hoy",
+  "grupOGun": "El grupo ese día",
+  "birlikte": {
+   "one": "{n} oración en grupo.",
+   "other": "{n} oraciones en grupo."
+  },
+  "birlikteBos": "Puedes ser la primera persona en marcar una oración hoy.",
+  "sen": "tú",
+  "yalnizsin": "Por ahora solo estás tú en el grupo. Comparte el enlace de invitación y aquí aparecerán quienes se unan.",
+  "grupYok": "Todavía no estás en un grupo. Crea uno o únete con un código de invitación.",
+  "davetEt": "Invitar",
+  "grubaGit": "Ir a Grupo",
+  "not": "Nota del día",
+  "notAciklama": "El grupo no puede verla.",
+  "notOrnek": "Una nota breve…",
+  "kaydedildi": "Guardado",
+  "takvim": "Calendario",
+  "kiminTakvimi": "Calendario de",
+  "ben": "Yo",
+  "oncekiAy": "Mes anterior",
+  "sonrakiAy": "Mes siguiente",
+  "ay": "Mes",
+  "yil": "Año",
+  "gunOku": {
+   "one": "{tarih}: {n} oración",
+   "other": "{tarih}: {n} oraciones"
+  },
+  "gunOkuKaza": "{tarih}: {n} oraciones, de ellas {k} en qada",
+  "gunGelecek": "{tarih}: aún no llega",
+  "aySonucu": "{ay} · oraciones: {toplam} · días completos: {tam}",
+  "saltOkunur": "Calendario de {ad}. Solo lectura.",
+  "gunSecIpucu": "Toca un día para marcarlo o corregirlo.",
+  "gunuAc": "Abrir el día",
+  "gunSecIpucuDiger": "Toca un día para ver los detalles.",
+  "aciklamaVakit": "Cada parte es una oración",
+  "aciklamaKaza": "Qada",
+  "aciklamaTam": "Las cinco a tiempo",
+  "kapat": "Cerrar",
+  "ozet": "Resumen",
+  "aralik": "Periodo",
+  "aralikHafta": "Esta semana",
+  "aralikAy": "Este mes",
+  "aralikAySec": "Elegir mes",
+  "aralikTumu": "Todo",
+  "aralikBos": "Todavía no hay días registrados en este periodo.",
+  "gunSayisi": {
+   "one": "{n} día",
+   "other": "{n} días"
+  },
+  "vaktinde": "A tiempo",
+  "kazaEdilen": "Qada",
+  "tamGun": "Días completos",
+  "basari": "Hechas a tiempo",
+  "seri": "Racha",
+  "haftalik": "Comparación semanal",
+  "haftalikAciklama": "Máximo 35 oraciones por semana. Las semanas se cuentan desde la fecha de inicio del grupo.",
+  "haftaNo": "Semana {n}",
+  "haftaDevam": "en curso",
+  "cubukOku": "{ad}, {hafta}: {n} de 35 oraciones",
+  "tabloGor": "Ver como tabla",
+  "hafta": "Semana",
+  "grup": "Grupo",
+  "davet": "Invitar",
+  "davetAciklama": "Úsalo para invitar a más personas a este grupo. Quien inicia sesión con Google se une de inmediato; quien solo escribe su nombre se une cuando quien creó el grupo apruebe su solicitud.",
+  "linkKopyala": "Copiar enlace",
+  "koduKopyala": "Copiar código",
+  "paylas": "Compartir",
+  "kopyalandi": "Copiado",
+  "kopyalanamadi": "No se pudo copiar. Puedes escribir el código a mano: {kod}",
+  "paylasMetni": "Únete a “{grup}” para llevar el registro de nuestras oraciones en grupo.",
+  "uyeler": "Integrantes",
+  "uyeSayisi": {
+   "one": "{n} persona",
+   "other": "{n} personas"
+  },
+  "gruplarim": "Mis grupos",
+  "seciliGrup": "Grupo abierto",
+  "yeniGrup": "Crear un grupo nuevo",
+  "kodlaKatil": "Unirme con un código",
+  "olustur": "Crear",
+  "vazgec": "Cancelar",
+  "grupsuz": "Aún sin grupo",
+  "kaydet": "Guardar",
+  "cikisYap": "Cerrar sesión",
+  "cikisSoru": "¿Cerrar sesión?",
+  "cikisAciklama": "Tus registros no se borran. Necesitarás tu código personal para volver a entrar; si no lo tienes a la mano, cancela y obtén uno nuevo.",
+  "cikisKodSoru": "Primero obtén tu código personal",
+  "cikisKodAciklama": "Como no hay contraseña, después de cerrar sesión este código es la única forma de volver a tus registros. Guárdalo y luego toca “Cerrar sesión” otra vez.",
+  "rengin": "Tu color",
+  "renkler": [
+   "Azul",
+   "Naranja",
+   "Turquesa",
+   "Amarillo",
+   "Rosa",
+   "Verde",
+   "Morado",
+   "Rojo"
+  ],
+  "adKaydedildi": "Se actualizó tu nombre",
+  "gorunum": "Apariencia",
+  "tema": {
+   "sistem": "Sistema",
+   "acik": "Claro",
+   "koyu": "Oscuro"
+  },
+  "grupAyar": "Ajustes del grupo",
+  "baslangic": "Fecha de inicio",
+  "baslangicKurucu": "Solo quien creó el grupo puede cambiar esta fecha.",
+  "baslangicAciklama": "El resumen y las semanas se cuentan a partir de este día.",
+  "ayril": "Salir del grupo",
+  "ayrilSoru": "¿Quieres salir de “{grup}”?",
+  "ayrilAciklama": "Conservas tus marcas. Puedes volver a unirte con el código de invitación.",
+  "ayrildin": "Saliste del grupo",
+  "evetAyril": "Sí, salir",
+  "ornekBilgi": "Estás en el grupo de ejemplo. Las personas y marcas que ves aquí son ficticias.",
+  "ornekKapat": "Cerrar el ejemplo y empezar de nuevo",
+  "ornekKapatSoru": "¿Cerrar el ejemplo?",
+  "ornekKapatAciklama": "Se borran los datos de ejemplo de este dispositivo y vuelves a la pantalla de inicio.",
+  "evetKapat": "Sí, cerrar",
+  "katilinca": "Quienes están en el grupo ven todos tus registros de oración, incluso los días anteriores.",
+  "kodHatirlat": "Si cambias de celular o se borran los datos de tu navegador, tu código personal te devuelve tus registros.",
+  "kodSonra": "Ocultar",
+  "cihazNotu": "Solo las personas de tus grupos ven tus oraciones.",
+  "cikar": "Sacar",
+  "cikarOku": "Sacar a {ad} del grupo",
+  "cikarSoru": "¿Sacar a {ad} del grupo?",
+  "cikarAciklama": "El enlace de invitación sigue siendo el mismo. A partir de ahora, todas las personas que lleguen por el enlace tendrán que esperar tu aprobación, incluso si inician sesión con Google.",
+  "evetCikar": "Sí, sacar",
+  "cikarildi": "Se sacó a {ad} del grupo",
+  "telefon": "Tu código personal",
+  "telefonAciklama": "Cada persona tiene su propio código personal. Si cambias de celular o quieres usar otro dispositivo, ingresa este código en la pantalla de inicio para volver a tus registros. No sirve para invitar a alguien al grupo; para eso, envía el enlace de invitación desde la pantalla Grupo. Quien conozca este código puede entrar como tú, así que no lo compartas.",
+  "telefonVar": "Ya obtuviste un código. Si generas uno nuevo, el anterior deja de funcionar.",
+  "kodAl": "Obtener mi código personal",
+  "koduAl": "Obtener código",
+  "kodYenile": "Obtener un código nuevo",
+  "kodYenileSoru": "¿Obtener un código personal nuevo?",
+  "kodSakla": "Este código no se volverá a mostrar. Cópialo ahora y guárdalo en un lugar seguro.",
+  "hesapSil": "Borrar mi registro por completo",
+  "hesapSilSoru": "¿Borrar todo tu registro?",
+  "hesapSilAciklama": "Tu nombre, tus oraciones y tus notas se borran para siempre del servidor. Esto no se puede deshacer.",
+  "evetSil": "Sí, borrar",
+  "kazaHarf": "Q",
+  "gunBirim": {
+   "one": "día",
+   "other": "días"
+  },
+  "ornekGrup": "Familia de ejemplo",
+  "dil": "Idioma",
+  "gizlilikAd": "Privacidad",
+  "googleDevam": "Continuar con Google",
+  "googleIpucu": "El grupo no puede ver tu correo electrónico. Puedes cambiar tu nombre después.",
+  "googlesiz": "Continuar sin Google",
+  "googlesizDavet": "Unirme solo con mi nombre",
+  "yaDa": "o",
+  "googleHesap": "Tu cuenta de Google",
+  "googleBagla": "Una vez vinculada, solo toca “Continuar con Google” en otro celular o navegador y se abrirá tu propio registro.",
+  "googleBaglaDugme": "Vincular mi cuenta de Google",
+  "googleBagli": "Ya está vinculada. Toca “Continuar con Google” en otro celular o navegador y se abrirá tu propio registro.",
+  "googleBaglandi": "Tu cuenta de Google está vinculada",
+  "googleHatirlat": "Vincula tu cuenta de Google para no perder tu registro si cambias de celular o navegador.",
+  "davetGeldiGoogle": "Elige tu cuenta de Google para unirte al grupo.",
+  "cikisGoogle": "Tus registros no se borran. Toca “Continuar con Google” para volver a entrar."
+ },
+ "sayfa": {
+  "title": "Registro de oraciones para familia y amistades",
+  "desc": "Invita a familia y amistades con un enlace y marquen las 5 oraciones diarias en grupo. Control de qada, calendario mensual y resumen. Gratis, sin app ni contraseña.",
+  "js": "JavaScript debe estar activado en tu navegador para que esta página funcione.",
+  "don": "Volver a NamazTogether",
+  "ac": "Abrir NamazTogether",
+  "diger": "Otras guías",
+  "iletisim": "Contacto"
+ },
+ "kart": {
+  "tag": "Marca tus oraciones en grupo",
+  "open": "Crea tu grupo"
+ },
+ "gizlilik": {
+  "h1": "Privacidad",
+  "desc": "Qué guarda NamazTogether, quién puede verlo y cómo borrarlo.",
+  "tarih": "Última actualización: 15 de diciembre de 2026",
+  "bolum": [
+   {
+    "h": "¿Qué se guarda?",
+    "b": [
+     {
+      "ul": [
+       "El nombre que escribes y el color que eliges",
+       "Los grupos que creas o a los que te unes",
+       "Tus marcas de oración (a tiempo o qada) y tus notas del día",
+       "Un número aleatorio asignado a tu dispositivo para poder reconocerlo",
+       "Solo si inicias sesión con Google: el nombre, la dirección de correo electrónico y la dirección de la foto de perfil que recibimos de Google"
+      ]
+     },
+     "No se pide número de teléfono, contraseña ni ubicación. Iniciar sesión con Google es opcional; también puedes unirte con solo escribir un nombre. Esta página nunca ve tu contraseña de Google. La página no tiene anuncios ni rastreo de visitas. No tienes que usar tu nombre real."
+    ]
+   },
+   {
+    "h": "¿Quién puede verlo?",
+    "b": [
+     "Tu nombre, tu color y todas tus marcas de oración solo son visibles para las personas que están en tu mismo grupo. Quien se una después también podrá ver tus días anteriores. Si solicitas unirte a un grupo, quien lo creó verá el nombre que escribiste antes de aprobar. Quien inicia sesión con Google puede unirse al grupo sin que quien lo creó tenga que aprobar su ingreso.",
+     "Las personas del grupo no pueden ver tus notas ni tu correo electrónico de Google. AnberTech, que opera la página, administra la base de datos y por eso técnicamente puede acceder a los registros y notas, así como a las direcciones de correo electrónico de quienes inician sesión con Google. La información no se vende ni se usa para publicidad.",
+     "Los registros de oración son información religiosa. Únete solo a grupos con personas con quienes quieras compartirla."
+    ]
+   },
+   {
+    "h": "¿Dónde se guarda?",
+    "b": [
+     "Los registros se guardan en un servidor en Frankfurt operado por un servicio llamado Supabase, con una copia en tu propio navegador. La página se publica mediante GitHub Pages. Como en cualquier sitio web, estos dos servicios procesan datos de conexión (como tu dirección IP) según sus propias políticas."
+    ]
+   },
+   {
+    "h": "¿Cómo lo borro?",
+    "b": [
+     "Cuando eliges <strong>Perfil → Borrar mi registro por completo</strong>, tu nombre, tus oraciones, tus notas, tu participación en los grupos y, si iniciaste sesión con Google, tu correo electrónico se borran del servidor de inmediato. Si no queda nadie más en el grupo, el grupo también se borra.",
+     "<strong>Cerrar sesión</strong> no borra tus registros; puedes volver con tu cuenta de Google o tu código personal.",
+     "Los registros borrados no se pueden recuperar. Si perdiste tu celular, tu cuenta de Google no está vinculada y tampoco tienes tu código personal, escribe a la dirección de abajo."
+    ]
+   }
+  ]
+ },
+ "rehber": [
+  {
+   "slug": "registro-oraciones-familia",
+   "ad": "Registro de oraciones en familia",
+   "title": "Registro de oraciones en familia: marca las cinco en grupo",
+   "desc": "Crea un grupo compartido con tu familia o amistades, envía un enlace y marquen las cinco oraciones diarias en grupo. Gratis, sin app ni contraseña.",
+   "lead": "Cada quien marca sus oraciones en su propio celular y el grupo ve el día en conjunto.",
+   "bolum": [
+    {
+     "h": "¿Cómo empiezo?",
+     "b": [
+      {
+       "ol": [
+        "Escribe tu nombre y el nombre del grupo, y crea el grupo.",
+        "Envía el enlace de invitación o el código de 8 caracteres desde la pantalla Grupo.",
+        "Quien abra el enlace inicia sesión con Google y se une de inmediato; quien prefiera no hacerlo escribe su nombre y se une en cuanto lo apruebes."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "¿Qué ve el grupo?",
+     "b": [
+      "La pantalla Hoy muestra las cinco oraciones de cada persona lado a lado: a tiempo, qada o sin marcar todavía. Debajo verás cuántas oraciones ha hecho el grupo ese día.",
+      "Solo las personas del mismo grupo se ven entre sí. Quien se una después también podrá ver días anteriores. La nota del día nunca se muestra al grupo."
+     ]
+    },
+    {
+     "h": "Bueno saberlo",
+     "b": [
+      "Un grupo puede tener hasta 50 personas. Puedes estar en varios grupos a la vez, por ejemplo uno para tu familia y otro para tus amistades.",
+      "No se pide número de teléfono ni contraseña. Si cambias de celular, puedes volver a tu registro con tu cuenta de Google o, si no usas Google, con el código personal de la pantalla Perfil."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "registro-oraciones-qada",
+   "ad": "Registro de oraciones qada",
+   "title": "Registro de oraciones qada: ve qué oraciones recuperaste",
+   "desc": "Marca día a día las oraciones que recuperaste, distínguelas en otro color en el calendario y lleva tu conteo de qada. Gratis, sin app ni contraseña.",
+   "lead": "Las oraciones a tiempo y las que se recuperan después se marcan por separado.",
+   "bolum": [
+    {
+     "h": "¿Cómo marco una oración qada?",
+     "b": [
+      {
+       "ol": [
+        "En la pantalla Hoy, toca el botón <strong>Qada</strong> junto a la oración.",
+        "Para un día anterior, ve al día anterior o elige el día en Calendario.",
+        "Si la marcaste por error, toca el mismo botón otra vez para quitar la marca."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "¿Cómo se cuenta en el resumen?",
+     "b": [
+      "La pantalla Resumen muestra por separado las oraciones a tiempo y las de qada. Las qada no cuentan para el porcentaje a tiempo.",
+      "Si las cinco oraciones están marcadas, el día cuenta como día completo y tu racha continúa, aunque algunas sean qada."
+     ]
+    },
+    {
+     "h": "Para oraciones pendientes de años pasados",
+     "b": [
+      "Esta página registra las oraciones día por día. No tiene un contador que calcule años de oraciones pendientes ni que reste de un total acumulado."
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "tabla-mensual-oraciones",
+   "ad": "Tabla mensual de oraciones",
+   "title": "Tabla mensual de oraciones: calendario y resumen",
+   "desc": "Una tabla mensual para las cinco oraciones diarias: un anillo de cinco partes por día, comparación semanal y resumen mensual. Gratis, desde tu navegador.",
+   "lead": "En lugar de una tabla en papel, un calendario mensual que se va llenando conforme marcas.",
+   "bolum": [
+    {
+     "h": "¿Cómo leo el calendario?",
+     "b": [
+      "Cada día es un anillo con cinco partes, una por cada oración. Un día con las cinco a tiempo se ve completo, y qada tiene su propio color.",
+      "Toca un día para abrir sus oraciones y marcar o corregir lo que se te olvidó. También puedes ver los calendarios de otras personas del grupo, pero no puedes cambiarlos."
+     ]
+    },
+    {
+     "h": "¿Qué hay en el resumen?",
+     "b": [
+      {
+       "ul": [
+        "Esta semana, este mes, un mes que elijas o todo el tiempo",
+        "Totales de a tiempo, qada y días completos",
+        "Porcentaje a tiempo y racha",
+        "Una comparación semanal con el grupo"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "¿Desde cuándo empieza el conteo?",
+     "b": [
+      "El resumen y las semanas se cuentan desde la fecha de inicio del grupo. Quien creó el grupo puede cambiarla en Ajustes del grupo."
+     ]
+    }
+   ]
+  }
+ ]
+}

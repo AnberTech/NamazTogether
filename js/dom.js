@@ -1,6 +1,8 @@
 // dom.js: küçük DOM yardımcıları. Metin her zaman textContent ile basılır (innerHTML yok).
+import { DIL, buyukHarf, dilSec, t } from './metin.js';
+import { DILLER } from './diller/liste.js';
 
-export const SURUM = '1.4.0';
+export const SURUM = '1.5.0';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 function kur(el, ozellik, cocuklar) {
@@ -63,6 +65,9 @@ const CIZIM = {
   aksam: [['path', { d: 'M3 15h18M8 15a4 4 0 0 1 8 0M6 18.5h12M9.5 21.5h5M12 6.5V8M6.5 9.5l1.2 1.2M17.5 9.5l-1.2 1.2' }]],
   yatsi: [['path', { d: 'M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z' }], ['path', { d: 'M16.5 5.5v3M15 7h3' }]],
 };
+
+/** Dil klasörlerinden de doğru açılan görsel adresi */
+export const gorsel = (ad) => new URL(`../simge/${ad}`, import.meta.url).href;
 
 /** Çizgi simge (süs; ekran okuyucudan gizli). */
 export function ikon(ad, boyut = 24) {
@@ -130,20 +135,26 @@ export function googleDugmesi(metin, onClick, odak = 'google') {
 
 /** by [logo] AnberTech: diğer sitelerdeki marka satırı */
 export function anberTech() {
-  return h('a', { class: 'marka', href: 'https://anbertech.github.io/', target: '_blank', rel: 'noopener', 'aria-label': 'by AnberTech' },
-    'by ', h('img', { src: 'simge/anbertech.png', alt: '', width: 20, height: 18 }), h('span', null, 'Anber', h('em', { text: 'Tech' })));
+  return h('a', { class: 'marka', href: `https://anbertech.github.io/${DIL === 'tr' ? '' : `${DIL.toLowerCase()}/`}`, target: '_blank', rel: 'noopener', 'aria-label': 'by AnberTech' },
+    'by ', h('img', { src: gorsel('anbertech.png'), alt: '', width: 20, height: 18 }), h('span', null, 'Anber', h('em', { text: 'Tech' })));
 }
 
 /** "by AnberTech · v1.2.0 · Gizlilik" */
 export function imza() {
-  return h('p', { class: 'imza' }, anberTech(), ` · v${SURUM} · `, h('a', { href: 'gizlilik/', text: 'Gizlilik' }));
+  return h('p', { class: 'imza' }, anberTech(), ` · v${SURUM} · `, h('a', { href: DIL === 'tr' ? 'gizlilik/' : 'privacy/', text: t('gizlilikAd') }));
+}
+
+/** Dil seçimi: adlar kendi dilinde yazılır. */
+export function dilSecimi(sinif = '') {
+  return h('select', { class: `secim dil-sec ${sinif}`, 'aria-label': t('dil'), 'data-odak': 'dil', onChange: (e) => dilSec(e.target.value) },
+    DILLER.map(([kod, ad]) => h('option', { value: kod, lang: kod, selected: kod === DIL, text: ad })));
 }
 
 /** Küçük durum boncuğu: v = tik, k = K harfi, boş = halka. Renk tek başına anlam taşımaz. */
 export function boncuk(durum, etiket) {
   const el = h('span', { class: 'boncuk', 'data-durum': durum || 'bos', ...(etiket ? { role: 'img', 'aria-label': etiket } : { 'aria-hidden': 'true' }) });
   if (durum === 'v') el.append(ikon('tik', 12));
-  else if (durum === 'k') el.append(h('span', { class: 'boncuk-k', 'aria-hidden': 'true', text: 'K' }));
+  else if (durum === 'k') el.append(h('span', { class: 'boncuk-k', 'aria-hidden': 'true', text: t('kazaHarf') }));
   return el;
 }
 
@@ -153,6 +164,6 @@ export function rozet(kisi, sinif = '') {
   return h('span', {
     class: `rozet ${sinif}`, 'aria-hidden': 'true',
     style: { '--kisi': `var(--kisi-${kisi.renk ?? 0})` },
-    text: harf.toLocaleUpperCase('tr'),
+    text: buyukHarf(harf),
   });
 }

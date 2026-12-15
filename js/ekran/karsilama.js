@@ -1,6 +1,6 @@
 // Karşılama: grup kur ya da kodunu yaz. Tek kod alanı var; davet kodu mu (8) kişisel kod mu (16) olduğunu sayfa anlar.
 import { t } from '../metin.js';
-import { anberTech, googleDugmesi, davetKodu, kodTuru, h, imza, metinAlani, temizle } from '../dom.js';
+import { anberTech, davetKodu, dilSecimi, googleDugmesi, kodTuru, h, imza, metinAlani, temizle } from '../dom.js';
 import { yayCiz } from './yay.js';
 
 export function karsilamaEkrani(kok, { veri, davet, davetGrubu, hata: ilkHata, tamam }) {
@@ -172,6 +172,7 @@ export function karsilamaEkrani(kok, { veri, davet, davetGrubu, hata: ilkHata, t
   temizle(kok).append(
     h('main', { class: 'karsilama' },
       h('header', { class: 'karsilama-ust' },
+        dilSecimi('ustte'),
         h('div', { class: 'karsilama-yay' }, yay.svg),
         h('p', { class: 'ezan', lang: 'ar', dir: 'rtl', title: t('ezanAnlam'), text: t('ezan') }),
         h('h1', { text: t('uygulama') }),
