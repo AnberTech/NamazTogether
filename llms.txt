@@ -8,6 +8,7 @@
 - The group sees a shared day view, a monthly calendar and a summary.
 - Only people in the same group see each other's marks. Personal notes are not shown to the group.
 - No app, account, password or payment. A recovery code moves a person's record to another phone.
+- Guides (Turkish): https://anbertech.github.io/NamazTogether/aile-namaz-takibi/, https://anbertech.github.io/NamazTogether/kaza-namazi-takibi/, https://anbertech.github.io/NamazTogether/namaz-takip-cizelgesi/
 - Privacy (Turkish): https://anbertech.github.io/NamazTogether/gizlilik/
 
 ## Türkçe

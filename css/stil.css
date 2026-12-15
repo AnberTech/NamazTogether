@@ -642,5 +642,6 @@ input[type="date"].giris:disabled { opacity: .6; }
 .gizlilik h1 { font: 600 30px/1.15 var(--baslik); }
 .gizlilik h2 { font: 600 19px/1.25 var(--baslik); margin-bottom: 8px; }
 .gizlilik .kart p + p, .gizlilik .kart ul + p { margin-top: 10px; }
+.gizlilik ol { margin: 0; padding-left: 22px; list-style: decimal; display: grid; gap: 6px; }
 .gizlilik ul { padding-left: 20px; list-style: disc; display: grid; gap: 4px; }
 .gizlilik .kart a { font-weight: 600; color: var(--ana); display: inline-block; padding: 12px 0; }
