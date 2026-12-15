@@ -7,7 +7,7 @@ export function karsilamaEkrani(kok, { veri, davet, davetGrubu, hata: ilkHata, t
   const cikilmis = !!veri.uzak && veri.cikilmis(); // çıkış yapan önce kod alanını görür
   let mod = cikilmis || davet ? 'kod' : 'kur';
   let google = false; // sunucu cevaplayınca açılır
-  let adla = cikilmis; // Google yerine ad ya da kodla girmeyi seçti
+  let kodla = cikilmis; // Google açıkken: kod alanını açtı. Adla giriş yoktur; davet kodu Google'a götürür, kişisel kod kaydı açar.
   let mesgul = false;
   let davetli = !!davet && !cikilmis; // linkle gelen: yalnız adını yazar
   const yay = yayCiz();
@@ -44,30 +44,38 @@ export function karsilamaEkrani(kok, { veri, davet, davetGrubu, hata: ilkHata, t
     },
   });
 
-  const davetBilgi = davet && h('div', { class: 'davet-bilgi' }, davetGrubu && h('strong', { text: t('davetGrubu', { grup: davetGrubu }) }), h('p', { class: 'davet-nasil' }));
+  const davetBilgi = davet && h('div', { class: 'davet-bilgi' }, h('strong', { hidden: true }), h('p', { class: 'davet-nasil' }));
 
   const googleDugme = googleDugmesi(t('googleDevam'), () => dogrudanGoogle());
-  const adlaDugme = h('button', { type: 'button', class: 'dugme ikincil', id: 'k-adla', onClick: () => { adla = true; ciz(); (mod === 'kod' && !davetli ? kodGiris : adGiris).focus(); } });
+  const kodlaDugme = h('button', { type: 'button', class: 'dugme ikincil', id: 'k-kodla', text: t('kodumVar'), onClick: () => { kodla = true; davetli = false; mod = 'kod'; kodGiris.value = ''; ciz(); kodGiris.focus(); } });
   const ya = h('p', { class: 'ya-da', text: t('yaDa') });
   const googleIpucu = h('p', { class: 'kart-aciklama google-ipucu', text: t('googleIpucu') });
+
+  function davetAdiYaz(grup) {
+    if (!davetBilgi || !grup) return;
+    const ad = davetBilgi.querySelector('strong');
+    ad.textContent = t('davetGrubu', { grup });
+    ad.hidden = false;
+  }
+  davetAdiYaz(davetGrubu);
 
   function ciz() {
     for (const d of dilimler.children) d.setAttribute('aria-selected', String(d.dataset.mod === mod));
     kurAlan.hidden = mod !== 'kur';
     const tur = kodTuru(kodGiris.value);
     googleDugme.hidden = googleIpucu.hidden = !google;
-    adlaDugme.hidden = !google || adla;
-    ya.hidden = !google || !adla;
-    formGovde.hidden = google && !adla;
-    adlaDugme.textContent = t(davet ? 'googlesizDavet' : 'googlesiz');
-    if (davetBilgi) davetBilgi.querySelector('.davet-nasil').textContent = t(google && !adla ? 'davetGeldiGoogle' : 'davetGeldi');
+    kodlaDugme.hidden = !google || kodla;
+    ya.hidden = !google || !kodla;
+    formGovde.hidden = google && !kodla;
+    if (davetBilgi) davetBilgi.querySelector('.davet-nasil').textContent = t(google ? 'davetGeldiGoogle' : 'davetGeldi');
     kodAlan.hidden = kodIpucu.hidden = mod !== 'kod' || davetli;
-    adAlan.hidden = mod === 'kod' && !davetli && tur !== 'davet'; // kişisel kodda ad sorulmaz
-    dilimler.hidden = davetli;
+    adAlan.hidden = google || mod === 'kod' && !davetli && tur !== 'davet'; // kişisel kodda ad sorulmaz
+    dilimler.hidden = davetli || google;
+    digerDugme.hidden = !davet || google;
     if (davetBilgi) davetBilgi.hidden = !davetli;
-    kodIpucu.textContent = t(tur === 'bos' && cikilmis ? 'tekrarHosgeldin' : `kodIpucu.${tur}`);
+    kodIpucu.textContent = t(tur === 'bos' && cikilmis ? 'tekrarHosgeldin' : tur === 'davet' && google ? 'davetGeldiGoogle' : `kodIpucu.${tur}`);
     digerDugme.textContent = t(davetli ? 'baskaKod' : 'davetleDevam');
-    gonder.textContent = mod === 'kur' ? t('basla') : tur === 'davet' ? t('istekGonder') : t('devamEt');
+    gonder.textContent = mod === 'kur' ? t('basla') : tur === 'davet' ? t(google ? 'googleDevam' : 'istekGonder') : t('devamEt');
     hataEl.textContent = '';
   }
 
@@ -90,13 +98,13 @@ export function karsilamaEkrani(kok, { veri, davet, davetGrubu, hata: ilkHata, t
     }
   }
 
-  async function dogrudanGoogle() {
+  async function dogrudanGoogle(kod) {
     if (mesgul) return;
     mesgul = true;
     googleDugme.disabled = true;
     hataEl.textContent = '';
     try {
-      await veri.googleBasla({ ad: adGiris.value, grupAdi: mod === 'kur' && !davetli ? grupGiris.value : '' });
+      await veri.googleBasla({ davet: kod });
       return; // sayfa Google'a gidiyor
     } catch (hata) {
       hataEl.textContent = hataMetni(hata);
@@ -153,6 +161,7 @@ export function karsilamaEkrani(kok, { veri, davet, davetGrubu, hata: ilkHata, t
         });
         return;
       }
+      if (google) { dogrudanGoogle(kodGiris.value); return; }
       if (mod === 'kur') {
         if (adGiris.value.trim() && !grupGiris.value.trim()) {
           hataEl.textContent = t('grupAdiGerekli');
@@ -166,7 +175,7 @@ export function karsilamaEkrani(kok, { veri, davet, davetGrubu, hata: ilkHata, t
     },
   },
     davetBilgi,
-    googleDugme, googleIpucu, adlaDugme, ya, hataEl, formGovde,
+    googleDugme, googleIpucu, kodlaDugme, ya, hataEl, formGovde,
   );
 
   temizle(kok).append(
@@ -195,9 +204,10 @@ export function karsilamaEkrani(kok, { veri, davet, davetGrubu, hata: ilkHata, t
     const goster = () => { form.hidden = false; };
     form.hidden = true;
     setTimeout(goster, 1500);
-    veri.googleSor().then((acik) => {
+    Promise.all([veri.googleSor(), davet && veri.davetAdi(davet)]).then(([acik, grup]) => {
+      davetAdiYaz(grup);
       google = acik;
-      if (adGiris.value || grupGiris.value || (kodGiris.value && !davetli)) adla = true; // yazmaya başladıysa formu kapatma
+      if (google) { if (kodGiris.value && !davetli) kodla = true; if (kodla) mod = 'kod'; }
       ciz();
       if (ilkHata && ilkHata !== 'google-vazgecildi') hataEl.textContent = hataMetni({ kod: ilkHata });
       goster();

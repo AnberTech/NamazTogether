@@ -1,6 +1,6 @@
 // dom.js: küçük DOM yardımcıları. Metin her zaman textContent ile basılır (innerHTML yok).
 
-export const SURUM = '1.4.0';
+export const SURUM = '1.4.1';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 function kur(el, ozellik, cocuklar) {
@@ -84,7 +84,7 @@ export function metinAlani(giris, etiket, simge) {
 /** Davet kodu alanına linkin ya da mesajın tamamı yapıştırılırsa içinden kodu alır. */
 export function davetKodu(giris) {
   giris.addEventListener('input', () => {
-    const kod = giris.value.match(/[?&]davet=([A-Za-z0-9]{8})/)?.[1];
+    const kod = giris.value.match(/(?:[?&]davet=|NamazTogether\/(?:[\w-]+\/)?\?)([A-Za-z0-9]{8})\b/)?.[1];
     if (kod) giris.value = kod.toUpperCase();
   });
   return giris;
