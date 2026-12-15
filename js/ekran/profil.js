@@ -11,11 +11,6 @@ export function profilEkrani(kok, ctx) {
     try { return await ctx.dene(islem); } finally { mesgul = false; }
   }
 
-  async function cikisYap() {
-    if (!(await ctx.onayla({ baslik: t('cikisSoru'), aciklama: t('cikisAciklama'), evet: t('cikisYap') }))) return;
-    if (await tekSefer(() => veri.cikis())) ctx.bastanAc();
-  }
-
   async function hesapSil() {
     if (!(await ctx.onayla({ baslik: t('hesapSilSoru'), aciklama: t('hesapSilAciklama'), evet: t('evetSil'), tehlikeli: true }))) return;
     if (await tekSefer(() => veri.hesapSil())) ctx.bastanAc();
@@ -74,10 +69,9 @@ export function profilEkrani(kok, ctx) {
           !veri.googleBagli() && googleDugmesi(t('googleBaglaDugme'), () => tekSefer(() => veri.googleBasla({ bagla: true })), 'google-bagla'),
         ),
 
-        veri.uzak && h('section', { class: 'kart cikis-kart' },
-          // Google'ı bağlı olmayan çıkarsa geri dönemez
-          veri.googleBagli() && h('button', { type: 'button', class: 'dugme ikincil', text: t('cikisYap'), 'data-odak': 'cikis', onClick: cikisYap }),
-          h('button', { type: 'button', class: 'dugme tehlike-ikincil', text: t('hesapSil'), 'data-odak': 'hesap-sil', onClick: hesapSil }),
+        h('section', { class: 'kart cikis-kart' },
+          ctx.cikilir() && h('button', { type: 'button', class: 'dugme ikincil', text: t('cikisYap'), 'data-odak': 'cikis', onClick: ctx.cikis }),
+          veri.uzak && h('button', { type: 'button', class: 'dugme tehlike-ikincil', text: t('hesapSil'), 'data-odak': 'hesap-sil', onClick: hesapSil }),
         ),
       ),
       h('footer', { class: 'alt-yazi' },

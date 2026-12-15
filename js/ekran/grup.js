@@ -32,12 +32,6 @@ export function grupEkrani(kok, ctx) {
     if (g?.ornek) {
       bolumler.push(h('section', { class: 'kart ornek-kart' },
         h('p', { text: t('ornekBilgi') }),
-        h('button', {
-          type: 'button', class: 'dugme ikincil', text: t('ornekKapat'), 'data-odak': 'ornek-kapat',
-          onClick: async () => {
-            if (await ctx.onayla({ baslik: t('ornekKapatSoru'), aciklama: t('ornekKapatAciklama'), evet: t('evetKapat'), tehlikeli: true })) ctx.cikis();
-          },
-        }),
       ));
     }
 
@@ -141,6 +135,11 @@ export function grupEkrani(kok, ctx) {
         h('button', { type: 'button', class: 'dugme ikincil', 'data-odak': 'kodla-katil', text: t('kodlaKatil'), onClick: () => { acikForm = 'katil'; guncelle(); kok.querySelector('#g-kod')?.focus(); } }),
       ),
     ));
+
+    if (ctx.cikilir()) {
+      bolumler.push(h('section', { class: 'kart cikis-kart' },
+        h('button', { type: 'button', class: 'dugme ikincil', text: t('cikisYap'), 'data-odak': 'cikis', onClick: ctx.cikis })));
+    }
 
     doldur(kok, 
       h('header', { class: 'sayfa-ust' }, h('h1', { text: t('grup') }), dilDugmesi()),

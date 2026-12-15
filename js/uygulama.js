@@ -13,6 +13,9 @@ import { grupEkrani } from './ekran/grup.js';
 import { profilEkrani } from './ekran/profil.js';
 import { bekleyenler, cevapSayisi } from './ekran/istek.js';
 
+// Sekmede ve sık kullanılanlarda yalnız ad görünür; açıklamalı <title> arama motorları ve paylaşım içindir.
+document.title = 'NamazTogether';
+
 const AYAR_ANAHTARI = 'nt.ayar';
 const EKRANLAR = { bugun: bugunEkrani, takvim: takvimEkrani, ozet: ozetEkrani, grup: grupEkrani, profil: profilEkrani };
 const kok = document.getElementById('uyg');
@@ -238,14 +241,24 @@ function bastanAc() {
   location.reload();
 }
 
+/** Örnekte ya da Google bağlıyken çıkılabilir; Google'ı bağlı olmayan çıkarsa geri dönemez. */
+const cikilir = () => !veri.uzak || veri.googleBagli();
+
+/** Sorar, çıkar, karşılama ekranına döner. Örnekte cihazdaki örnek veriler silinir, gerçek hesapta kayıtlar durur. */
+let cikiyor = false;
 async function cikis() {
-  await veri.ornekKapat();
-  bastanAc();
+  if (cikiyor) return;
+  cikiyor = true;
+  try {
+    const soru = veri.uzak ? { baslik: t('cikisSoru'), aciklama: t('cikisAciklama') } : { baslik: t('ornekKapatSoru'), aciklama: t('ornekKapatAciklama') };
+    if (!(await onayla({ ...soru, evet: t('cikisYap') }))) return;
+    if (await dene(() => (veri.uzak ? veri.cikis() : veri.ornekKapat()))) bastanAc();
+  } finally { cikiyor = false; }
 }
 
 const ctx = {
   durum, ayar, veri, grup, uyeler, kayitlar, baslangic,
-  git, gunSec, isaretle, notYaz, bildir, onayla, dene, grupSec, cikis, bastanAc, yenile,
+  git, gunSec, isaretle, notYaz, bildir, onayla, dene, grupSec, cikilir, cikis, bastanAc, yenile,
   temaSec(tema) {
     ayarYaz({ tema });
     temaUygula();
@@ -348,7 +361,6 @@ function ekranAc() {
   ana.className = `ekran ekran-${durum.ekran}`;
   aktif = EKRANLAR[durum.ekran](ana, ctx);
   aktif.guncelle();
-  document.title = `${t(`sekme.${durum.ekran}`)} · ${t('uygulama')}`;
   window.scrollTo(0, 0);
 }
 
