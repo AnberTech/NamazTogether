@@ -4,7 +4,7 @@ Kaynak: _src/dil/<dil>.json (Türkçe ve İngilizce elle, kalanı çeviri). Üre
 Üretilen dosyalar elle düzenlenmez. Türkçe kökte (/NamazTogether/), diğer diller küçük harfli klasörde (/NamazTogether/pt-br/)."""
 import html, json, pathlib, re, shutil
 KOK = pathlib.Path(__file__).resolve().parents[1]; SRC = KOK / "_src/dil"; U = "https://anbertech.github.io/NamazTogether/"; ANA = "https://anbertech.github.io/"
-GUNCEL = "2026-12-15"; CSS = "1.5.3"
+GUNCEL = "2026-12-15"; CSS = "1.5.4"
 DILLER = [("tr", "Türkçe", "tr_TR"), ("en", "English", "en_US"), ("ar", "العربية", "ar_AR"), ("cs", "Čeština", "cs_CZ"), ("da", "Dansk", "da_DK"), ("de", "Deutsch", "de_DE"),
           ("el", "Ελληνικά", "el_GR"), ("es", "Español", "es_ES"), ("es-MX", "Español (México)", "es_MX"), ("fa", "فارسی", "fa_IR"), ("fi", "Suomi", "fi_FI"), ("fr", "Français", "fr_FR"),
           ("he", "עברית", "he_IL"), ("hi", "हिन्दी", "hi_IN"), ("hu", "Magyar", "hu_HU"), ("id", "Bahasa Indonesia", "id_ID"), ("it", "Italiano", "it_IT"), ("ja", "日本語", "ja_JP"),
