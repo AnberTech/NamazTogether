@@ -1,6 +1,7 @@
 // Grup: davet, üyeler, gruplar arası geçiş, profil, görünüm, gruptan ayrılma.
 import { t } from '../metin.js';
-import { h, ikon, rozet, temizle, doldur } from '../dom.js';
+import { davetKodu, metinAlani, imza, h, ikon, rozet, temizle, doldur } from '../dom.js';
+import { gunEkle } from '../hesap.js';
 
 async function kopyala(metin) {
   try {
@@ -8,10 +9,11 @@ async function kopyala(metin) {
     return true;
   } catch {
     // Eski tarayıcı ya da izin yok: geçici alanla dene
-    const alan = h('textarea', { class: 'gizli-metin', readonly: true });
+    const alan = h('textarea', { class: 'kopya-alani', readonly: true });
     alan.value = metin;
     document.body.append(alan);
     alan.select();
+    alan.setSelectionRange(0, metin.length); // iOS
     let oldu = false;
     try {
       oldu = document.execCommand('copy');
@@ -25,6 +27,14 @@ export function grupEkrani(kok, ctx) {
   const { durum, veri } = ctx;
   let acikForm = null; // 'yeni' | 'katil'
   let kurtarmaKodu = null; // yalnız bu ekran açıkken gösterilir
+
+  // Aynı düğmeye art arda basılınca işlem bir kez gider.
+  let mesgul = false;
+  async function tekSefer(islem) {
+    if (mesgul) return false;
+    mesgul = true;
+    try { return await ctx.dene(islem); } finally { mesgul = false; }
+  }
 
   function davetLinki(g) {
     const adres = new URL(location.href);
@@ -87,29 +97,30 @@ export function grupEkrani(kok, ctx) {
     // --- Gruplarım ---
     const formKapat = () => { acikForm = null; guncelle(); };
     const yeniForm = acikForm === 'yeni' && (() => {
-      const giris = h('input', { type: 'text', class: 'giris', id: 'g-yeni', maxlength: 32, placeholder: t('grupAdiOrnek'), 'data-odak': 'g-yeni' });
+      const giris = h('input', { type: 'text', class: 'giris', id: 'g-yeni', maxlength: 32, 'data-odak': 'g-yeni' });
       return h('form', {
         class: 'satir-form',
         onSubmit: async (e) => {
           e.preventDefault();
           if (!giris.value.trim()) return giris.focus();
-          const yeni = await ctx.dene(() => veri.grupOlustur(giris.value));
+          const yeni = await tekSefer(() => veri.grupOlustur(giris.value));
           if (yeni) { acikForm = null; ctx.grupSec(yeni.id); }
         },
-      }, h('label', { for: 'g-yeni', text: t('grupAdi') }), giris,
+      }, metinAlani(giris, t('grupAdi'), 'grup'),
         h('div', { class: 'dugme-sira' }, h('button', { type: 'submit', class: 'dugme', text: t('olustur') }), h('button', { type: 'button', class: 'dugme ikincil', text: t('vazgec'), onClick: formKapat })));
     })();
     const katilForm = acikForm === 'katil' && (() => {
-      const giris = h('input', { type: 'text', class: 'giris kod-giris', id: 'g-kod', maxlength: 12, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: t('davetKoduOrnek'), 'data-odak': 'g-kod' });
+      const giris = davetKodu(h('input', { type: 'text', class: 'giris kod-giris', id: 'g-kod', maxlength: 400, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'data-odak': 'g-kod' }));
       return h('form', {
         class: 'satir-form',
         onSubmit: async (e) => {
           e.preventDefault();
           if (!giris.value.trim()) return giris.focus();
-          const katilinan = await ctx.dene(() => veri.kodlaKatil(giris.value));
+          const katilinan = await tekSefer(() => veri.kodlaKatil(giris.value));
           if (katilinan) { acikForm = null; ctx.grupSec(katilinan.id); }
         },
-      }, h('label', { for: 'g-kod', text: t('davetKodu') }), giris,
+      }, metinAlani(giris, t('davetKoduAlan'), 'davet'),
+        h('p', { class: 'kart-aciklama', text: t('katilinca') }),
         h('div', { class: 'dugme-sira' }, h('button', { type: 'submit', class: 'dugme', text: t('katil') }), h('button', { type: 'button', class: 'dugme ikincil', text: t('vazgec'), onClick: formKapat })));
     })();
 
@@ -140,7 +151,7 @@ export function grupEkrani(kok, ctx) {
     adGiris.addEventListener('keydown', (e) => { if (e.key === 'Enter') adGiris.blur(); });
     bolumler.push(h('section', { class: 'kart' },
       h('div', { class: 'kart-baslik' }, h('h2', { class: 'kart-ad', text: t('profil') })),
-      h('div', { class: 'alan' }, h('label', { for: 'p-ad', text: t('adin') }), adGiris),
+      metinAlani(adGiris, t('adin'), 'kisi'),
       h('div', { class: 'alan' }, h('span', { class: 'alan-ad', id: 'renk-ad', text: t('rengin') }),
         h('div', { class: 'renkler', role: 'radiogroup', 'aria-labelledby': 'renk-ad' }, t('renkler').map((ad, i) => h('button', {
           type: 'button', class: 'renk', role: 'radio', 'aria-checked': String(durum.ben.renk === i), 'aria-label': ad, title: ad, 'data-odak': `renk-${i}`,
@@ -168,7 +179,7 @@ export function grupEkrani(kok, ctx) {
             type: 'button', class: 'dugme ikincil', text: varMi ? t('kodYenile') : t('kodAl'), 'data-odak': 'kurtarma-al',
             onClick: async () => {
               if (varMi && !(await ctx.onayla({ baslik: t('kodYenileSoru'), aciklama: t('telefonVar'), evet: t('kodYenile') }))) return;
-              const kod = await ctx.dene(() => veri.kurtarmaKodu());
+              const kod = await tekSefer(() => veri.kurtarmaKodu());
               if (kod) { kurtarmaKodu = kod; guncelle(); }
             },
           }),
@@ -187,17 +198,18 @@ export function grupEkrani(kok, ctx) {
 
     // --- Grup ayarları ---
     if (g) {
+      const benimGrubum = !g.kurucu || g.kurucu === durum.ben.id;
       bolumler.push(h('section', { class: 'kart' },
         h('div', { class: 'kart-baslik' }, h('h2', { class: 'kart-ad', text: t('grupAyar') }), h('span', { class: 'kart-yan', text: g.ad })),
         h('div', { class: 'alan' }, h('label', { for: 'g-bas', text: t('baslangic') }),
           h('input', {
-            type: 'date', class: 'giris', id: 'g-bas', value: g.baslangic, max: durum.bugun, 'data-odak': 'g-bas',
+            type: 'date', class: 'giris', id: 'g-bas', value: g.baslangic, min: gunEkle(durum.bugun, -1095), max: durum.bugun, disabled: !benimGrubum, 'data-odak': 'g-bas',
             onChange: async (e) => {
               if (!e.target.value || e.target.value > durum.bugun) { e.target.value = g.baslangic; return; }
               if (!(await ctx.dene(() => veri.grupGuncelle(g.id, { baslangic: e.target.value })))) e.target.value = g.baslangic;
             },
           }),
-          h('p', { class: 'kart-aciklama', text: t('baslangicAciklama') })),
+          h('p', { class: 'kart-aciklama', text: `${t('baslangicAciklama')}${benimGrubum ? '' : ` ${t('baslangicKurucu')}`}` })),
         h('button', {
           type: 'button', class: 'dugme tehlike-ikincil', text: t('ayril'), 'data-odak': 'ayril',
           onClick: async () => {
@@ -225,6 +237,7 @@ export function grupEkrani(kok, ctx) {
         h('p', { class: 'ezan', lang: 'ar', dir: 'rtl', title: t('ezanAnlam'), text: t('ezan') }),
         h('p', { text: `${t('uygulama')} · ${t('altBaslik')}` }),
         h('p', { text: t('cihazNotu') }),
+        imza(),
       ),
     );
   }

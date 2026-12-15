@@ -9,12 +9,14 @@ const ANAHTAR = 'sb_publishable_Xs6Z0xl5BKpARpl__UDGDw_FtLZghPw'; // herkese aç
 const OTURUM = 'nt.oturum';
 const HAL = 'nt.hal.v1';
 const YOKLAMA = 8000;
+const OTURUM_YOK = new Set(['refresh_token_not_found', 'refresh_token_already_used', 'session_not_found', 'session_expired', 'user_not_found', 'user_banned', 'invalid_grant']);
 const BOS = { surum: null, ben: null, kurtarma: false, gruplar: [], kayitlar: {}, notlar: {} };
 
 const dinleyiciler = new Set();
 let hal = halOku();
 let bekleyen = 0; // sunucuya gitmekte olan yazmalar
 let yazim = 0; // her yazmada artar; yazma sırasında gelen eski okuma atılır
+const onayli = new Map(); // bekleyen yazması olan alan -> sunucunun onayladığı son değer
 let sira = Promise.resolve();
 let sayac = null;
 let hataSayisi = 0;
@@ -47,7 +49,7 @@ async function istek(yol, govde, jeton) {
     });
     const metin = await y.text();
     let veri = null;
-    try { veri = metin ? JSON.parse(metin) : null; } catch { /* gövde JSON değil */ }
+    try { veri = metin ? JSON.parse(metin) : null; } catch { throw hata('baglanti-yok'); } // araya giren ağ sayfası (otel, kafe)
     return { durum: y.status, veri };
   } catch {
     throw hata('baglanti-yok');
@@ -72,13 +74,14 @@ function jetonAl(ac, zorla) {
     if (o && o.jeton !== zorla && o.bitis - Date.now() > 60000) return o.jeton;
     if (o) {
       const y = await istek('/auth/v1/token?grant_type=refresh_token', { refresh_token: o.yenileme });
-      if (y.durum === 200) return oturumKaydet(y.veri);
-      if (y.durum === 429 || y.durum >= 500) throw hata('baglanti-yok');
-      sakla(OTURUM, null); // oturum sunucuda artık yok
+      if (y.durum === 200 && y.veri?.access_token) return oturumKaydet(y.veri);
+      // Kimlik yalnız sunucu "bu oturum yok" derse bırakılır; başka her hatada korunur.
+      if (!OTURUM_YOK.has(y.veri?.error_code || y.veri?.error)) throw hata('baglanti-yok');
+      sakla(OTURUM, null);
     }
     if (!ac) return null;
     const y = await istek('/auth/v1/signup', {});
-    if (y.durum !== 200) throw hata(y.durum === 429 ? 'cok-deneme' : 'baglanti-yok');
+    if (y.durum !== 200 || !y.veri?.access_token) throw hata(y.durum === 429 ? 'cok-deneme' : 'baglanti-yok');
     return oturumKaydet(y.veri);
   });
 }
@@ -169,6 +172,19 @@ function gonder(uygula, geriAl, is) {
   return sonuc;
 }
 
+/** Tek alanı yazar. Hata olursa, üstüne yenisi yazılmadıysa, sunucunun bildiği son değere döner. */
+function alanYaz(anahtar, oku, koy, yeni, is) {
+  const a = onayli.get(anahtar) || { deger: oku(), adet: 0 };
+  a.adet++;
+  onayli.set(anahtar, a);
+  const bitti = () => { if (!--a.adet) onayli.delete(anahtar); };
+  return gonder(
+    () => { koy(yeni); halYaz(); },
+    () => { if (hal.ben && oku() === yeni) koy(a.deger); bitti(); },
+    async () => { await is(); a.deger = yeni; bitti(); },
+  );
+}
+
 /** Grup ve profil işlemleri: önce sunucu, sonra taze hal. */
 async function islem(ad, govde, ayar) {
   const y = await gonder(null, null, () => cagir(ad, govde, ayar));
@@ -248,10 +264,11 @@ const veri = {
     if (!gecerliGun(gun) || gun > gunStr()) throw hata('tarih-gecersiz');
     if (!VAKITLER.includes(vakit)) throw hata('vakit-gecersiz');
     const yeni = durum === 'v' || durum === 'k' ? durum : null;
-    const eski = hal.kayitlar[hal.ben.id]?.[gun]?.[vakit] || null;
-    await gonder(
-      () => { isaretKoy(gun, vakit, yeni); halYaz(); },
-      () => { if ((hal.kayitlar[hal.ben?.id]?.[gun]?.[vakit] || null) === yeni) isaretKoy(gun, vakit, eski); },
+    await alanYaz(
+      `${gun}|${vakit}`,
+      () => hal.kayitlar[hal.ben.id]?.[gun]?.[vakit] || null,
+      (d) => isaretKoy(gun, vakit, d),
+      yeni,
       () => cagir('nt_isaretle', { p_gun: gun, p_vakit: vakit, p_durum: yeni }),
     );
   },
@@ -260,10 +277,11 @@ const veri = {
     benGerek(kisiId);
     if (!gecerliGun(gun)) throw hata('tarih-gecersiz');
     const yeni = String(metin ?? '').trim().slice(0, 280);
-    const eski = hal.notlar[gun];
-    await gonder(
-      () => { notKoy(gun, yeni); halYaz(); },
-      () => { if ((hal.notlar[gun] || '') === yeni) notKoy(gun, eski); },
+    await alanYaz(
+      `${gun}|not`,
+      () => hal.notlar[gun] || '',
+      (m) => notKoy(gun, m),
+      yeni,
       () => cagir('nt_not', { p_gun: gun, p_metin: yeni }),
     );
   },
@@ -279,12 +297,14 @@ const veri = {
   /** Kişiyi ve bütün kayıtlarını sunucudan siler. */
   async hesapSil() {
     await gonder(null, null, () => cagir('nt_hesap_sil'));
+    sakla(OTURUM, null);
     hal = { ...BOS };
     halYaz();
   },
   /** Karşılamada yarım kalan kimliği temizler; silinemezse de bu cihazda unutulur. */
   async sifirla() {
     await this.hesapSil().catch(() => {});
+    sakla(OTURUM, null);
     hal = { ...BOS };
     halYaz();
   },

@@ -36,7 +36,7 @@ export function takvimEkrani(kok, ctx) {
     if (ay < 1) { ay = 12; yil--; }
     if (ay > 12) { ay = 1; yil++; }
     Object.assign(tk, { yil, ay, gun: null });
-    guncelle();
+    ctx.yenile();
   }
 
   function guncelle() {
@@ -55,15 +55,15 @@ export function takvimEkrani(kok, ctx) {
         type: 'button', class: 'kisi-hap', 'aria-pressed': String(u.id === kisi.id), 'data-odak': `kisi-${u.id}`,
         onClick: () => {
           Object.assign(tk, { kisiId: u.id === durum.ben.id ? null : u.id, gun: null });
-          guncelle();
+          ctx.yenile();
         },
       }, rozet(u, 'kucuk'), h('span', { text: u.id === durum.ben.id ? t('ben') : u.ad }))));
 
     // ay ve yıl
-    const ilkYil = Math.min(bugun.yil - 2, gunAyir(ctx.baslangic()).yil, ...Object.keys(ctx.kayitlar(durum.ben.id)).map((g) => gunAyir(g).yil));
-    const aySec = h('select', { class: 'secim', 'aria-label': t('ay'), 'data-odak': 'ay', onChange: (e) => { Object.assign(tk, { ay: Number(e.target.value), gun: null }); guncelle(); } },
+    const ilkYil = Math.min(bugun.yil - 2, gunAyir(ctx.baslangic()).yil, tk.yil, ...Object.keys(kayitlar).map((g) => gunAyir(g).yil));
+    const aySec = h('select', { class: 'secim', 'aria-label': t('ay'), 'data-odak': 'ay', onChange: (e) => { Object.assign(tk, { ay: Number(e.target.value), gun: null }); ctx.yenile(); } },
       t('aylar').map((ad, i) => h('option', { value: i + 1, selected: i + 1 === tk.ay, disabled: tk.yil === bugun.yil && i + 1 > bugun.ay, text: ad })));
-    const yilSec = h('select', { class: 'secim', 'aria-label': t('yil'), 'data-odak': 'yil', onChange: (e) => { Object.assign(tk, { yil: Number(e.target.value), gun: null }); guncelle(); } });
+    const yilSec = h('select', { class: 'secim', 'aria-label': t('yil'), 'data-odak': 'yil', onChange: (e) => { Object.assign(tk, { yil: Number(e.target.value), gun: null }); ctx.yenile(); } });
     for (let y = bugun.yil; y >= ilkYil; y--) yilSec.append(h('option', { value: y, selected: y === tk.yil, text: String(y) }));
 
     const gezinme = h('div', { class: 'ay-gezinme' },
@@ -102,11 +102,9 @@ export function takvimEkrani(kok, ctx) {
             'aria-label': gelecek ? t('gunGelecek', { tarih }) : kz ? t('gunOkuKaza', { tarih, n, k: kz }) : t('gunOku', { tarih, n }),
             'aria-current': gun === durum.bugun ? 'date' : null,
             onClick: () => {
-              if (benMi) ctx.gunSec(gun);
-              else {
-                tk.gun = gun;
-                guncelle();
-              }
+              tk.gun = gun;
+              ctx.yenile();
+              kok.querySelector('.gun-ayrinti')?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
             },
           }, !gelecek && halka(kayit), h('span', { class: 'gun-no', text: String(gunAyir(gun).gun) })),
         ));
@@ -114,24 +112,35 @@ export function takvimEkrani(kok, ctx) {
       izgara.append(satir);
     }
 
-    // seçili gün (başka üye): salt okunur ayrıntı
+    // seçili gün: kendi günümde işaretlenir, üyede salt okunur
     let ayrinti = null;
-    if (!benMi && tk.gun) {
+    if (tk.gun) {
       const kayit = kayitlar[tk.gun];
       ayrinti = h('section', { class: 'kart gun-ayrinti', 'aria-live': 'polite' },
         h('div', { class: 'kart-baslik' },
-          h('h2', { class: 'kart-ad', text: `${kisi.ad} · ${tarihYaz(tk.gun, { yil: false })}` }),
-          h('button', { type: 'button', class: 'yuvarlak kucuk', 'aria-label': t('kapat'), onClick: () => { tk.gun = null; guncelle(); } }, ikon('kapat', 18)),
+          h('h2', { class: 'kart-ad', text: `${benMi ? '' : `${kisi.ad} · `}${tarihYaz(tk.gun, { yil: false })}` }),
+          h('button', { type: 'button', class: 'yuvarlak kucuk', 'aria-label': t('kapat'), onClick: () => { tk.gun = null; ctx.yenile(); } }, ikon('kapat', 18)),
         ),
-        h('ul', { class: 'ayrinti-liste' }, VAKITLER.map((v) => h('li', null,
+        benMi ? h('ul', { class: 'ayrinti-liste duzenle' }, VAKITLER.map((v) => {
+          const d = kayit?.[v];
+          const ad = t(`vakit.${v}`);
+          const dugme = (tur, icerik, oku) => h('button', {
+            type: 'button', class: `ayrinti-dugme ${tur}`, 'aria-pressed': String(d === tur), 'aria-label': oku, 'data-odak': `ay-${tur}-${v}`,
+            onClick: () => ctx.isaretle(tk.gun, v, d === tur ? null : tur, { sessiz: true }),
+          }, icerik);
+          return h('li', null, h('span', { class: 'ayrinti-vakit', text: ad }),
+            dugme('v', [ikon('tik', 18), t('vaktinde')], d === 'v' ? t('vakitKaldir', { vakit: ad }) : t('vakitIsaretle', { vakit: ad })),
+            dugme('k', [h('span', { class: 'kaza-harf', 'aria-hidden': 'true', text: 'K' }), t('kaza')], d === 'k' ? t('kazaKaldir', { vakit: ad }) : t('kazaIsaretle', { vakit: ad })));
+        })) : h('ul', { class: 'ayrinti-liste' }, VAKITLER.map((v) => h('li', null,
           boncuk(kayit?.[v], ''), h('span', { class: 'ayrinti-vakit', text: t(`vakit.${v}`) }), h('span', { class: 'ayrinti-durum', text: t(`durum.${kayit?.[v] || 'bos'}`) })))),
+        benMi && h('button', { type: 'button', class: 'hap acik gunu-ac', text: t('gunuAc'), onClick: () => ctx.gunSec(tk.gun) }),
       );
     }
 
     doldur(kok, 
       h('header', { class: 'sayfa-ust' },
         h('h1', { text: t('takvim') }),
-        h('button', { type: 'button', class: 'hap acik', disabled: buAyMi, 'data-odak': 'bugune', onClick: () => { Object.assign(tk, { yil: bugun.yil, ay: bugun.ay, gun: null }); guncelle(); } }, t('bugun')),
+        h('button', { type: 'button', class: 'hap acik', disabled: buAyMi, 'data-odak': 'bugune', onClick: () => { Object.assign(tk, { yil: bugun.yil, ay: bugun.ay, gun: null }); ctx.yenile(); } }, t('bugun')),
       ),
       kisiler,
       h('section', { class: 'kart takvim-kart' },

@@ -16,7 +16,7 @@ const EKRANLAR = { bugun: bugunEkrani, takvim: takvimEkrani, ozet: ozetEkrani, g
 const kok = document.getElementById('uyg');
 
 // ---- Cihaz tercihleri (veri katmanından ayrı) ----
-const ayar = { tema: 'sistem', grupId: null };
+const ayar = { tema: 'sistem', grupId: null, kodHatirlat: true };
 try {
   Object.assign(ayar, JSON.parse(localStorage.getItem(AYAR_ANAHTARI) || '{}'));
 } catch { /* yok say */ }
@@ -72,23 +72,14 @@ function bildirimKapat() {
   temizle(bildirimKutu);
 }
 
-function bildir(metin, { eylem, tur, sure = 3600 } = {}) {
+function bildir(metin, { tur, sure = 3600 } = {}) {
   clearTimeout(bildirimSayaci);
   temizle(bildirimKutu);
-  // Karta dokunmak bildirimi kapatır (alttaki sekmeler hemen kullanılabilsin).
-  const kart = h('div', { class: `bildirim-kart ${tur || ''}`, onClick: bildirimKapat }, h('span', { class: 'bildirim-metin', text: metin }));
-  if (eylem) {
-    kart.append(h('button', {
-      type: 'button', class: 'bildirim-eylem', text: eylem.ad,
-      onClick: () => {
-        bildirimKapat();
-        eylem.calistir();
-      },
-    }));
-  }
+  // Kart dokunuşu geçirir (stil): alttaki sekmeler ilk dokunuşta çalışır.
+  const kart = h('div', { class: `bildirim-kart ${tur || ''}` }, h('span', { class: 'bildirim-metin', text: metin }));
   bildirimKutu.append(kart);
   bildirimKutu.classList.add('acik');
-  bildirimSayaci = setTimeout(bildirimKapat, eylem ? Math.max(sure, 4500) : sure);
+  bildirimSayaci = setTimeout(bildirimKapat, sure);
 }
 
 // ---- Onay penceresi ----
@@ -135,7 +126,7 @@ function baslangic() {
 function yenile(zorla = false) {
   if (!aktif) return;
   const odak = document.activeElement;
-  if (zorla !== true && aktif.yazarkenBekle && ana.contains(odak) && odak.matches('input[type="text"], textarea')) {
+  if (zorla !== true && aktif.yazarkenBekle && ana.contains(odak) && odak.matches('input, textarea, select')) {
     bekleyenCizim = true;
     return;
   }
@@ -186,14 +177,15 @@ async function isaretle(gun, vakit, yeni, { sessiz = false } = {}) {
     if (toplam === 5 && oncekiToplam < 5) metin = t('besTamam');
     bildir(metin, {
       tur: toplam === 5 && oncekiToplam < 5 ? 'kutlama' : '',
-      eylem: { ad: t('geriAl'), calistir: () => isaretle(gun, vakit, onceki, { sessiz: true }) },
+      sure: 2000, // geri almak için aynı yere yeniden dokunmak yeter; düğme alt menünün üstüne binerdi
     });
   }
 
   try {
     await veri.vakitIsaretle(durum.ben.id, gun, vakit, yeni || null);
   } catch {
-    yerelIsaret(gun, vakit, onceki);
+    // Gerçek kayıtta geri almayı veri katmanı yapar; burada yalnız üstüne yenisi yazılmadıysa.
+    if (!veri.uzak && (kayitlar(durum.ben.id)[gun]?.[vakit] || null) === (yeni || null)) yerelIsaret(gun, vakit, onceki);
     yenile();
     bildir(t('kaydedilemedi'), { tur: 'hata' });
   }
@@ -207,8 +199,10 @@ async function notYaz(gun, metin) {
     await veri.notYaz(durum.ben.id, gun, metin);
     return true;
   } catch {
-    if (onceki) durum.notlar[gun] = onceki;
-    else delete durum.notlar[gun];
+    if (!veri.uzak) {
+      if (onceki) durum.notlar[gun] = onceki;
+      else delete durum.notlar[gun];
+    }
     bildir(t('kaydedilemedi'), { tur: 'hata' });
     return false;
   }
@@ -244,6 +238,10 @@ async function cikis() {
 const ctx = {
   durum, ayar, veri, grup, uyeler, kayitlar, baslangic,
   git, gunSec, isaretle, notYaz, bildir, onayla, dene, grupSec, cikis, yenile,
+  hatirlatmaKapat() {
+    ayarYaz({ kodHatirlat: false });
+    yenile();
+  },
   temaSec(tema) {
     ayarYaz({ tema });
     temaUygula();
@@ -328,6 +326,7 @@ function ekranAc() {
     if (a.dataset.ekran === durum.ekran) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
+  bildirimKapat();
   temizle(ana);
   ana.className = `ekran ekran-${durum.ekran}`;
   aktif = EKRANLAR[durum.ekran](ana, ctx);
@@ -353,9 +352,13 @@ async function davetIsle() {
   const adres = new URL(location.href);
   const kod = adres.searchParams.get('davet');
   if (!kod) return;
-  adres.searchParams.delete('davet');
-  history.replaceState(null, '', adres);
-  const g = await dene(() => veri.kodlaKatil(kod));
+  let baglantiYok = false;
+  const g = await dene(() => veri.kodlaKatil(kod).catch((e) => { baglantiYok = e?.kod === 'baglanti-yok'; throw e; }));
+  if (!baglantiYok) { // bağlantı yoksa link adreste kalır, yenileyince yeniden denenir
+    adres.searchParams.delete('davet');
+    adres.hash = location.hash;
+    history.replaceState(null, '', adres);
+  }
   if (g) {
     grupSec(g.id);
     bildir(t('katildin', { grup: g.ad }));
@@ -400,7 +403,8 @@ if (durum.ben) {
       durum.grupId = g?.id || null;
       ayarYaz({ grupId: durum.grupId });
       const adres = new URL(location.href);
-      adres.searchParams.delete('davet');
+      // Davet linkiyle gelip kurtarma kodu kullanan kişi de gruba katılsın (davetIsle)
+      if (!davet || g?.ornek || g?.kod === davet.toUpperCase()) adres.searchParams.delete('davet');
       adres.hash = '';
       history.replaceState(null, '', adres);
       basla();

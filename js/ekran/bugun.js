@@ -51,23 +51,33 @@ export function bugunEkrani(kok, ctx) {
   // --- Alt bölümler ---
   const seriKutu = h('section', { class: 'kart seri-kart', 'aria-label': t('serim') });
   const grupKutu = h('section', { class: 'kart grup-kart' });
+  const kodKutu = h('section', { class: 'kart kod-kart', hidden: true },
+    h('p', { text: t('kodHatirlat') }),
+    h('div', { class: 'dugme-sira' },
+      h('a', { class: 'dugme', href: '#grup', text: t('kodAl') }),
+      h('button', { type: 'button', class: 'dugme ikincil', text: t('kodSonra'), onClick: () => ctx.hatirlatmaKapat() })),
+  );
   const notAlani = h('textarea', { id: 'gun-not', class: 'giris not-alani', rows: 2, maxlength: 280, placeholder: t('notOrnek'), 'data-odak': 'not' });
   const notDurum = h('span', { class: 'not-durum', role: 'status' });
-  let bekleyenNot = null; // yazılıp henüz kaydedilmemiş notun günü
+  let bekleyenNot = null; // yazılıp henüz kaydedilmemiş not: { gun, metin }
   async function notKaydet() {
     if (!bekleyenNot) return;
     clearTimeout(notSayaci);
-    const gun = bekleyenNot;
+    const { gun, metin } = bekleyenNot;
     bekleyenNot = null;
-    if ((await ctx.notYaz(gun, notAlani.value)) && gun === durum.seciliGun) notDurum.textContent = t('kaydedildi');
+    if ((await ctx.notYaz(gun, metin)) && gun === durum.seciliGun && !bekleyenNot) notDurum.textContent = t('kaydedildi');
   }
   notAlani.addEventListener('input', () => {
-    bekleyenNot = durum.seciliGun;
+    bekleyenNot = { gun: cizilenGun, metin: notAlani.value };
     notDurum.textContent = '';
     clearTimeout(notSayaci);
     notSayaci = setTimeout(notKaydet, 600);
   });
   notAlani.addEventListener('blur', notKaydet);
+  document.addEventListener('visibilitychange', function arkaPlan() {
+    if (!notAlani.isConnected) document.removeEventListener('visibilitychange', arkaPlan);
+    if (document.hidden) notKaydet();
+  });
   const notKutu = h('section', { class: 'kart not-kart' },
     h('div', { class: 'kart-baslik' }, h('label', { for: 'gun-not', class: 'kart-ad', text: t('not') }), h('span', { class: 'kart-yan', text: t('notAciklama') }), notDurum),
     notAlani,
@@ -75,8 +85,23 @@ export function bugunEkrani(kok, ctx) {
 
   kok.append(
     h('div', { class: 'bugun-sol' }, ust, liste),
-    h('div', { class: 'bugun-sag' }, seriKutu, grupKutu, notKutu),
+    h('div', { class: 'bugun-sag' }, seriKutu, grupKutu, notKutu, kodKutu),
   );
+
+  // Yana kaydırınca gün değişir (sağa: önceki gün). Ekran kenarı tarayıcının geri hareketine bırakılır.
+  let dokunma = null;
+  const sol = kok.querySelector('.bugun-sol');
+  sol.addEventListener('touchstart', (e) => {
+    const d = e.touches[0];
+    dokunma = e.touches.length === 1 && d.clientX > 28 && d.clientX < innerWidth - 28 ? { x: d.clientX, y: d.clientY, an: Date.now() } : null;
+  }, { passive: true });
+  sol.addEventListener('touchend', (e) => {
+    if (!dokunma) return;
+    const dx = e.changedTouches[0].clientX - dokunma.x;
+    const dy = Math.abs(e.changedTouches[0].clientY - dokunma.y);
+    if (Math.abs(dx) > 70 && dy < 40 && Date.now() - dokunma.an < 600) ctx.gunSec(gunEkle(durum.seciliGun, dx > 0 ? -1 : 1));
+    dokunma = null;
+  }, { passive: true });
 
   function istatistik(ad, deger, birim) {
     return h('div', { class: 'olcu' }, h('span', { class: 'olcu-deger' }, deger, birim && h('small', { text: ` ${birim}` })), h('span', { class: 'olcu-ad', text: ad }));
@@ -88,7 +113,10 @@ export function bugunEkrani(kok, ctx) {
     const uyeler = ctx.uyeler();
     grupKutu.append(h('div', { class: 'kart-baslik' },
       h('h2', { class: 'kart-ad', text: gun === durum.bugun ? t('grupBugun') : t('grupOGun') }),
-      g && h('span', { class: 'kart-yan', text: g.ad }),
+      g && (durum.gruplar.length > 1
+        ? h('select', { class: 'secim grup-degis', 'aria-label': t('seciliGrup'), 'data-odak': 'grup-degis', onChange: (e) => ctx.grupSec(e.target.value) },
+          durum.gruplar.map((x) => h('option', { value: x.id, selected: x.id === g.id, text: x.ad })))
+        : h('span', { class: 'kart-yan', text: g.ad })),
     ));
     if (!g) {
       grupKutu.append(h('p', { class: 'bos-metin', text: t('grupYok') }), h('a', { class: 'dugme ikincil', href: '#grup', text: t('grubaGit') }));
@@ -178,8 +206,11 @@ export function bugunEkrani(kok, ctx) {
     );
 
     grupCiz(gun);
+    // Kurtarma kodu önerisi: gerçek kayıtta, en az iki günlük kaydı olup kod almamış kişiye
+    kodKutu.hidden = !(ctx.veri.uzak && ctx.ayar.kodHatirlat && !ctx.veri.kurtarmaVar() && Object.keys(benim).length > 1);
 
-    // not (yazarken üzerine yazma)
+    // not (yazarken üzerine yazma; gün değişirse bekleyen not kendi gününe kaydedilir)
+    if (gunDegisti && bekleyenNot) notKaydet();
     if (gunDegisti) notDurum.textContent = '';
     if (gunDegisti || (document.activeElement !== notAlani && !bekleyenNot)) {
       const metin = durum.notlar[gun] || '';

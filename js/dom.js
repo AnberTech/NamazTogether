@@ -1,5 +1,6 @@
 // dom.js: küçük DOM yardımcıları. Metin her zaman textContent ile basılır (innerHTML yok).
 
+export const SURUM = '1.1.0';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 function kur(el, ozellik, cocuklar) {
@@ -46,6 +47,9 @@ const CIZIM = {
   kopya: [['rect', { x: 9, y: 9, width: 11, height: 11, rx: 2.5 }], ['path', { d: 'M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9' }]],
   paylas: [['path', { d: 'M12 15V4m0 0L8 8m4-4l4 4M5 13v4.5A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5V13' }]],
   arti: [['path', { d: 'M12 5v14M5 12h14' }]],
+  kisi: [['circle', { cx: 12, cy: 8, r: 3.6 }], ['path', { d: 'M5 19.5c.7-3.6 3.5-5.5 7-5.5s6.3 1.9 7 5.5' }]],
+  anahtar: [['circle', { cx: 8, cy: 15.5, r: 3.8 }], ['path', { d: 'M10.8 12.7L19 4.5M15.5 8l2.8 2.8M13 10.5l1.8 1.8' }]],
+  davet: [['rect', { x: 3.5, y: 6, width: 17, height: 12.5, rx: 2.8 }], ['path', { d: 'M4.5 8l7.5 5.5L19.5 8' }]],
   // sekmeler
   bugun: [['path', { d: 'M3.5 17a8.5 8.5 0 0 1 17 0' }], ['circle', { cx: 12, cy: 8.5, r: 2.2, fill: 'currentColor', stroke: 'none' }], ['path', { d: 'M2 20.5h20' }]],
   takvim: [['rect', { x: 4, y: 5.5, width: 16, height: 14.5, rx: 3 }], ['path', { d: 'M4 10.5h16M8.5 3.5v3.5M15.5 3.5v3.5' }]],
@@ -70,9 +74,29 @@ export function ikon(ad, boyut = 24) {
   return svg;
 }
 
+/** Metin alanı: simge + kutunun içinde duran etiket (yazınca küçülüp üste çıkar). */
+export function metinAlani(giris, etiket, simge) {
+  giris.placeholder = ' '; // etiketin yeri :placeholder-shown ile anlaşılır
+  return h('div', { class: 'kutu' }, giris, h('label', { for: giris.id, text: etiket }), ikon(simge, 22));
+}
+
+/** Davet kodu alanına linkin ya da mesajın tamamı yapıştırılırsa içinden kodu alır. */
+export function davetKodu(giris) {
+  giris.addEventListener('input', () => {
+    const kod = giris.value.match(/[?&]davet=([A-Za-z0-9]{8})/)?.[1];
+    if (kod) giris.value = kod.toUpperCase();
+  });
+  return giris;
+}
+
+/** "by AnberTech · v1.1.0 · Gizlilik" */
+export function imza() {
+  return h('p', { class: 'imza' }, 'by ', h('a', { href: 'https://anbertech.github.io/', target: '_blank', rel: 'noopener', text: 'AnberTech' }), ` · v${SURUM} · `, h('a', { href: 'gizlilik/', text: 'Gizlilik' }));
+}
+
 /** Küçük durum boncuğu: v = tik, k = K harfi, boş = halka. Renk tek başına anlam taşımaz. */
 export function boncuk(durum, etiket) {
-  const el = h('span', { class: 'boncuk', 'data-durum': durum || 'bos', role: 'img', 'aria-label': etiket });
+  const el = h('span', { class: 'boncuk', 'data-durum': durum || 'bos', ...(etiket ? { role: 'img', 'aria-label': etiket } : { 'aria-hidden': 'true' }) });
   if (durum === 'v') el.append(ikon('tik', 12));
   else if (durum === 'k') el.append(h('span', { class: 'boncuk-k', 'aria-hidden': 'true', text: 'K' }));
   return el;

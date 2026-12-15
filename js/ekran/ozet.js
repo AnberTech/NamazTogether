@@ -26,14 +26,14 @@ export function ozetEkrani(kok, ctx) {
     const secim = h('div', { class: 'dilimler', role: 'group', 'aria-label': t('aralik') },
       turler.map(([tur, ad]) => h('button', {
         type: 'button', class: 'dilim', 'aria-pressed': String(oz.tur === tur), 'data-odak': `tur-${tur}`, text: t(ad),
-        onClick: () => { oz.tur = tur; seciliCubuk = null; guncelle(); },
+        onClick: () => { oz.tur = tur; seciliCubuk = null; ctx.yenile(); },
       })));
 
     let aySecim = null;
     if (oz.tur === 'aysec') {
-      const aySec = h('select', { class: 'secim', 'aria-label': t('ay'), 'data-odak': 'oz-ay', onChange: (e) => { oz.ay = Number(e.target.value); guncelle(); } },
+      const aySec = h('select', { class: 'secim', 'aria-label': t('ay'), 'data-odak': 'oz-ay', onChange: (e) => { oz.ay = Number(e.target.value); ctx.yenile(); } },
         t('aylar').map((ad, i) => h('option', { value: i + 1, selected: i + 1 === oz.ay, text: ad })));
-      const yilSec = h('select', { class: 'secim', 'aria-label': t('yil'), 'data-odak': 'oz-yil', onChange: (e) => { oz.yil = Number(e.target.value); guncelle(); } });
+      const yilSec = h('select', { class: 'secim', 'aria-label': t('yil'), 'data-odak': 'oz-yil', onChange: (e) => { oz.yil = Number(e.target.value); ctx.yenile(); } });
       for (let y = bugun.yil; y >= Math.min(ilk.yil, bugun.yil); y--) yilSec.append(h('option', { value: y, selected: y === oz.yil, text: String(y) }));
       aySecim = h('div', { class: 'ay-secimler orta' }, aySec, yilSec);
     }
@@ -110,6 +110,11 @@ export function ozetEkrani(kok, ctx) {
       )),
     );
 
+    const acikti = kok.querySelector('.tablo-ac')?.open;
+    const eskiGrafik = kok.querySelector('.grafik-kaydir');
+    const kaydir = eskiGrafik && eskiGrafik.scrollWidth - eskiGrafik.clientWidth - eskiGrafik.scrollLeft > 4 ? eskiGrafik.scrollLeft : null;
+    tablo.open = !!acikti;
+
     doldur(kok, 
       h('header', { class: 'sayfa-ust' }, h('h1', { text: t('ozet') }), ctx.grup() && h('span', { class: 'sayfa-yan', text: ctx.grup().ad })),
       secim, aySecim,
@@ -125,8 +130,8 @@ export function ozetEkrani(kok, ctx) {
         okuma, tablo,
       ),
     );
-    // en yeni hafta görünsün
-    grafik.scrollLeft = grafik.scrollWidth;
+    // en yeni hafta görünsün; kişi geriye kaydırdıysa yerinde kalsın
+    grafik.scrollLeft = kaydir ?? grafik.scrollWidth;
   }
 
   return { guncelle };
