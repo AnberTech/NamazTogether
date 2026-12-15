@@ -512,6 +512,7 @@ a { color: inherit; }
 .karsilama-aciklama { text-align: center; color: var(--soluk); font-size: 15px; }
 .karsilama-kart { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 22px; padding: 18px 16px; box-shadow: var(--golge); }
 .karsilama-kart .dilimler { margin-bottom: 14px; }
+.karsilama-kart > .ikincil { width: 100%; margin-top: 10px; }
 .davet-bilgi { background: var(--nane); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
 .ornek { text-align: center; display: grid; gap: 8px; justify-items: center; }
 .ornek p { font-size: 13px; color: var(--soluk); }

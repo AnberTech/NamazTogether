@@ -4,7 +4,8 @@ import { anberTech, davetKodu, h, imza, metinAlani, temizle } from '../dom.js';
 import { yayCiz } from './yay.js';
 
 export function karsilamaEkrani(kok, { veri, davet, tamam }) {
-  let mod = davet ? 'katil' : 'kur';
+  const cikilmis = !!veri.uzak && veri.cikilmis(); // çıkış yapan önce kurtarma kodunu görür
+  let mod = cikilmis ? 'kurtar' : davet ? 'katil' : 'kur';
   let mesgul = false;
   let davetli = !!davet; // linkle gelen: yalnız adını yazar
   const yay = yayCiz();
@@ -29,7 +30,7 @@ export function karsilamaEkrani(kok, { veri, davet, tamam }) {
   const kurAlan = metinAlani(grupGiris, t('grupAdi'), 'grup');
   const katilAlan = metinAlani(kodGiris, t('davetKoduAlan'), 'davet');
 
-  const kurtarmaAlan = h('div', { class: 'kurtarma-alan' }, h('p', { class: 'kart-aciklama', text: t('kurtarmaGiris') }), metinAlani(kurtarmaGiris, t('kurtarmaKodu'), 'anahtar'));
+  const kurtarmaAlan = h('div', { class: 'kurtarma-alan' }, h('p', { class: 'kart-aciklama', text: t(cikilmis ? 'tekrarHosgeldin' : 'kurtarmaGiris') }), metinAlani(kurtarmaGiris, t('kurtarmaKodu'), 'anahtar'));
   const adAlan = metinAlani(adGiris, t('adin'), 'kisi');
   const kurtarmaDugme = h('button', {
     type: 'button', class: 'dugme ikincil',
@@ -92,7 +93,7 @@ export function karsilamaEkrani(kok, { veri, davet, tamam }) {
         tamam(ben, g);
       } catch (hata) {
         if (ben.yeni !== false) await veri.sifirla(); // yarım kalan kimliği bırakma; önceden var olana dokunma
-        if (davetli && hata?.kod !== 'baglanti-yok') { davetli = false; ciz(); } // kod düzeltilebilsin
+        if (davetli && !['baglanti-yok', 'ayni-ad'].includes(hata?.kod)) { davetli = false; ciz(); } // kod düzeltilebilsin
         hataEl.textContent = hataMetni(hata);
       }
     } catch (hata) {
@@ -137,7 +138,7 @@ export function karsilamaEkrani(kok, { veri, davet, tamam }) {
     },
   },
     davetBilgi,
-    dilimler, adAlan, kurAlan, katilAlan, kurtarmaAlan, hataEl, gonder,
+    dilimler, adAlan, kurAlan, katilAlan, kurtarmaAlan, hataEl, gonder, kurtarmaDugme,
   );
 
   temizle(kok).append(
@@ -153,7 +154,6 @@ export function karsilamaEkrani(kok, { veri, davet, tamam }) {
         h('p', { class: 'karsilama-aciklama', text: t('karsilamaAciklama') }),
         form,
         h('div', { class: 'ornek' },
-          kurtarmaDugme,
           h('button', { type: 'button', class: 'dugme ikincil', text: t('ornekGez'), onClick: () => dogrudan(() => veri.ornekAc(adGiris.value.trim() || t('misafir'))) }),
           h('p', { text: t('ornekAciklama') }),
         ),

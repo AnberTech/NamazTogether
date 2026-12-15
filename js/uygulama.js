@@ -405,6 +405,7 @@ if (durum.ben) {
   karsilamaEkrani(kok, {
     veri, bildir, davet,
     async tamam(ben, g) {
+      if (veri.uzak) veri.cikisUnut();
       durum.ben = ben;
       durum.grupId = g?.id || null;
       ayarYaz({ grupId: durum.grupId });

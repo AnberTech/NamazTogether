@@ -8,6 +8,7 @@ const ADRES = 'https://ipjtcuidxpzvvqmdlajx.supabase.co';
 const ANAHTAR = 'sb_publishable_Xs6Z0xl5BKpARpl__UDGDw_FtLZghPw'; // herkese açık anahtar, gizli değildir
 const OTURUM = 'nt.oturum';
 const HAL = 'nt.hal.v1';
+const CIKIS = 'nt.cikis'; // bu cihazdan çıkış yapıldı: karşılama önce kurtarma kodunu sorar
 const YOKLAMA = 8000;
 const OTURUM_YOK = new Set(['refresh_token_not_found', 'refresh_token_already_used', 'session_not_found', 'session_expired', 'user_not_found', 'user_banned', 'invalid_grant']);
 const BOS = { surum: null, ben: null, kurtarma: false, gruplar: [], kayitlar: {}, notlar: {} };
@@ -244,6 +245,7 @@ const veri = {
   /** Kurtarma koduyla bu cihazı var olan kişiye bağlar. */
   async kurtar(kod) {
     const ben = await islem('nt_kurtar', { p_kod: kod }, { ac: true });
+    sakla(CIKIS, null);
     yokla();
     return ben;
   },
@@ -252,6 +254,9 @@ const veri = {
     return (await islem('nt_kurtarma_kodu')).match(/.{4}/g).join('-');
   },
   kurtarmaVar: () => !!hal.kurtarma,
+  /** Bu cihazdan çıkış yapılmış ve henüz geri girilmemiş mi? */
+  cikilmis: () => !!oku(CIKIS),
+  cikisUnut: () => sakla(CIKIS, null),
 
   profilGuncelle: ({ ad, renk } = {}) => islem('nt_profil', { p_ad: ad ?? null, p_renk: renk ?? null }),
   grupOlustur: (ad) => islem('nt_grup_olustur', { p_ad: ad, p_bugun: gunStr() }),
@@ -299,6 +304,7 @@ const veri = {
   /** Bu cihazdan çıkar; kayıtlar durur, kurtarma koduyla geri girilir. */
   async cikis() {
     await gonder(null, null, () => cagir('nt_cikis'));
+    sakla(CIKIS, 1);
     sakla(OTURUM, null);
     hal = { ...BOS };
     halYaz();
