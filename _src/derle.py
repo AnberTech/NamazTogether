@@ -40,7 +40,7 @@ def alt(yol):  # yol(k): o dildeki sayfanın adresi (U'dan sonrası)
 
 def bas(k, baslik, aciklama, yol, derin, ek="", tur="website", kart=None):
     # kart: paylaşım kartının (kısa başlık, kısa cümle) çifti; Google başlığı ve açıklaması ayrı kalır.
-    yerel = next(d[2] for d in VAR if d[0] == k); og = "og.jpg?v=5" if k == "tr" else "og-int.jpg?v=3"
+    yerel = next(d[2] for d in VAR if d[0] == k); og = "og.jpg?v=5" if k == "tr" else f"og-{k.lower()}.jpg"
     return f'''<!DOCTYPE html>
 <html lang="{k}" dir="{yon(k)}">
 <head>
