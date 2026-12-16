@@ -2,7 +2,7 @@
 
 > Invite family and friends with one link and mark the five daily prayers together. Qada tracking, monthly calendar and summary. Free; no app or password. Made by AnberTech.
 
-- Page: https://anbertech.github.io/NamazTogether/ (Turkish), https://anbertech.github.io/NamazTogether/en/ (English)
+- Page: https://namaz.anbertech.app/ (Turkish), https://namaz.anbertech.app/en/ (English)
 - How it works: set up a group and share one invite link or an 8-character code. Others join with Google or by entering a name that the group's creator approves.
 - Each person marks their own prayers as prayed on time or made up later (qada, Turkish: kaza), for today or an earlier day.
 - The group sees a shared day view, a monthly calendar and a summary.
@@ -11,49 +11,49 @@
 
 ## Languages
 
-- Türkçe: https://anbertech.github.io/NamazTogether/
-- English: https://anbertech.github.io/NamazTogether/en/
-- العربية: https://anbertech.github.io/NamazTogether/ar/
-- Čeština: https://anbertech.github.io/NamazTogether/cs/
-- Dansk: https://anbertech.github.io/NamazTogether/da/
-- Deutsch: https://anbertech.github.io/NamazTogether/de/
-- Ελληνικά: https://anbertech.github.io/NamazTogether/el/
-- Español: https://anbertech.github.io/NamazTogether/es/
-- Español (México): https://anbertech.github.io/NamazTogether/es-mx/
-- فارسی: https://anbertech.github.io/NamazTogether/fa/
-- Suomi: https://anbertech.github.io/NamazTogether/fi/
-- Français: https://anbertech.github.io/NamazTogether/fr/
-- עברית: https://anbertech.github.io/NamazTogether/he/
-- हिन्दी: https://anbertech.github.io/NamazTogether/hi/
-- Magyar: https://anbertech.github.io/NamazTogether/hu/
-- Bahasa Indonesia: https://anbertech.github.io/NamazTogether/id/
-- Italiano: https://anbertech.github.io/NamazTogether/it/
-- 日本語: https://anbertech.github.io/NamazTogether/ja/
-- 한국어: https://anbertech.github.io/NamazTogether/ko/
-- Bahasa Melayu: https://anbertech.github.io/NamazTogether/ms/
-- Norsk bokmål: https://anbertech.github.io/NamazTogether/nb/
-- Nederlands: https://anbertech.github.io/NamazTogether/nl/
-- Polski: https://anbertech.github.io/NamazTogether/pl/
-- Português (Brasil): https://anbertech.github.io/NamazTogether/pt-br/
-- Português (Portugal): https://anbertech.github.io/NamazTogether/pt-pt/
-- Română: https://anbertech.github.io/NamazTogether/ro/
-- Русский: https://anbertech.github.io/NamazTogether/ru/
-- Svenska: https://anbertech.github.io/NamazTogether/sv/
-- ไทย: https://anbertech.github.io/NamazTogether/th/
-- Українська: https://anbertech.github.io/NamazTogether/uk/
-- Tiếng Việt: https://anbertech.github.io/NamazTogether/vi/
-- 简体中文: https://anbertech.github.io/NamazTogether/zh-hans/
-- 繁體中文: https://anbertech.github.io/NamazTogether/zh-hant/
+- Türkçe: https://namaz.anbertech.app/
+- English: https://namaz.anbertech.app/en/
+- العربية: https://namaz.anbertech.app/ar/
+- Čeština: https://namaz.anbertech.app/cs/
+- Dansk: https://namaz.anbertech.app/da/
+- Deutsch: https://namaz.anbertech.app/de/
+- Ελληνικά: https://namaz.anbertech.app/el/
+- Español: https://namaz.anbertech.app/es/
+- Español (México): https://namaz.anbertech.app/es-mx/
+- فارسی: https://namaz.anbertech.app/fa/
+- Suomi: https://namaz.anbertech.app/fi/
+- Français: https://namaz.anbertech.app/fr/
+- עברית: https://namaz.anbertech.app/he/
+- हिन्दी: https://namaz.anbertech.app/hi/
+- Magyar: https://namaz.anbertech.app/hu/
+- Bahasa Indonesia: https://namaz.anbertech.app/id/
+- Italiano: https://namaz.anbertech.app/it/
+- 日本語: https://namaz.anbertech.app/ja/
+- 한국어: https://namaz.anbertech.app/ko/
+- Bahasa Melayu: https://namaz.anbertech.app/ms/
+- Norsk bokmål: https://namaz.anbertech.app/nb/
+- Nederlands: https://namaz.anbertech.app/nl/
+- Polski: https://namaz.anbertech.app/pl/
+- Português (Brasil): https://namaz.anbertech.app/pt-br/
+- Português (Portugal): https://namaz.anbertech.app/pt-pt/
+- Română: https://namaz.anbertech.app/ro/
+- Русский: https://namaz.anbertech.app/ru/
+- Svenska: https://namaz.anbertech.app/sv/
+- ไทย: https://namaz.anbertech.app/th/
+- Українська: https://namaz.anbertech.app/uk/
+- Tiếng Việt: https://namaz.anbertech.app/vi/
+- 简体中文: https://namaz.anbertech.app/zh-hans/
+- 繁體中文: https://namaz.anbertech.app/zh-hant/
 
 ## Guides and privacy
 
-- Family prayer tracker: https://anbertech.github.io/NamazTogether/en/family-prayer-tracker/
-- Qada prayer tracker: https://anbertech.github.io/NamazTogether/en/qada-prayer-tracker/
-- Monthly prayer chart: https://anbertech.github.io/NamazTogether/en/monthly-prayer-chart/
-- Ailece namaz takibi: https://anbertech.github.io/NamazTogether/aile-namaz-takibi/
-- Kaza namazı takibi: https://anbertech.github.io/NamazTogether/kaza-namazi-takibi/
-- Aylık namaz çizelgesi: https://anbertech.github.io/NamazTogether/namaz-takip-cizelgesi/
-- Privacy: https://anbertech.github.io/NamazTogether/en/privacy/
+- Family prayer tracker: https://namaz.anbertech.app/en/family-prayer-tracker/
+- Qada prayer tracker: https://namaz.anbertech.app/en/qada-prayer-tracker/
+- Monthly prayer chart: https://namaz.anbertech.app/en/monthly-prayer-chart/
+- Ailece namaz takibi: https://namaz.anbertech.app/aile-namaz-takibi/
+- Kaza namazı takibi: https://namaz.anbertech.app/kaza-namazi-takibi/
+- Aylık namaz çizelgesi: https://namaz.anbertech.app/namaz-takip-cizelgesi/
+- Privacy: https://namaz.anbertech.app/en/privacy/
 
 ## Türkçe
 
