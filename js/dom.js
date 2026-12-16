@@ -2,7 +2,7 @@
 import { DIL, buyukHarf, dilSec, t } from './metin.js';
 import { DILLER } from './diller/liste.js';
 
-export const SURUM = '1.5.4';
+export const SURUM = '1.5.6';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 function kur(el, ozellik, cocuklar) {

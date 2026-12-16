@@ -49,7 +49,7 @@ export function grupEkrani(kok, ctx) {
           h('div', { class: 'dugme-sira' },
             navigator.share && h('button', {
               type: 'button', class: 'dugme', 'data-odak': 'paylas',
-              onClick: () => navigator.share({ title: t('uygulama'), text: t('paylasMetni', { grup: g.ad }), url: link }).then(() => davetSay('davet-paylas')).catch(() => {}),
+              onClick: () => navigator.share({ title: t('uygulama'), text: `${t('paylasMetni', { grup: g.ad })}\n${link}` }).then(() => davetSay('davet-paylas')).catch(() => {}),
             }, ikon('paylas', 20), t('paylas')),
             h('button', { type: 'button', class: `dugme ${navigator.share ? 'ikincil' : ''}`, 'data-odak': 'link-kopyala', onClick: () => { davetSay('davet-link-kopyala'); kopyala1(link); } }, ikon('kopya', 20), t('linkKopyala'))),
           h('p', { class: 'kart-aciklama', text: t(veri.googleAcik?.() ? 'davetAciklamaGoogle' : 'davetAciklama') })),
