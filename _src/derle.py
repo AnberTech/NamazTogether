@@ -39,7 +39,7 @@ def alt(yol):  # yol(k): o dildeki sayfanın adresi (U'dan sonrası)
     return s + f'  <link rel="alternate" hreflang="x-default" href="{U}{yol("en")}">\n'
 
 def bas(k, baslik, aciklama, yol, derin, ek="", tur="website"):
-    yerel = next(d[2] for d in VAR if d[0] == k); og = "og.jpg?v=3" if k == "tr" else "og-int.jpg"
+    yerel = next(d[2] for d in VAR if d[0] == k); og = "og.jpg?v=4" if k == "tr" else "og-int.jpg?v=2"
     return f'''<!DOCTYPE html>
 <html lang="{k}" dir="{yon(k)}">
 <head>
@@ -56,7 +56,7 @@ def bas(k, baslik, aciklama, yol, derin, ek="", tur="website"):
   <meta property="og:title" content="{e(baslik)}">
   <meta property="og:description" content="{e(aciklama)}">
   <meta property="og:url" content="{U}{yol(k)}">
-  <meta property="og:image" content="{U}simge/{og}?v=2">
+  <meta property="og:image" content="{U}simge/{og}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
