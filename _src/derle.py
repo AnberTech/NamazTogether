@@ -39,7 +39,7 @@ def alt(yol):  # yol(k): o dildeki sayfanın adresi (U'dan sonrası)
     return s + f'  <link rel="alternate" hreflang="x-default" href="{U}{yol("en")}">\n'
 
 def bas(k, baslik, aciklama, yol, derin, ek="", tur="website", kart=None):
-    # kart: paylaşım kartının kısa başlığı. Verilirse kartta açıklama görünmez (görünmez işaret; boş bırakılırsa uygulamalar Google açıklamasını alabilir).
+    # kart: paylaşım kartının (kısa başlık, kısa cümle) çifti; Google başlığı ve açıklaması ayrı kalır.
     yerel = next(d[2] for d in VAR if d[0] == k); og = "og.jpg?v=5" if k == "tr" else "og-int.jpg?v=3"
     return f'''<!DOCTYPE html>
 <html lang="{k}" dir="{yon(k)}">
@@ -54,8 +54,8 @@ def bas(k, baslik, aciklama, yol, derin, ek="", tur="website", kart=None):
 {alt(yol)}  <meta property="og:type" content="{tur}">
   <meta property="og:site_name" content="NamazTogether">
   <meta property="og:locale" content="{yerel}">
-  <meta property="og:title" content="{e(kart or baslik)}">
-  <meta property="og:description" content="{"&#8206;" if kart else e(aciklama)}">
+  <meta property="og:title" content="{e(kart[0] if kart else baslik)}">
+  <meta property="og:description" content="{e(kart[1] if kart else aciklama)}">
   <meta property="og:url" content="{U}{yol(k)}">
   <meta property="og:image" content="{U}simge/{og}">
   <meta property="og:image:width" content="1200">
@@ -121,7 +121,7 @@ for k, ad, _ in VAR:
   <link rel="manifest" href="manifest.webmanifest">
 '''
     rehber = "".join(f'<li><a href="{r["slug"]}/">{e(r["ad"])}</a></li>' for r in m["rehber"])
-    yaz(klasor(k) + "index.html", bas(k, baslik, s["desc"], klasor, d, ek, kart=f'NamazTogether – {m["ui"]["altBaslik"]}') + f'''  <script>
+    yaz(klasor(k) + "index.html", bas(k, baslik, s["desc"], klasor, d, ek, kart=(f'NamazTogether – {m["ui"]["altBaslik"]}', 'Grubunu kur, beş vakti birlikte işaretleyin.' if k == 'tr' else m['ui']['karsilamaAciklama'])) + f'''  <script>
     // Dil ve tema ilk boyamadan önce uygulanır (parlama olmasın).
     {YONLEN % (kodlar, js(k), d)}
     {TEMA}
