@@ -130,7 +130,7 @@ export function googleDugmesi(metin, onClick, odak = 'google') {
 
 /** by [logo] AnberTech: diğer sitelerdeki marka satırı */
 export function anberTech() {
-  return h('a', { class: 'marka', href: `https://anbertech.github.io/${DIL === 'tr' ? '' : `${DIL.toLowerCase()}/`}`, target: '_blank', rel: 'noopener', 'aria-label': 'by AnberTech' },
+  return h('a', { class: 'marka', href: `https://anbertech.app/${DIL === 'tr' ? '' : `${DIL.toLowerCase()}/`}`, target: '_blank', rel: 'noopener', 'aria-label': 'by AnberTech' },
     'by ', h('img', { src: gorsel('anbertech.png'), alt: '', width: 20, height: 18 }), h('span', null, 'Anber', h('em', { text: 'Tech' })));
 }
 

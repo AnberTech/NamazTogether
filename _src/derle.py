@@ -3,7 +3,7 @@
 Kaynak: _src/dil/<dil>.json (Türkçe ve İngilizce elle, kalanı çeviri). Üretilen: js/diller/*.js, kök ve <dil>/ sayfaları, sitemap.xml.
 Üretilen dosyalar elle düzenlenmez. Türkçe kökte (/NamazTogether/), diğer diller küçük harfli klasörde (/NamazTogether/pt-br/)."""
 import html, json, pathlib, re, shutil
-KOK = pathlib.Path(__file__).resolve().parents[1]; SRC = KOK / "_src/dil"; U = "https://namaz.anbertech.app/"; ANA = "https://anbertech.github.io/"
+KOK = pathlib.Path(__file__).resolve().parents[1]; SRC = KOK / "_src/dil"; U = "https://namaz.anbertech.app/"; ANA = "https://anbertech.app/"
 GUNCEL = "2026-12-15"; CSS = "1.5.5"
 DILLER = [("tr", "Türkçe", "tr_TR"), ("en", "English", "en_US"), ("ar", "العربية", "ar_AR"), ("cs", "Čeština", "cs_CZ"), ("da", "Dansk", "da_DK"), ("de", "Deutsch", "de_DE"),
           ("el", "Ελληνικά", "el_GR"), ("es", "Español", "es_ES"), ("es-MX", "Español (México)", "es_MX"), ("fa", "فارسی", "fa_IR"), ("fi", "Suomi", "fi_FI"), ("fr", "Français", "fr_FR"),
