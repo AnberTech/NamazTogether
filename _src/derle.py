@@ -56,13 +56,13 @@ def bas(k, baslik, aciklama, yol, derin, ek="", tur="website"):
   <meta property="og:title" content="{e(baslik)}">
   <meta property="og:description" content="{e(aciklama)}">
   <meta property="og:url" content="{U}{yol(k)}">
-  <meta property="og:image" content="{U}simge/{og}">
+  <meta property="og:image" content="{U}simge/{og}?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-{ek}  <link rel="icon" href="{derin}simge/simge.svg?v=2" type="image/svg+xml">
-  <link rel="icon" href="{derin}simge/simge-192.png?v=2" sizes="192x192" type="image/png">
-  <link rel="apple-touch-icon" href="{derin}simge/simge-180.png?v=2">
+{ek}  <link rel="icon" href="{derin}simge/simge.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="{derin}simge/simge-192.png?v=3" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="{derin}simge/simge-180.png?v=3">
   <link rel="stylesheet" href="{derin}css/stil.css?v={CSS}">
 '''
 
