@@ -3,11 +3,11 @@
 > Invite family and friends with one link and mark the five daily prayers together. Qada tracking, monthly calendar and summary. Free; no app or password. Made by AnberTech.
 
 - Page: https://namaz.anbertech.app/ (Turkish), https://namaz.anbertech.app/en/ (English)
-- How it works: set up a group and share one invite link or an 8-character code. Others join with Google or by entering a name that the group's creator approves.
+- How it works: set up a group and share one invite link or an 8-character code. Everyone signs in with a Google account; the group's creator approves people who ask to join.
 - Each person marks their own prayers as prayed on time or made up later (qada, Turkish: kaza), for today or an earlier day.
 - The group sees a shared day view, a monthly calendar and a summary.
 - Only people in the same group see each other's marks. Personal notes are not shown to the group.
-- Free web page: no app, password or payment.
+- Free web page: no app to install, no separate password, no payment. A Google account is needed.
 
 ## Languages
 

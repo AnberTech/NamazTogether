@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Acompanhamento de Orações em Grupo</h1><p>Convide família e amigos com um link e marque as cinco orações diárias em conjunto. Controle de qada, calendário mensal e resumo. Grátis, sem app e sem senha.</p><p>O JavaScript precisa estar ativado no seu navegador para esta página funcionar.</p><ul><li><a href="controle-oracoes-em-familia/">Controle de orações em família</a></li><li><a href="controle-oracoes-qada/">Controle de orações qada</a></li><li><a href="tabela-mensal-de-oracoes/">Tabela mensal de orações</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Acompanhamento de Orações em Grupo</h1>
+      <p>Convide família e amigos com um link e marque as cinco orações diárias em conjunto. Controle de qada, calendário mensal e resumo. Grátis, sem app e sem senha. Você entra com sua conta do Google.</p>
+      <noscript><p>O JavaScript precisa estar ativado no seu navegador para esta página funcionar.</p></noscript>
+      <ul><li><a href="controle-oracoes-em-familia/">Controle de orações em família</a></li><li><a href="controle-oracoes-qada/">Controle de orações qada</a></li><li><a href="tabela-mensal-de-oracoes/">Tabela mensal de orações</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Registo de orações em grupo</h1><p>Convida família e amigos com um link e registem as cinco orações diárias em grupo. Registo de qada, calendário mensal e resumo. Grátis, sem app nem palavra-passe.</p><p>Para esta página funcionar, o JavaScript tem de estar ativado no teu navegador.</p><ul><li><a href="registo-de-oracoes-em-familia/">Registo de orações em família</a></li><li><a href="registo-de-oracoes-em-qada/">Registo de orações em qada</a></li><li><a href="calendario-mensal-de-oracoes/">Tabela mensal de orações</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Registo de orações em grupo</h1>
+      <p>Convida família e amigos com um link e registem as cinco orações diárias em grupo. Registo de qada, calendário mensal e resumo. Grátis, sem app nem palavra-passe. Inicias sessão com a tua conta Google.</p>
+      <noscript><p>Para esta página funcionar, o JavaScript tem de estar ativado no teu navegador.</p></noscript>
+      <ul><li><a href="registo-de-oracoes-em-familia/">Registo de orações em família</a></li><li><a href="registo-de-oracoes-em-qada/">Registo de orações em qada</a></li><li><a href="calendario-mensal-de-oracoes/">Tabela mensal de orações</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Llevad juntos el registro de los rezos</h1><p>Invita a tu familia y amistades con un enlace y marcad los cinco rezos diarios. Registro de qada, calendario mensual y resumen. Gratis, sin app ni contraseña.</p><p>Para que esta página funcione, activa JavaScript en tu navegador.</p><ul><li><a href="registro-rezos-en-familia/">Registro de rezos en familia</a></li><li><a href="registro-rezos-qada/">Registro de rezos qada</a></li><li><a href="calendario-mensual-de-rezos/">Calendario mensual de rezos</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Llevad juntos el registro de los rezos</h1>
+      <p>Invita a tu familia y amistades con un enlace y marcad los cinco rezos diarios. Registro de qada, calendario mensual y resumen. Gratis, sin app ni contraseña. Inicias sesión con tu cuenta de Google.</p>
+      <noscript><p>Para que esta página funcione, activa JavaScript en tu navegador.</p></noscript>
+      <ul><li><a href="registro-rezos-en-familia/">Registro de rezos en familia</a></li><li><a href="registro-rezos-qada/">Registro de rezos qada</a></li><li><a href="calendario-mensual-de-rezos/">Calendario mensual de rezos</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

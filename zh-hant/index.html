@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: 一起記錄每日禮拜</h1><p>只要一個連結就能邀請家人朋友，一起記錄每日五番禮拜。提供補拜追蹤、每月日曆與統計功能，完全免費，免下載 App、免設密碼。</p><p>你的瀏覽器必須開啟 JavaScript，這個網頁才能正常運作。</p><ul><li><a href="family-prayer-tracker/">親友禮拜紀錄</a></li><li><a href="qada-prayer-tracker/">補拜紀錄</a></li><li><a href="monthly-prayer-chart/">每月禮拜記錄表</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: 一起記錄每日禮拜</h1>
+      <p>只要一個連結就能邀請家人朋友，一起記錄每日五番禮拜。提供補拜追蹤、每月日曆與統計功能，完全免費，免下載 App、免設密碼。 使用 Google 帳戶登入。</p>
+      <noscript><p>你的瀏覽器必須開啟 JavaScript，這個網頁才能正常運作。</p></noscript>
+      <ul><li><a href="family-prayer-tracker/">親友禮拜紀錄</a></li><li><a href="qada-prayer-tracker/">補拜紀錄</a></li><li><a href="monthly-prayer-chart/">每月禮拜記錄表</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

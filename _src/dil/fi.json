@@ -290,7 +290,8 @@
   "don": "Takaisin NamazTogether-sivulle",
   "ac": "Avaa NamazTogether",
   "diger": "Muut oppaat",
-  "iletisim": "Yhteystiedot"
+  "iletisim": "Yhteystiedot",
+  "giris": "Kirjaudut sisään Google-tililläsi."
  },
  "kart": {
   "tag": "Seuraa rukouksia yhdessä",

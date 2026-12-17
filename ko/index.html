@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: 함께하는 예배 기록</h1><p>링크 하나로 가족과 친구를 초대해 하루 다섯 번의 예배를 함께 기록해요. 카다 기록, 월간 달력, 요약을 볼 수 있어요. 무료이며 앱이나 비밀번호가 필요 없어요.</p><p>이 페이지를 쓰려면 브라우저에서 JavaScript를 켜야 해요.</p><ul><li><a href="family-prayer-tracker/">가족 예배 기록</a></li><li><a href="qada-prayer-tracker/">카다 예배 기록</a></li><li><a href="monthly-prayer-chart/">월간 예배표</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: 함께하는 예배 기록</h1>
+      <p>링크 하나로 가족과 친구를 초대해 하루 다섯 번의 예배를 함께 기록해요. 카다 기록, 월간 달력, 요약을 볼 수 있어요. 무료이며 앱이나 비밀번호가 필요 없어요. Google 계정으로 로그인해요.</p>
+      <noscript><p>이 페이지를 쓰려면 브라우저에서 JavaScript를 켜야 해요.</p></noscript>
+      <ul><li><a href="family-prayer-tracker/">가족 예배 기록</a></li><li><a href="qada-prayer-tracker/">카다 예배 기록</a></li><li><a href="monthly-prayer-chart/">월간 예배표</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

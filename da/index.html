@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Hold styr på jeres bønner sammen</h1><p>Invitér familie og venner med ét link, og markér de fem daglige bønner sammen. Hold styr på qada med månedskalender og oversigt. Gratis uden app eller adgangskode.</p><p>JavaScript skal være slået til i din browser, for at siden kan fungere.</p><ul><li><a href="boenneskema-for-familien/">Bønneskema for familien</a></li><li><a href="hold-styr-paa-qada/">Oversigt over qada-bønner</a></li><li><a href="boenneskema-for-maaneden/">Bønneskema for måneden</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Hold styr på jeres bønner sammen</h1>
+      <p>Invitér familie og venner med ét link, og markér de fem daglige bønner sammen. Hold styr på qada med månedskalender og oversigt. Gratis uden app eller adgangskode. Du logger ind med din Google-konto.</p>
+      <noscript><p>JavaScript skal være slået til i din browser, for at siden kan fungere.</p></noscript>
+      <ul><li><a href="boenneskema-for-familien/">Bønneskema for familien</a></li><li><a href="hold-styr-paa-qada/">Oversigt over qada-bønner</a></li><li><a href="boenneskema-for-maaneden/">Bønneskema for måneden</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

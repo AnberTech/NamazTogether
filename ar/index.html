@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: نتابع صلواتنا معًا</h1><p>برابط واحد، يمكنك دعوة العائلة والأصدقاء لتسجيل الصلوات الخمس معًا كل يوم. متابعة القضاء وتقويم شهري وملخص، مجانًا ومن دون تطبيق أو كلمة مرور.</p><p>يلزم تفعيل JavaScript في المتصفح لتعمل هذه الصفحة.</p><ul><li><a href="family-prayer-tracker/">متابعة الصلاة مع العائلة</a></li><li><a href="qada-prayer-tracker/">متابعة قضاء الصلوات</a></li><li><a href="monthly-prayer-chart/">جدول متابعة الصلاة الشهري</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: نتابع صلواتنا معًا</h1>
+      <p>برابط واحد، يمكنك دعوة العائلة والأصدقاء لتسجيل الصلوات الخمس معًا كل يوم. متابعة القضاء وتقويم شهري وملخص، مجانًا ومن دون تطبيق أو كلمة مرور. تسجّل الدخول بحسابك على Google.</p>
+      <noscript><p>يلزم تفعيل JavaScript في المتصفح لتعمل هذه الصفحة.</p></noscript>
+      <ul><li><a href="family-prayer-tracker/">متابعة الصلاة مع العائلة</a></li><li><a href="qada-prayer-tracker/">متابعة قضاء الصلوات</a></li><li><a href="monthly-prayer-chart/">جدول متابعة الصلاة الشهري</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

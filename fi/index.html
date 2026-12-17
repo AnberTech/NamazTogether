@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Rukousten seuranta yhdessä</h1><p>Kutsu perhe ja ystävät yhdellä linkillä: merkitkää päivän 5 rukousta yhdessä. Qada-seuranta, kuukausikalenteri ja yhteenveto. Ilmainen, ei sovellusta tai salasanaa.</p><p>JavaScriptin on oltava käytössä selaimessasi, jotta tämä sivu toimii.</p><ul><li><a href="perheen-rukousten-seuranta/">Perheen rukousten seuranta</a></li><li><a href="qada-rukousten-seuranta/">Qada-rukousten seuranta</a></li><li><a href="kuukauden-rukoustaulukko/">Kuukauden rukoustaulukko</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Rukousten seuranta yhdessä</h1>
+      <p>Kutsu perhe ja ystävät yhdellä linkillä: merkitkää päivän 5 rukousta yhdessä. Qada-seuranta, kuukausikalenteri ja yhteenveto. Ilmainen, ei sovellusta tai salasanaa. Kirjaudut sisään Google-tililläsi.</p>
+      <noscript><p>JavaScriptin on oltava käytössä selaimessasi, jotta tämä sivu toimii.</p></noscript>
+      <ul><li><a href="perheen-rukousten-seuranta/">Perheen rukousten seuranta</a></li><li><a href="qada-rukousten-seuranta/">Qada-rukousten seuranta</a></li><li><a href="kuukauden-rukoustaulukko/">Kuukauden rukoustaulukko</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

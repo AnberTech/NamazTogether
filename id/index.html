@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Catat Salat Bersama</h1><p>Undang keluarga dan teman dengan satu tautan, catat salat lima waktu bersama. Catatan qada, kalender bulanan, dan ringkasan. Gratis, tanpa aplikasi atau kata sandi.</p><p>JavaScript harus diaktifkan di browser kamu agar halaman ini bisa berjalan.</p><ul><li><a href="catatan-salat-keluarga/">Catatan salat keluarga</a></li><li><a href="catatan-salat-qada/">Catatan salat qada</a></li><li><a href="kalender-salat-bulanan/">Tabel salat bulanan</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Catat Salat Bersama</h1>
+      <p>Undang keluarga dan teman dengan satu tautan, catat salat lima waktu bersama. Catatan qada, kalender bulanan, dan ringkasan. Gratis, tanpa aplikasi atau kata sandi. Kamu masuk dengan akun Google.</p>
+      <noscript><p>JavaScript harus diaktifkan di browser kamu agar halaman ini bisa berjalan.</p></noscript>
+      <ul><li><a href="catatan-salat-keluarga/">Catatan salat keluarga</a></li><li><a href="catatan-salat-qada/">Catatan salat qada</a></li><li><a href="kalender-salat-bulanan/">Tabel salat bulanan</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

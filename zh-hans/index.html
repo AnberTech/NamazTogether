@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: 一起记录礼拜</h1><p>用一个链接邀请家人朋友，一起记录每天的五番拜。支持补礼记录、月历和礼拜统计。免费使用，无需下载应用，也不用密码。</p><p>请在浏览器中启用 JavaScript，才能使用此页面。</p><ul><li><a href="family-prayer-tracker/">家庭礼拜记录</a></li><li><a href="qada-prayer-tracker/">补礼记录</a></li><li><a href="monthly-prayer-chart/">每月礼拜记录表</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: 一起记录礼拜</h1>
+      <p>用一个链接邀请家人朋友，一起记录每天的五番拜。支持补礼记录、月历和礼拜统计。免费使用，无需下载应用，也不用密码。 使用 Google 账号登录。</p>
+      <noscript><p>请在浏览器中启用 JavaScript，才能使用此页面。</p></noscript>
+      <ul><li><a href="family-prayer-tracker/">家庭礼拜记录</a></li><li><a href="qada-prayer-tracker/">补礼记录</a></li><li><a href="monthly-prayer-chart/">每月礼拜记录表</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

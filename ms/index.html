@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Rekod solat bersama</h1><p>Jemput keluarga dan rakan dengan satu pautan dan tandakan solat lima waktu bersama. Rekod qada, kalendar bulanan dan ringkasan. Percuma, tanpa aplikasi atau kata laluan.</p><p>JavaScript mesti dihidupkan dalam pelayar supaya halaman ini berfungsi.</p><ul><li><a href="rekod-solat-keluarga/">Rekod solat keluarga</a></li><li><a href="rekod-solat-qada/">Rekod solat qada</a></li><li><a href="carta-solat-bulanan/">Carta solat bulanan</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Rekod solat bersama</h1>
+      <p>Jemput keluarga dan rakan dengan satu pautan dan tandakan solat lima waktu bersama. Rekod qada, kalendar bulanan dan ringkasan. Percuma, tanpa aplikasi atau kata laluan. Log masuk dengan akaun Google anda.</p>
+      <noscript><p>JavaScript mesti dihidupkan dalam pelayar supaya halaman ini berfungsi.</p></noscript>
+      <ul><li><a href="rekod-solat-keluarga/">Rekod solat keluarga</a></li><li><a href="rekod-solat-qada/">Rekod solat qada</a></li><li><a href="carta-solat-bulanan/">Carta solat bulanan</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

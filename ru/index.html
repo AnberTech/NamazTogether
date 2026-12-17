@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Отмечаем намазы вместе</h1><p>Пригласи родных и друзей по одной ссылке и отмечай с ними пять намазов в день. Учёт када, календарь на месяц и сводка. Бесплатно, без приложения и пароля.</p><p>Чтобы страница работала, в браузере нужно включить JavaScript.</p><ul><li><a href="family-prayer-tracker/">Семейный трекер намазов</a></li><li><a href="qada-prayer-tracker/">Трекер када-намазов</a></li><li><a href="monthly-prayer-chart/">Таблица намазов на месяц</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Отмечаем намазы вместе</h1>
+      <p>Пригласи родных и друзей по одной ссылке и отмечай с ними пять намазов в день. Учёт када, календарь на месяц и сводка. Бесплатно, без приложения и пароля. Вход — через аккаунт Google.</p>
+      <noscript><p>Чтобы страница работала, в браузере нужно включить JavaScript.</p></noscript>
+      <ul><li><a href="family-prayer-tracker/">Семейный трекер намазов</a></li><li><a href="qada-prayer-tracker/">Трекер када-намазов</a></li><li><a href="monthly-prayer-chart/">Таблица намазов на месяц</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

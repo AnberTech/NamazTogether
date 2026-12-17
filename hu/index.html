@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Közös imanapló</h1><p>Hívd meg a családod és a barátaid egy linkkel, és jelöljétek együtt a napi öt imát. Imapótlás követése, havi naptár és összesítés. Ingyenes, app és jelszó nélkül.</p><p>Az oldal működéséhez engedélyezned kell a JavaScript futtatását a böngésződben.</p><ul><li><a href="kozos-csaladi-imanaplo/">Családi imanapló</a></li><li><a href="potolt-imak-kovetese/">Imapótlás követése</a></li><li><a href="havi-imanaptar-es-osszesites/">Havi imatáblázat</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Közös imanapló</h1>
+      <p>Hívd meg a családod és a barátaid egy linkkel, és jelöljétek együtt a napi öt imát. Imapótlás követése, havi naptár és összesítés. Ingyenes, app és jelszó nélkül. A Google-fiókoddal jelentkezel be.</p>
+      <noscript><p>Az oldal működéséhez engedélyezned kell a JavaScript futtatását a böngésződben.</p></noscript>
+      <ul><li><a href="kozos-csaladi-imanaplo/">Családi imanapló</a></li><li><a href="potolt-imak-kovetese/">Imapótlás követése</a></li><li><a href="havi-imanaptar-es-osszesites/">Havi imatáblázat</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Razem zaznaczamy modlitwy</h1><p>Zaproś rodzinę i znajomych jednym linkiem. Zaznaczajcie pięć modlitw dziennie. Modlitwy kada, kalendarz miesięczny i statystyki. Za darmo, bez aplikacji i hasła.</p><p>Aby ta strona działała, włącz JavaScript w przeglądarce.</p><ul><li><a href="modlitwy-z-rodzina/">Zaznaczanie modlitw z rodziną</a></li><li><a href="odrabianie-modlitw-kada/">Zapisy modlitw kada</a></li><li><a href="miesieczny-kalendarz-modlitw/">Miesięczny kalendarz modlitw</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Razem zaznaczamy modlitwy</h1>
+      <p>Zaproś rodzinę i znajomych jednym linkiem. Zaznaczajcie pięć modlitw dziennie. Modlitwy kada, kalendarz miesięczny i statystyki. Za darmo, bez aplikacji i hasła. Logujesz się kontem Google.</p>
+      <noscript><p>Aby ta strona działała, włącz JavaScript w przeglądarce.</p></noscript>
+      <ul><li><a href="modlitwy-z-rodzina/">Zaznaczanie modlitw z rodziną</a></li><li><a href="odrabianie-modlitw-kada/">Zapisy modlitw kada</a></li><li><a href="miesieczny-kalendarz-modlitw/">Miesięczny kalendarz modlitw</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

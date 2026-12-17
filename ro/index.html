@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Evidența rugăciunilor împreună</h1><p>Invită familia și prietenii cu un link și marcați împreună cele cinci rugăciuni zilnice. Evidență qada, calendar lunar și rezumat. Gratuit, fără aplicație sau parolă.</p><p>JavaScript trebuie să fie activat în browser ca această pagină să funcționeze.</p><ul><li><a href="evidenta-rugaciunilor-in-familie/">Evidența rugăciunilor în familie</a></li><li><a href="evidenta-rugaciunilor-qada/">Evidența rugăciunilor qada</a></li><li><a href="tabel-lunar-rugaciuni/">Tabel lunar de rugăciuni</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Evidența rugăciunilor împreună</h1>
+      <p>Invită familia și prietenii cu un link și marcați împreună cele cinci rugăciuni zilnice. Evidență qada, calendar lunar și rezumat. Gratuit, fără aplicație sau parolă. Te conectezi cu contul tău Google.</p>
+      <noscript><p>JavaScript trebuie să fie activat în browser ca această pagină să funcționeze.</p></noscript>
+      <ul><li><a href="evidenta-rugaciunilor-in-familie/">Evidența rugăciunilor în familie</a></li><li><a href="evidenta-rugaciunilor-qada/">Evidența rugăciunilor qada</a></li><li><a href="tabel-lunar-rugaciuni/">Tabel lunar de rugăciuni</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: บันทึกละหมาดด้วยกัน</h1><p>ชวนครอบครัวและเพื่อนด้วยลิงก์เดียว แล้วบันทึกละหมาด 5 เวลาด้วยกัน มีบันทึกกอฎอ ปฏิทินรายเดือน และสรุป ใช้ฟรี ไม่ต้องลงแอปหรือใช้รหัสผ่าน</p><p>ต้องเปิด JavaScript ในเบราว์เซอร์จึงจะใช้หน้านี้ได้</p><ul><li><a href="family-prayer-tracker/">บันทึกละหมาดกับครอบครัว</a></li><li><a href="qada-prayer-tracker/">บันทึกละหมาดกอฎอ</a></li><li><a href="monthly-prayer-chart/">ตารางบันทึกละหมาดรายเดือน</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: บันทึกละหมาดด้วยกัน</h1>
+      <p>ชวนครอบครัวและเพื่อนด้วยลิงก์เดียว แล้วบันทึกละหมาด 5 เวลาด้วยกัน มีบันทึกกอฎอ ปฏิทินรายเดือน และสรุป ใช้ฟรี ไม่ต้องลงแอปหรือใช้รหัสผ่าน เข้าสู่ระบบด้วยบัญชี Google ของคุณ</p>
+      <noscript><p>ต้องเปิด JavaScript ในเบราว์เซอร์จึงจะใช้หน้านี้ได้</p></noscript>
+      <ul><li><a href="family-prayer-tracker/">บันทึกละหมาดกับครอบครัว</a></li><li><a href="qada-prayer-tracker/">บันทึกละหมาดกอฎอ</a></li><li><a href="monthly-prayer-chart/">ตารางบันทึกละหมาดรายเดือน</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

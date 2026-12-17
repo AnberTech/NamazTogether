@@ -4,7 +4,7 @@ Kaynak: _src/dil/<dil>.json (Türkçe ve İngilizce elle, kalanı çeviri). Üre
 Üretilen dosyalar elle düzenlenmez. Türkçe kökte (/NamazTogether/), diğer diller küçük harfli klasörde (/NamazTogether/pt-br/)."""
 import html, json, pathlib, re, shutil
 KOK = pathlib.Path(__file__).resolve().parents[1]; SRC = KOK / "_src/dil"; U = "https://namaz.anbertech.app/"; ANA = "https://anbertech.app/"
-GUNCEL = "2026-12-15"; CSS = "1.5.5"
+GUNCEL = "2026-12-17"; CSS = "1.5.5"
 DILLER = [("tr", "Türkçe", "tr_TR"), ("en", "English", "en_US"), ("ar", "العربية", "ar_AR"), ("cs", "Čeština", "cs_CZ"), ("da", "Dansk", "da_DK"), ("de", "Deutsch", "de_DE"),
           ("el", "Ελληνικά", "el_GR"), ("es", "Español", "es_ES"), ("es-MX", "Español (México)", "es_MX"), ("fa", "فارسی", "fa_IR"), ("fi", "Suomi", "fi_FI"), ("fr", "Français", "fr_FR"),
           ("he", "עברית", "he_IL"), ("hi", "हिन्दी", "hi_IN"), ("hu", "Magyar", "hu_HU"), ("id", "Bahasa Indonesia", "id_ID"), ("it", "Italiano", "it_IT"), ("ja", "日本語", "ja_JP"),
@@ -126,11 +126,19 @@ for k, ad, _ in VAR:
     {YONLEN % (kodlar, js(k), d)}
     {TEMA}
   </script>
+  <style>.js .ilk {{ visibility: hidden; }}</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () {{ document.documentElement.classList.remove('js'); }}, 4000);</script>
   <script type="module" src="{d}js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: {e(m["ui"]["altBaslik"])}</h1><p>{e(s["desc"])}</p><p>{e(s["js"])}</p><ul>{rehber}</ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: {e(m["ui"]["altBaslik"])}</h1>
+      <p>{e(s["desc"])} {e(s["giris"])}</p>
+      <noscript><p>{e(s["js"])}</p></noscript>
+      <ul>{rehber}</ul>
+    </main>
+  </div>
 </body>
 </html>
 ''')
@@ -151,17 +159,17 @@ for k, ad, _ in VAR:
         harita.append((ry, k))
     harita += [(klasor, k), (gy, k)]
 yaz("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "".join(
-    f"  <url><loc>{U}{y(k)}</loc><lastmod>{GUNCEL}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{q}" href="{U}{y(q)}"/>' for q, *_ in VAR) + "</url>\n" for y, k in harita) + "</urlset>\n")
+    f"  <url><loc>{U}{y(k)}</loc><lastmod>{GUNCEL}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{q}" href="{U}{y(q)}"/>' for q, *_ in VAR) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{U}{y("en")}"/></url>\n' for y, k in harita) + "</urlset>\n")
 yaz("llms.txt", f"""# NamazTogether
 
 > {M["en"]["sayfa"]["desc"]} Made by AnberTech.
 
 - Page: {U} (Turkish), {U}en/ (English)
-- How it works: set up a group and share one invite link or an 8-character code. Others join with Google or by entering a name that the group's creator approves.
+- How it works: set up a group and share one invite link or an 8-character code. Everyone signs in with a Google account; the group's creator approves people who ask to join.
 - Each person marks their own prayers as prayed on time or made up later (qada, Turkish: kaza), for today or an earlier day.
 - The group sees a shared day view, a monthly calendar and a summary.
 - Only people in the same group see each other's marks. Personal notes are not shown to the group.
-- Free web page: no app, password or payment.
+- Free web page: no app to install, no separate password, no payment. A Google account is needed.
 
 ## Languages
 

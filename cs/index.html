@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Společný přehled modliteb</h1><p>Pozvi rodinu a přátele jedním odkazem a společně si označujte pět denních modliteb. Evidence qadá, měsíční kalendář a přehled. Zdarma, bez aplikace a hesla.</p><p>Aby tato stránka fungovala, musíš mít v prohlížeči zapnutý JavaScript.</p><ul><li><a href="rodinny-prehled-modliteb/">Rodinný přehled modliteb</a></li><li><a href="prehled-nahrazenych-modliteb/">Přehled modliteb qadá</a></li><li><a href="mesicni-kalendar-modliteb/">Měsíční přehled modliteb</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Společný přehled modliteb</h1>
+      <p>Pozvi rodinu a přátele jedním odkazem a společně si označujte pět denních modliteb. Evidence qadá, měsíční kalendář a přehled. Zdarma, bez aplikace a hesla. Přihlašuješ se účtem Google.</p>
+      <noscript><p>Aby tato stránka fungovala, musíš mít v prohlížeči zapnutý JavaScript.</p></noscript>
+      <ul><li><a href="rodinny-prehled-modliteb/">Rodinný přehled modliteb</a></li><li><a href="prehled-nahrazenych-modliteb/">Přehled modliteb qadá</a></li><li><a href="mesicni-kalendar-modliteb/">Měsíční přehled modliteb</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

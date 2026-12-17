@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Prayer Tracking Together</h1><p>Invite family and friends with one link and mark the five daily prayers together. Qada tracking, monthly calendar and summary. Free; no app or password.</p><p>JavaScript must be turned on in your browser for this page to work.</p><ul><li><a href="family-prayer-tracker/">Family prayer tracker</a></li><li><a href="qada-prayer-tracker/">Qada prayer tracker</a></li><li><a href="monthly-prayer-chart/">Monthly prayer chart</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Prayer Tracking Together</h1>
+      <p>Invite family and friends with one link and mark the five daily prayers together. Qada tracking, monthly calendar and summary. Free; no app or password. You sign in with your Google account.</p>
+      <noscript><p>JavaScript must be turned on in your browser for this page to work.</p></noscript>
+      <ul><li><a href="family-prayer-tracker/">Family prayer tracker</a></li><li><a href="qada-prayer-tracker/">Qada prayer tracker</a></li><li><a href="monthly-prayer-chart/">Monthly prayer chart</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

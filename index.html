@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Birlikte Namaz Takibi</h1><p>Aileni ve arkadaşlarını tek linkle davet et, beş vakti birlikte işaretleyin. Kaza takibi, aylık takvim ve özet. Ücretsiz; uygulama ve şifre yok.</p><p>Sayfanın çalışması için tarayıcıda JavaScript açık olmalı.</p><ul><li><a href="aile-namaz-takibi/">Ailece namaz takibi</a></li><li><a href="kaza-namazi-takibi/">Kaza namazı takibi</a></li><li><a href="namaz-takip-cizelgesi/">Aylık namaz çizelgesi</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Birlikte Namaz Takibi</h1>
+      <p>Aileni ve arkadaşlarını tek linkle davet et, beş vakti birlikte işaretleyin. Kaza takibi, aylık takvim ve özet. Ücretsiz; uygulama ve şifre yok. Google hesabınla giriş yaparsın.</p>
+      <noscript><p>Sayfanın çalışması için tarayıcıda JavaScript açık olmalı.</p></noscript>
+      <ul><li><a href="aile-namaz-takibi/">Ailece namaz takibi</a></li><li><a href="kaza-namazi-takibi/">Kaza namazı takibi</a></li><li><a href="namaz-takip-cizelgesi/">Aylık namaz çizelgesi</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

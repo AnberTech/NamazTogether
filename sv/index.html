@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Håll koll på bönerna tillsammans</h1><p>Bjud in familj och vänner med en länk och markera de fem dagliga bönerna tillsammans. Följ qada och se månadskalender och översikt. Gratis, utan app eller lösenord.</p><p>JavaScript måste vara aktiverat i webbläsaren för att sidan ska fungera.</p><ul><li><a href="be-tillsammans/">Böneschema för familjen</a></li><li><a href="markera-qada/">Håll koll på qada-böner</a></li><li><a href="kalender-och-oversikt/">Böneschema för månaden</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Håll koll på bönerna tillsammans</h1>
+      <p>Bjud in familj och vänner med en länk och markera de fem dagliga bönerna tillsammans. Följ qada och se månadskalender och översikt. Gratis, utan app eller lösenord. Du loggar in med ditt Google-konto.</p>
+      <noscript><p>JavaScript måste vara aktiverat i webbläsaren för att sidan ska fungera.</p></noscript>
+      <ul><li><a href="be-tillsammans/">Böneschema för familjen</a></li><li><a href="markera-qada/">Håll koll på qada-böner</a></li><li><a href="kalender-och-oversikt/">Böneschema för månaden</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

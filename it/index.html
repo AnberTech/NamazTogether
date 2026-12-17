@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Segnare le preghiere insieme</h1><p>Invita famiglia e persone amiche con un link e segnate insieme le cinque preghiere quotidiane. Qada, calendario mensile e riepilogo. Gratis, senza app né password.</p><p>Per usare questa pagina, attiva JavaScript nel browser.</p><ul><li><a href="preghiere-in-famiglia/">Registro delle preghiere in famiglia</a></li><li><a href="registro-preghiere-qada/">Registro delle preghiere qada</a></li><li><a href="tabella-mensile-preghiere/">Tabella mensile delle preghiere</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Segnare le preghiere insieme</h1>
+      <p>Invita famiglia e persone amiche con un link e segnate insieme le cinque preghiere quotidiane. Qada, calendario mensile e riepilogo. Gratis, senza app né password. Accedi con il tuo account Google.</p>
+      <noscript><p>Per usare questa pagina, attiva JavaScript nel browser.</p></noscript>
+      <ul><li><a href="preghiere-in-famiglia/">Registro delle preghiere in famiglia</a></li><li><a href="registro-preghiere-qada/">Registro delle preghiere qada</a></li><li><a href="tabella-mensile-preghiere/">Tabella mensile delle preghiere</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

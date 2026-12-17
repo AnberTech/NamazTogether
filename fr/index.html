@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Suivre les prières ensemble</h1><p>Invite famille et amis par un lien pour noter ensemble les cinq prières du jour. Suivi du qada, calendrier mensuel et bilan. Gratuit, sans appli ni mot de passe.</p><p>JavaScript doit être activé dans ton navigateur pour que cette page fonctionne.</p><ul><li><a href="suivi-prieres-en-famille/">Suivi des prières en famille</a></li><li><a href="suivi-prieres-de-rattrapage/">Suivi des prières de rattrapage</a></li><li><a href="tableau-mensuel-des-prieres/">Tableau mensuel des prières</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Suivre les prières ensemble</h1>
+      <p>Invite famille et amis par un lien pour noter ensemble les cinq prières du jour. Suivi du qada, calendrier mensuel et bilan. Gratuit, sans appli ni mot de passe. Tu te connectes avec ton compte Google.</p>
+      <noscript><p>JavaScript doit être activé dans ton navigateur pour que cette page fonctionne.</p></noscript>
+      <ul><li><a href="suivi-prieres-en-famille/">Suivi des prières en famille</a></li><li><a href="suivi-prieres-de-rattrapage/">Suivi des prières de rattrapage</a></li><li><a href="tableau-mensuel-des-prieres/">Tableau mensuel des prières</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

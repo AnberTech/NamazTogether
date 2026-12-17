@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Seguimiento de oraciones en grupo</h1><p>Invita a familia y amistades con un enlace y marquen las 5 oraciones diarias en grupo. Control de qada, calendario mensual y resumen. Gratis, sin app ni contraseña.</p><p>JavaScript debe estar activado en tu navegador para que esta página funcione.</p><ul><li><a href="registro-oraciones-familia/">Registro de oraciones en familia</a></li><li><a href="registro-oraciones-qada/">Registro de oraciones qada</a></li><li><a href="tabla-mensual-oraciones/">Tabla mensual de oraciones</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Seguimiento de oraciones en grupo</h1>
+      <p>Invita a familia y amistades con un enlace y marquen las 5 oraciones diarias en grupo. Control de qada, calendario mensual y resumen. Gratis, sin app ni contraseña. Inicias sesión con tu cuenta de Google.</p>
+      <noscript><p>JavaScript debe estar activado en tu navegador para que esta página funcione.</p></noscript>
+      <ul><li><a href="registro-oraciones-familia/">Registro de oraciones en familia</a></li><li><a href="registro-oraciones-qada/">Registro de oraciones qada</a></li><li><a href="tabla-mensual-oraciones/">Tabla mensual de oraciones</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

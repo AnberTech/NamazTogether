@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: ثبت نمازها در کنار هم</h1><p>با یک لینک خانواده و دوستانت را دعوت کن و نمازهای پنج‌گانه را با هم ثبت کنید. ثبت نماز قضا، تقویم ماهانه و خلاصه. رایگان، بدون نصب برنامه یا رمز عبور.</p><p>برای اینکه این صفحه کار کند، JavaScript باید در مرورگرت فعال باشد.</p><ul><li><a href="family-prayer-tracker/">ثبت نمازهای خانواده</a></li><li><a href="qada-prayer-tracker/">ثبت نماز قضا</a></li><li><a href="monthly-prayer-chart/">جدول ماهانه نماز</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: ثبت نمازها در کنار هم</h1>
+      <p>با یک لینک خانواده و دوستانت را دعوت کن و نمازهای پنج‌گانه را با هم ثبت کنید. ثبت نماز قضا، تقویم ماهانه و خلاصه. رایگان، بدون نصب برنامه یا رمز عبور. با حساب Google خود وارد می‌شوی.</p>
+      <noscript><p>برای اینکه این صفحه کار کند، JavaScript باید در مرورگرت فعال باشد.</p></noscript>
+      <ul><li><a href="family-prayer-tracker/">ثبت نمازهای خانواده</a></li><li><a href="qada-prayer-tracker/">ثبت نماز قضا</a></li><li><a href="monthly-prayer-chart/">جدول ماهانه نماز</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

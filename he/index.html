@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: מעקב תפילות ביחד</h1><p>מזמינים משפחה וחברים בקישור אחד ומסמנים יחד את חמש התפילות ביום. מעקב קדא, לוח שנה חודשי וסיכום. בחינם, בלי אפליקציה ובלי סיסמה.</p><p>כדי שהדף הזה יעבוד, צריך להפעיל JavaScript בדפדפן.</p><ul><li><a href="family-prayer-tracker/">מעקב תפילות למשפחה</a></li><li><a href="qada-prayer-tracker/">מעקב תפילות קדא</a></li><li><a href="monthly-prayer-chart/">טבלת תפילות חודשית</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: מעקב תפילות ביחד</h1>
+      <p>מזמינים משפחה וחברים בקישור אחד ומסמנים יחד את חמש התפילות ביום. מעקב קדא, לוח שנה חודשי וסיכום. בחינם, בלי אפליקציה ובלי סיסמה. הכניסה היא עם חשבון Google.</p>
+      <noscript><p>כדי שהדף הזה יעבוד, צריך להפעיל JavaScript בדפדפן.</p></noscript>
+      <ul><li><a href="family-prayer-tracker/">מעקב תפילות למשפחה</a></li><li><a href="qada-prayer-tracker/">מעקב תפילות קדא</a></li><li><a href="monthly-prayer-chart/">טבלת תפילות חודשית</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>

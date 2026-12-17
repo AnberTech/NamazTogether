@@ -77,10 +77,18 @@
     } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem('nt.ayar') || '{}'); if (a.tema === 'acik' || a.tema === 'koyu') document.documentElement.dataset.tema = a.tema; } catch (e) {}
   </script>
+  <style>.js .ilk { visibility: hidden; }</style>
+  <script>document.documentElement.classList.add('js'); setTimeout(function () { document.documentElement.classList.remove('js'); }, 4000);</script>
   <script type="module" src="../js/uygulama.js"></script>
 </head>
 <body>
-  <div id="uyg"></div>
-  <noscript><div style="padding:24px;font-family:sans-serif"><h1>NamazTogether: Gemeinsam Gebete verfolgen</h1><p>Familie und Freundeskreis per Link einladen und die fünf täglichen Gebete zusammen markieren. Qada-Erfassung, Monatskalender und Übersicht. Kostenlos, ohne App oder Passwort.</p><p>Damit diese Seite funktioniert, muss JavaScript in deinem Browser aktiviert sein.</p><ul><li><a href="gebetstracker-fuer-familien/">Familien-Gebetstracker</a></li><li><a href="qada-gebete-verfolgen/">Qada-Gebete verfolgen</a></li><li><a href="monatlicher-gebetsplan/">Monatlicher Gebetsplan</a></li></ul></div></noscript>
+  <div id="uyg">
+    <main class="gizlilik ilk">
+      <h1>NamazTogether: Gemeinsam Gebete verfolgen</h1>
+      <p>Familie und Freundeskreis per Link einladen und die fünf täglichen Gebete zusammen markieren. Qada-Erfassung, Monatskalender und Übersicht. Kostenlos, ohne App oder Passwort. Du meldest dich mit deinem Google-Konto an.</p>
+      <noscript><p>Damit diese Seite funktioniert, muss JavaScript in deinem Browser aktiviert sein.</p></noscript>
+      <ul><li><a href="gebetstracker-fuer-familien/">Familien-Gebetstracker</a></li><li><a href="qada-gebete-verfolgen/">Qada-Gebete verfolgen</a></li><li><a href="monatlicher-gebetsplan/">Monatlicher Gebetsplan</a></li></ul>
+    </main>
+  </div>
 </body>
 </html>
