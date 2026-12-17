@@ -67,7 +67,7 @@ def bas(k, baslik, aciklama, yol, derin, ek="", tur="website", kart=None):
   <link rel="stylesheet" href="{derin}css/stil.css?v={CSS}">
 '''
 
-ORG = {"@type": "Organization", "@id": ANA + "#org", "name": "AnberTech", "url": ANA}
+ORG = {"@type": "Organization", "@id": ANA + "#org", "name": "AnberTech", "url": ANA, "sameAs": ["https://apps.apple.com/developer/id1811127694", "https://play.google.com/store/apps/dev?id=8544528764901482268", "https://github.com/AnberTech", "https://alternativeto.net/user/anbertech/"]}
 ld = lambda o: '  <script type="application/ld+json">' + js({"@context": "https://schema.org", **o}).replace("</", "<\\/") + "</script>\n"
 
 def govde(bolumler):
